@@ -24,9 +24,16 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Phase 1 dùng Cuboid Shape, gid để trống; Phase 2 gộp Track, vật một frame giữ Shape và điền gid.
 - Đã đọc đề, guideline, quy trình và công cụ; Bùi Văn Thắng phụ trách frame 11–16, QC phần Toàn; backup gốc gồm 25 PCD binary (trục X trước/Y trái/Z lên).
 - Job 78 của Hùng đã xuất `nop_bai/p1/goc/2.json` (63 Shape, `3778a4e`) và `nop_bai/p1/2.json` (69 Shape, `bb1b32d`); backup task chung gồm 5 job nên cần tách từng job thành list 1 phần tử cho `ghep.py`.
-- Job 80 hiện đã xuất 50 Shape vào 4.json/goc/4.json (trùng hash); người dùng báo hoàn tất Shape; chưa kiểm chéo hoặc chốt Phase 1 nhóm.
+- Job 80 hiện đã xuất 50 Shape vào 4.json/goc/4.json (trùng hash); Job 77 xuất 56 Shape vào 1.json/goc/1.json (15cd7f0); chưa chốt Phase 1 nhóm.
+- PCD `d26_nhom_backup.zip` dùng tọa độ thế giới (`x_ego` tiến từ `-3,1 m` f0 lên `+16,9 m` f24), khoảng cách 40 m phải tính từ `(x_ego, y_ego)`.
 
 ## Nhật ký gần nhất
+
+### 2026-12-12 12:03 (GMT+7) | Antigravity | Kiểm tra Job 81 mới chỉnh (`11:47`), đối chiếu ảnh camera và `1/2/4.json`
+- Dùng browser subagent kiểm chỉ đọc Task 62 và tải `D:\task62_backup_check.zip` (`11:47`); đồng bộ `main` lên `a21079b`; chạy script tính quỹ đạo `x_ego` trên 25 PCD, xem đủ 9 ảnh camera `16–24` và đối chiếu `1.json`, `2.json`, `4.json`, Job 79/81.
+- Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`, `nop_bai/p1/{1,2,4}.json`, `D:\task62_backup_check.zip`.
+- Kết quả: Job 81 còn 89 Shape (hết `x<0` và `<10` điểm, xe buýt đổi `Van` và thực tế `<40m`), nhưng còn vật thừa ngoài ảnh camera, trùng lặp f16/f17, xe buýt ngược hướng `180°`, hướng 3 Ped phải nhảy loạn, Ped `#55` f20 lơ lửng; đã cập nhật biên bản kiểm chéo `1.json` và 4 frame gối.
+- Việc còn lại: Commit & push cập nhật tài liệu; chờ Toàn sửa nốt các điểm cụ thể trên CVAT (hoặc xác nhận xuất) trước khi chốt `nop_bai/p1/goc/5.json` và `5.json`.
 
 ### 2026-12-12 | Codex | Xuất Phase 1 Job 77
 - API ghi nhận 56 Shape, 14 khối mỗi frame 0–3; không có Track, gid trống.
@@ -78,9 +85,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Sửa 11 xe sang Van theo hình ảnh/quy ước xe buýt; sửa 2 xe bị gán Cyclist sang Car; không sửa Job 81.
 - Bản 68 khối còn bổ sung 21 khối; thử upload và hộp chọn Windows vẫn không nhập được vì quyền đọc tệp của công cụ Chrome, chưa mở rộng quyền.
 - Giữ hộp nhập Datumaro 3D/Replace để người dùng chọn job80_reviewed.zip; chưa có 4.json/goc, chưa đánh dấu hoàn tất.
-
-### 2026-12-12 11:32 (GMT+7) | Codex | Tiếp tục kiểm tra Job 80
-- Đọc lại AGENTS.md, AItalk.md, RULES.md, GUIDELINE.md; Git sạch và hai hiện vật reviewed còn ở D:/Downloads.
-- Người dùng yêu cầu tiếp tục sau bước bàn giao chọn tệp; chưa suy đoán bản 68 khối đã import thành công.
-- Giữ phạm vi Phase 1, frame 11–16, không sửa Job 81 hoặc bản goc/ đã có.
-- Việc còn lại: đọc trạng thái CVAT trực tiếp, rà ba hình chiếu và bổ sung vật đủ điều kiện còn thiếu.
