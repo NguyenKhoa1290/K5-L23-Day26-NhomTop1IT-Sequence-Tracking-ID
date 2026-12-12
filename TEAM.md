@@ -33,7 +33,7 @@ Tại lần kiểm tra API khi khởi tạo: task có 25 frame 3D, 5 lớp; cả
 
 Các khúc tính cả hai đầu, gối nhau tại frame 3, 7, 11 và 16. Hai người liền kề đối chiếu và bàn giao ID ở frame gối. Mỗi người tự sửa phần của mình sau kiểm chéo.
 
-## Tiến độ theo hiện vật trong repo — 2026-12-12 10:51 (GMT+7)
+## Tiến độ theo hiện vật trong repo — 2026-12-12 11:25 (GMT+7)
 
 Bảng này phản ánh tệp đã có trong repo, chưa xác nhận chất lượng nhãn hoặc phần đang làm nhưng chưa xuất từ CVAT.
 
@@ -50,7 +50,11 @@ Bảng này phản ánh tệp đã có trong repo, chưa xác nhận chất lư�
 - Chưa có bản ghép nop_bai/p1/nhom.json hoặc nop_bai/p2/nhom.json; chưa có minh chứng kiểm chéo trong KIEM_CHEO.md.
 - Bùi Văn Thắng tự báo đã gán nhầm frame 16 trong Job 81 của Toàn. Frame 16 là frame gối; phần được giao của Thắng nằm trong Job 80 (11–16).
 - Kiểm tra trực tiếp giao diện CVAT lúc 2026-12-12 10:51 (GMT+7) qua địa chỉ người dùng cung cấp: Job 80 có 6 frame (11–16), Overview thống kê tổng 0 cuboid; frame 16 của Job 81 hiển thị 53 Cuboid Shape. Chưa xác nhận chất lượng nhãn hoặc tác giả từng khối vì dùng chung tài khoản.
-- Việc tiếp theo của Thắng: tiếp tục đúng Job 80; phối hợp Toàn về nhãn tại frame 16 trong Job 81, giữ nguyên dữ liệu hiện có. Chưa chuyển nhãn giữa hai job hoặc xuất 4.json.
+- Cập nhật 2026-12-12 11:25 (GMT+7), AI hỗ trợ theo yêu cầu người dùng sau khi RULES.md bỏ mục giới hạn AI: đã thêm 119 cuboid mô hình vào Job 80, frame 11–16; đây là bản dự thảo.
+- Sau đối chiếu camera/PCD, đã chuẩn bị bản chỉnh 68 Shape (13/13/12/10/10/10 theo frame 11–16), mỗi khối có ít nhất 28 điểm theo phép đếm hình học. Chưa xác minh đầy đủ ba hình chiếu trong CVAT; các kích thước/khối ước lượng được đánh dấu uncertain.
+- Người dùng xác nhận nhóm xếp xe buýt lớn vào Van. Bản chỉnh đã áp dụng quy ước này; bỏ khối phía sau/ngoài ảnh và xe đạp không người, sửa lớp/hướng và bổ sung vật thiếu theo quan sát.
+- Bản chỉnh chưa import được do công cụ Chrome thiếu quyền đọc tệp cục bộ; chưa có nop_bai/p1/4.json hoặc goc/4.json. Hiện vật chờ nhập: job80_reviewed.zip và job80_reviewed_annotations.json trong thư mục Downloads của người dùng, không commit ZIP vào repo.
+- Việc tiếp theo: nhập bản chỉnh vào Job 80, xác minh kết quả và ba hình chiếu, rồi xuất/lưu bản gốc trước kiểm chéo. Giữ nguyên Job 81 và phối hợp Toàn ở frame gối 16; chưa đánh dấu Phase 1 hoàn tất.
 
 ## Việc chung
 

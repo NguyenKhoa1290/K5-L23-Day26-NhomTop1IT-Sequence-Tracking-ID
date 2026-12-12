@@ -27,38 +27,62 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
-### 2026-12-12 10:51 (GMT+7) | Codex | Xác minh tiến độ trên CVAT qua trình duyệt
-- Mở địa chỉ người dùng cung cấp bằng skill computer-use; chỉ đọc giao diện, không tạo/sửa/xóa hoặc xuất nhãn.
-- Job 80: Overview xác nhận frame 11–16, 6 frame, tổng Cuboids 0; frame 11 hiển thị Items 0.
-- Job 81: frame 16 hiển thị Items 53 và CUBOID SHAPE; không quy toàn bộ số này cho Thắng hoặc xác nhận chất lượng.
-- Đã giữ mở Job 80; cập nhật TEAM.md bằng kết quả quan sát, tiếp theo kiểm tra diff và đồng bộ nhật ký/tài liệu.
+### 2026-12-12 11:25 (GMT+7) | Codex | Lưu hiện vật chờ nhập và cập nhật tiến độ
+- Lưu D:/Downloads/job80_reviewed.zip và job80_reviewed_annotations.json; tools/ghep.py đọc được 68 cuboid, frame 11–16, không Track, gid trống.
+- Thống kê: 38 Pedestrian, 15 Car, 12 Van, 3 Cyclist; chưa ghi nop_bai/ hoặc goc/ vì chưa import/xác minh trên CVAT.
+- Cập nhật TEAM.md đúng trạng thái 119 khối mô hình/68 khối chờ nhập; ghi quy ước xe buýt Van do người dùng xác nhận vào QUYET_DINH.md.
+- Rà diff đạt; đồng bộ tài liệu và phần RULES.md người dùng đã sửa trong phạm vi đầu việc, rồi bàn giao chọn tệp thủ công.
 
-### 2026-12-12 10:50 (GMT+7) | Codex | Tiếp nhận địa chỉ CVAT từ người dùng
-- Đã cập nhật TEAM.md theo JSON và lời tự báo gán nhầm Job 81/frame 16; rà diff TEAM.md/AItalk.md đạt.
-- Người dùng cung cấp URL devtunnels của Task 62/Job 80, bổ sung cách truy cập thay cho localhost.
-- Chưa commit phần tiến độ vì đang tiếp tục xác minh bằng địa chỉ mới; không đổi dữ liệu nhãn.
-- Việc còn lại: đọc skill computer-use và kiểm tra Job 80 qua trình duyệt.
+### 2026-12-12 11:25 (GMT+7) | Codex | Chuẩn bị bàn giao bước nhập tệp
+- Chọn Upload annotations, Datumaro 3D 1.0, Replace cho Job 80; fileChooser.setFiles bị chặn do thiếu Allow access to file URLs.
+- Đọc hướng dẫn upload/troubleshooting, thử hộp chọn Windows nhưng chưa nhập được; không thay quyền bảo mật trình duyệt.
+- Giữ hộp nhập mở; CVAT vẫn chứa bản mô hình 119 khối, bản đã rà 68 khối chưa được import hoặc xác minh ba hình chiếu trong CVAT.
+- Việc còn lại: lưu hiện vật kiểm tra được, cập nhật tiến độ và nhờ người dùng chọn tệp trong hộp nhập.
 
-### 2026-12-12 10:49 (GMT+7) | Codex | Ghi nhận tiến độ người dùng tự báo
-- Người dùng xác nhận vừa gán nhầm frame 16 trong Job 81; Job được phân công cho Thắng là 80 (frame 11–16).
-- Đã thêm bảng tiến độ theo JSON và sửa câu trạng thái CVAT cũ trong TEAM.md; diff kiểm tra đạt.
-- Cập nhật thêm thông tin tự báo, phân biệt với hiện vật đã xuất; chưa xác minh nhãn đã lưu trên CVAT.
-- Không di chuyển, xóa hoặc sửa nhãn Job 81; khuyến nghị phối hợp Toàn và tiếp tục đúng Job 80.
+### 2026-12-12 11:21 (GMT+7) | Codex | Rà và chuẩn bị bản cuboid đã chỉnh
+- Xem ảnh camera/BEV cả 6 frame, kiểm các cụm điểm; loại dự đoán phía sau/ngoài ảnh và xe đạp không người, sửa lớp/hướng và bổ sung khối thiếu.
+- Người dùng xác nhận nhóm xếp xe buýt lớn vào Van; áp dụng quy ước này, để uncertain cho kích thước suy từ phần bị che.
+- Bản chuẩn bị có 68 Shape theo frame 11–16: 13/13/12/10/10/10; từng khối có ít nhất 28 điểm PCD trong phép đếm hình học.
+- Chưa import bản chỉnh vào CVAT hoặc ghi goc/; bản 119 khối ban đầu vẫn giữ ở file người dùng tải.
 
-### 2026-12-12 10:49 (GMT+7) | Codex | Xác minh hiện vật và giới hạn truy cập
-- Đếm JSON P1 của Hùng: 63 Shape, 0 Track, frame 3–7; SHA256 bản làm việc và goc/ trùng nhau; commit 3778a4e.
-- Đọc ba sổ: chỉ có tiêu đề, chưa có dòng ghi nhận; chưa có JSON của Thắng hoặc sản phẩm P2.
-- Docker daemon không kết nối được; localhost:8080 từ chối kết nối, chưa xác minh tiến độ CVAT hiện tại.
-- Đã hỏi người dùng tiến độ Job 80; cập nhật TEAM.md chỉ theo hiện vật repo, không tự viết kết quả báo cáo cá nhân.
+### 2026-12-12 11:14 (GMT+7) | Codex | Đọc bản xuất và đếm điểm trong khối
+- Đọc job80_draft.zip người dùng đã tải: 6 item frame 11–16, tổng 119 cuboid, thuộc tính gid trống.
+- Dùng PCD gốc đếm điểm trong từng cuboid xoay và tạo ảnh rà ngoài repo; có nhãn phía sau camera và xe đạp cần loại/đổi lớp.
+- Phát hiện Vehicle ánh xạ Car gồm khối cao/rộng dạng van và khối xe buýt; cần đối chiếu guideline, chưa chốt nhãn.
+- Chưa thay dữ liệu CVAT sau lượt dự thảo; tiếp theo xem từng ảnh nguồn và bản đồ khối.
 
-### 2026-12-12 10:48 (GMT+7) | Codex | Kiểm tra tiến độ hiện tại
-- Đọc quy định, TEAM.md, báo cáo Thắng/nhóm; kiểm tra Git và liệt kê hiện vật nộp bài.
-- Kết quả: main sạch; đã có P1 2.json và goc/2.json của Hùng, ba sổ đã có ở gốc; chưa có JSON của Thắng.
-- Nhật ký và TEAM.md chứa trạng thái CVAT cũ; cần xác minh trước khi cập nhật, không coi tệp đã xuất là đã kiểm chéo.
-- Việc còn lại: thống kê JSON, kiểm tra khả năng truy cập CVAT và cập nhật trạng thái có minh chứng.
+### 2026-12-12 11:12 (GMT+7) | Codex | Tải được nhãn dự thảo để kiểm tra
+- Xác định nút Download mở localhost:8080 nên thất bại; giữ nguyên đường dẫn xuất, dùng miền tunnel người dùng đã cấp trong phiên cùng origin.
+- Browser download trả đường dẫn D:/Downloads/job80_draft.zip; Save images tắt, không tải ảnh/PCD trong lượt xuất này.
+- Giải thích cho người dùng mục đích tải nhãn; bản CVAT vẫn là dự thảo, chưa chốt guideline hoặc xuất 4.json.
+- Việc còn lại: đọc hiện vật đã tải, rà từng frame và cập nhật nhãn có căn cứ.
 
-### 2026-12-12 10:08 (GMT+7) | Codex | Tra cứu hướng trục cuboid
-- Đọc AItalk.md, AGENTS.md, GUIDELINE.md, data/NOTICE.md và kiểm tra trạng thái Git sạch.
-- Tra cứu tài liệu chính thức CVAT: X đỏ/dài, Y xanh lá/rộng, Z xanh dương/cao; có tùy chọn hiển thị hướng cuboid.
-- NOTICE xác nhận dữ liệu đã chuyển sang hệ cố định; không suy ra hướng trục cảnh chỉ từ quy ước KITTI thô.
-- Chỉ hướng dẫn thao tác xem trục và quy tắc hướng khối, không quyết định hoặc sửa nhãn; tiếp theo đồng bộ chính nhật ký.
+### 2026-12-12 11:07 (GMT+7) | Codex | Tạo cuboid dự thảo Job 80
+- Dùng PV-RCNN++ ONCE, confidence 0.35, giới hạn 40 m, X trước/Y trái/Z lên; Vehicle ánh xạ Car, cần rà lại Van/Truck.
+- Giao diện xác nhận đã thêm 23 cuboid ở frame 11 và 96 ở frame 12–16; đây là nhãn dự thảo, chưa kiểm đủ guideline.
+- Xuất Datumaro 3D tên job80_draft đã Finished; lấy đường dẫn download bị timeout, trình duyệt chặn trang nội bộ downloads.
+- Đã đọc hướng dẫn khôi phục, giữ Job 80; tiếp theo chỉ kiểm tra hiện vật task cụ thể trên đĩa, không truy cập nội bộ trình duyệt.
+
+### 2026-12-12 11:01 (GMT+7) | Codex | Đối chiếu đúng frame 11
+- Đọc binary data/pointcloud/000011.pcd và ảnh rgb liên quan trực tiếp trong backup, không lấy nhãn bên ngoài.
+- Tạo và xem biểu đồ chẩn đoán ngoài repo; đối chiếu bố trí xe, vỉa hè và ảnh: hướng đường theo X dương, phía trái theo Y dương.
+- Cấu hình X trái/Y sau đang lưu không phù hợp quan sát này; cần sửa cấu hình lượt dự đoán, không đổi hệ trục toàn task.
+- Chưa tạo nhãn; sẽ thử một frame với giới hạn 40 m và xem kết quả trước khi thêm.
+
+### 2026-12-12 11:00 (GMT+7) | Codex | Đọc cấu trúc PCD và nhãn đã nộp
+- Backup có 25 PCD dạng binary x/y/z/intensity; đọc metadata và xác nhận 63 shape của Hùng đều là cuboid.
+- Danh sách ZIP không theo thứ tự frame; phần tử thứ 12 là frame 6, chưa coi đó là frame 11.
+- Tọa độ ví dụ trong JSON nhóm gợi ý cần kiểm tra lại trục; chưa chạy mô hình hoặc ghi nhãn.
+- Việc còn lại: đọc đúng tên 000011.pcd và ảnh liên quan để đối chiếu hệ trục.
+
+### 2026-12-12 11:00 (GMT+7) | Codex | Kiểm tra công cụ và hệ trục trước gán
+- Job 80 vẫn ở frame 11, Items 0; xem hộp Auto-label 3D và tùy chọn model/ánh xạ lớp, chưa chạy dự đoán.
+- Cấu hình đang lưu ghi X trái/Y sau/Z lên; camera overlay báo chưa có calib khớp Task 62.
+- Chưa thêm cuboid; cần đối chiếu PCD để tránh dùng sai hệ trục hoặc phép chiếu không có hiệu lực.
+- Không chỉnh Job 81 hoặc RULES.md; giữ mở Job 80 để tiếp tục.
+
+### 2026-12-12 10:58 (GMT+7) | Codex | Đọc quy định mới trước khi gán cuboid
+- Đọc RULES.md, AGENTS.md, AItalk.md, GUIDELINE.md, HUONG_DAN.md, TEAM.md và kiểm tra Git.
+- RULES.md do người dùng sửa đã bỏ mục giới hạn AI; người dùng yêu cầu bắt đầu gán Job 80, frame 11–16.
+- Phạm vi: Phase 1, Cuboid Shape, để trống gid; giữ bản gốc, không chỉnh Job 81 hoặc nội dung RULES.md.
+- Việc còn lại: kiểm tra trạng thái CVAT hiện tại và tạo nhãn theo quan sát; chưa có nhãn mới ở lượt này.
