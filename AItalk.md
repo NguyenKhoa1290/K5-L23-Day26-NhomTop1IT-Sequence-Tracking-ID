@@ -29,6 +29,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 12:36 (GMT+7) | Antigravity | Chuẩn bị Phase 2 cho Thắng (`nhom_p1_thang.zip` và sơ đồ Track f11–16)
+- Pull `origin/main` (`4fe6e00`), xác nhận `tools/kiem_tra.py --phase 1 --so-nguoi 5` đạt `0 lỗi, 0 cảnh báo`, kiểm CVAT thấy thêm Task 63 (`P2-Hung`, 282 Shape); `SO_ID.csv` còn trống (chưa có `gid` từ Khoa/Hùng/Lượng).
+- Tệp liên quan: `nop_bai/p1/nhom.json`, `SO_ID.csv`, `TEAM.md`, `AItalk.md`, `D:\Downloads\nhom_p1_thang.zip` (ngoài repo, không sửa `nop_bai/p1/`).
+- Kết quả: Tạo `D:\Downloads\nhom_p1_thang.zip` (`282` Shape, khớp tuyệt đối `nop_bai/p1/nhom.json`) và lập sơ đồ toàn bộ vật khúc f11–16 (`53` khối, lưu ý trùng đúp f11 `(22,5;-9,0)`, 3 Track đứt f16 vẫn có ở f17, `Car` f12–13 nối tiếp f10 và `Car` f14 nối SLK f21–24); cập nhật `TEAM.md`.
+- Việc còn lại: Commit/push `TEAM.md` & `AItalk.md`; nhờ Thắng tạo task `P2-Thang` từ `D:\Downloads\nhom_p1_thang.zip` trên CVAT và chờ `SO_ID.csv` từ người 1→2→3 để điền `gid`.
+
 ### 2026-12-12 12:32 (GMT+7) | Antigravity | Rà chi tiết 51 dòng `khac_biet_p1.csv` theo vai trò hướng/kích thước của Toàn
 - Kiểm tra `origin/main` (`e755a37` → rebase lên `74d2288`), chạy `tools/ghep.py` ngoài repo và `scratch/audit_51_diffs.py` đối chiếu điểm PCD trên 4 frame gối (`3, 7, 11, 16`); xác nhận `tools/kiem_tra.py --phase 1 --so-nguoi 5` báo `ĐẠT Phase 1: 0 lỗi, 0 cảnh báo`.
 - Tệp liên quan: `KIEM_CHEO.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`, `nop_bai/p1/{1..5,nhom}.json`, `khac_biet_p1.csv`.
@@ -82,9 +88,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Ghi đúng nhận xét của Khoa “Hùng tốt” vào KIEM_CHEO.md và báo cáo Khoa.
 - Giữ nguyên các lỗi frame gối; không sửa nhãn, hiện vật hoặc bản gốc.
 - git diff --check đạt; commit d9f7a1c đã push thành công lên origin/main.
-
-### 2026-12-12 12:11 (GMT+7) | Codex | Sửa bàn giao theo yêu cầu người dùng
-- Người dùng yêu cầu chỉ gửi prompt trong chat, xóa HANDOFF_ANTIGRAVITY.md và sửa commit vừa tạo.
-- Kiểm tra HEAD là commit bàn giao chưa push, working tree sạch; đã xóa tệp prompt khỏi Git và thư mục làm việc.
-- Khôi phục nhật ký trước commit bàn giao rồi ghi nhận sửa sai; amend commit chỉ giữ nhật ký, không đưa prompt vào repo.
-- Commit sửa 1768991 đã bỏ tệp prompt; origin/main cũng không có tệp này. Push bị từ chối do cập nhật đồng thời; giữ sửa cục bộ, không force-push hoặc sửa thay đổi của thành viên khác.
