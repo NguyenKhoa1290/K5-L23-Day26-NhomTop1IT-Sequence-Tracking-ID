@@ -44,7 +44,7 @@ Ghi frame, vật / `gid`, các ý kiến khác nhau, quyết định, lý do và
 | Phạm Văn Hùng | [Chưa điền] | [Xem báo cáo](2A202603161_PhamVanHung.md) |
 | Lê Đức Lượng | [Chưa điền] | [Xem báo cáo](2A202603137_LeDucLuong.md) |
 | Bùi Văn Thắng | [Chưa điền] | [Xem báo cáo](2A202603150_BuiVanThang.md) |
-| Trịnh Xuân Toàn | [Chưa điền] | [Xem báo cáo](2A202603121_TrinhXuanToan.md) |
+| Trịnh Xuân Toàn | Phase 1: gán & chốt Job 81 (`f16–24`, `77` Shape `manual`, `c632c2f`, QC đạt `5/5` tại `e755a37`); kiểm chéo `1.json` (Khoa) và rà hướng/KT đủ `51` dòng `khac_biet_p1.csv` (`4fe6e00`). Phase 2: kiểm ổn định `17` Track `p2/2.json` (`KIEM_CHEO.md`), gộp sẵn `12` Track + `2` Shape f16 (`10/14` `gid` khớp `SO_ID.csv`, chờ chốt `4` `gid` còn lại để xuất `p2/5.json`). | [Xem báo cáo](2A202603121_TrinhXuanToan.md) |
 
 ## 6. Bài học và đề xuất
 
