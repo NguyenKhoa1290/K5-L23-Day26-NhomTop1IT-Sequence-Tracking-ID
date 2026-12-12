@@ -77,3 +77,5 @@ Hùng điền gid tương ứng cho các Track trên; Track ID nội bộ CVAT k
 - Bản gốc `p2/goc/1.json` là bản đầu tiên AI tạo theo ủy quyền, trước kiểm chéo độc lập, không phải bản xuất thủ công từ CVAT. Tệp `p2/1.json` trùng SHA256 `9f589a01cd18dacddf23c6204d565f2922b9c387fde473962b9b7e652122c74e`.
 - Sổ `SO_ID.csv` cập nhật frame_dau=0 cho gid1–14; giữ nguyên người cấp và frame cuối từ các khúc sau. Đối soát 20/20 gid đúng lớp/phạm vi, không trùng gid trong cùng frame.
 - Hai backup ngoài repo: `C:/Users/Khoa/Downloads/D26-P2-Khoa.zip` và `C:/Users/Khoa/Downloads/D26-P2-Nhom.zip`. Ban đầu CVAT từ chối kết nối; sau khi Docker mở lại đã nhập lên Task 64 (Khoa), Task 65 (nhóm) và đối chiếu API thành công. Kết quả kiểm tra tự động không thay thế kiểm chéo hình học/ID độc lập.
+
+Cập nhật: Toàn đã kiểm chéo độc lập phần Khoa và bản ghép nhóm tại `KIEM_CHEO.md` (commit `1d99ec8`), đạt 0 lỗi cứng và 0 lỗi ghép cả 4 frame gối. Task64/Job83 và Task65/Job84 đã được xác minh nhập CVAT thành công.

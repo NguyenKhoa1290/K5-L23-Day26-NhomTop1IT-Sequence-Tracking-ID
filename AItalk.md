@@ -33,7 +33,7 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Restore hoàn tất: P2-Khoa Task64/Job83 có14 Track; P2-Nhom Task65/Job84 có20 Track, cùng tài khoản.
 - Đối chiếu API đúng lớp/gid/points/keyframe/Occluded/Outside với JSON repo; đủ25 frame kèm ảnh, chunk20.173.698 byte tải được.
 - Cập nhật TEAM và báo cáo Khoa/nhóm; không sửa JSON nộp bài hoặc P1, chưa thay thế kiểm chéo độc lập.
-- diff --check đạt; push bị remote mới chặn, đã gộp nhật ký hai phía để rebase, không force-push.
+- Rebase và push thành công 774b570; đã nhận/đối chiếu QC độc lập 1d99ec8 trong KIEM_CHEO và cập nhật trạng thái Toàn đã kiểm.
 
 ### 2026-12-12 | Codex | Restore P2 lên CVAT
 - Xác minh ZIP trùng JSON repo, gửi restore P2-Khoa/P2-Nhom; poll đầu chưa xong vì worker lưu DB chậm.

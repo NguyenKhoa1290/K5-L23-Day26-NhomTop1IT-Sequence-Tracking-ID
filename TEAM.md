@@ -5,7 +5,7 @@
 - [P2-Khoa — Task 64 / Job 83](http://localhost:8080/tasks/64/jobs/83): 14 Track, gid1–14, phần việc frame 0–3; từ frame 4 các Track ở Outside. Task giữ 25 frame dữ liệu gốc.
 - [P2-Nhom — Task 65 / Job 84](http://localhost:8080/tasks/65/jobs/84): 20 Track, gid1–20, toàn chuỗi frame 0–24.
 - Cả hai job giao cho tài khoản nguyenkhoa. Đã đối chiếu lớp/gid/keyframe/tọa độ/Occluded/Outside với JSON repo; chunk LiDAR tải được, mỗi frame có một ảnh camera liên quan.
-- Đây là xác minh nhập dữ liệu; không thay thế kiểm chéo độc lập phần Khoa của Toàn.
+- Kiểm chéo độc lập của Toàn đã được ghi tại `KIEM_CHEO.md`, commit `1d99ec8`: phần Khoa và bản ghép nhóm đạt 0 lỗi cứng/0 lỗi ghép; giữ các ghi chú kỹ thuật trong biên bản.
 
 ## CVAT local — Phase 1
 
@@ -46,7 +46,7 @@ Phase 1 đã chốt tại commit `00aeab5` (`tools/kiem_tra.py --phase 1 --so-ng
 
 | Thành viên | Phase 1 đã xuất | Bản gốc Phase 1 | Phase 2 đã xuất |
 |---|---|---|---|
-| Nguyễn Đăng Khoa | [1.json](nop_bai/p1/1.json): 56 Shape (commit 0e90ee8), frame 0–3 | [goc/1.json](nop_bai/p1/goc/1.json): 56 Shape (commit 15cd7f0) | [1.json](nop_bai/p2/1.json) + [goc/1.json](nop_bai/p2/goc/1.json): 14 Track f0–3, gid1–14; AI hỗ trợ theo yêu cầu, chờ Toàn kiểm chéo độc lập |
+| Nguyễn Đăng Khoa | [1.json](nop_bai/p1/1.json): 56 Shape (commit 0e90ee8), frame 0–3 | [goc/1.json](nop_bai/p1/goc/1.json): 56 Shape (commit 15cd7f0) | [1.json](nop_bai/p2/1.json) + [goc/1.json](nop_bai/p2/goc/1.json): 14 Track f0–3, gid1–14; AI hỗ trợ theo yêu cầu, Toàn đã kiểm chéo tại 1d99ec8 |
 | Phạm Văn Hùng | [2.json](nop_bai/p1/2.json): 84 Shape (commit 87cea60), frame 3–7 | [goc/2.json](nop_bai/p1/goc/2.json): 63 Shape (commit 3778a4e) | [2.json](nop_bai/p2/2.json) & [goc/2.json](nop_bai/p2/goc/2.json): 17 Track f3–7 (`gid 1–17`, commit `f2afee1`) |
 | Lê Đức Lượng | [3.json](nop_bai/p1/3.json): 63 Shape (commit 0de2dd5), frame 7–11 | [goc/3.json](nop_bai/p1/goc/3.json), trùng SHA256 (`5eaccd3d...`) | [3.json](nop_bai/p2/3.json) & [goc/3.json](nop_bai/p2/goc/3.json): 14 Track + 3 Shape 1-frame f7–11 (`17` `gid` kế thừa `1–17`, trùng SHA256 `46875e3e...`, `0` lỗi gối f7/f11) |
 | Bùi Văn Thắng | [4.json](nop_bai/p1/4.json): 50 Shape (commit c0ef91c), frame 11–16 | [goc/4.json](nop_bai/p1/goc/4.json), trùng SHA256 (`fb9bec5c...`) | [4.json](nop_bai/p2/4.json) & [goc/4.json](nop_bai/p2/goc/4.json): 11 Track + 4 Shape 1-frame f11–16 (`15` `gid` từ `1–17`, không cấp ID mới, trùng SHA256 `3cb25248...`) |
@@ -54,7 +54,7 @@ Phase 1 đã chốt tại commit `00aeab5` (`tools/kiem_tra.py --phase 1 --so-ng
 
 - Minh chứng phần Hùng: commit 3778a4e; số Shape theo frame 3/4/5/6/7 lần lượt là 13/12/13/13/12; không có Track trong tệp này.
 - Đã có [nop_bai/p1/nhom.json](nop_bai/p1/nhom.json) (`282` Shape, commit `00aeab5`), [khac_biet_p1.csv](khac_biet_p1.csv) (`51` dòng bất đồng frame gối, commit `74d2288`), `QUYET_DINH.md` (`4/4` đã chốt), `KIEM_CHEO.md` (`37` dòng, gồm kiểm chéo Phase 2 đạt `0` lỗi cho `4.json` và `5.json`), và `SO_ID.csv` (`20` dòng `gid 1–20`: Khoa `1–14`, Hùng `15–17`, Toàn `18–20`, đã đối soát khớp 100% với `2/3/4/5.json`).
-- Hiện vật Phase 2 đã có [nop_bai/p2/2.json](nop_bai/p2/2.json) + `goc/2.json` (Hùng), [nop_bai/p2/3.json](nop_bai/p2/3.json) + `goc/3.json` (Lượng), [nop_bai/p2/4.json](nop_bai/p2/4.json) + `goc/4.json` (Thắng) và [nop_bai/p2/5.json](nop_bai/p2/5.json) + `goc/5.json` (Toàn); đã bổ sung [1.json](nop_bai/p2/1.json) + [goc/1.json](nop_bai/p2/goc/1.json) của Khoa và [nhom.json](nop_bai/p2/nhom.json) (20 Track/25 frame, 0 bất đồng, kiểm tra Phase 2 đạt 0 lỗi/0 cảnh báo). Chờ Toàn kiểm chéo độc lập phần Khoa mới tạo.
+- Hiện vật Phase 2 đã có [nop_bai/p2/2.json](nop_bai/p2/2.json) + `goc/2.json` (Hùng), [nop_bai/p2/3.json](nop_bai/p2/3.json) + `goc/3.json` (Lượng), [nop_bai/p2/4.json](nop_bai/p2/4.json) + `goc/4.json` (Thắng) và [nop_bai/p2/5.json](nop_bai/p2/5.json) + `goc/5.json` (Toàn); đã bổ sung [1.json](nop_bai/p2/1.json) + [goc/1.json](nop_bai/p2/goc/1.json) của Khoa và [nhom.json](nop_bai/p2/nhom.json) (20 Track/25 frame, 0 bất đồng, kiểm tra Phase 2 đạt 0 lỗi/0 cảnh báo). Toàn đã kiểm chéo độc lập phần Khoa và bản ghép tại commit 1d99ec8.
 - Bùi Văn Thắng tự báo đã gán nhầm frame 16 trong Job 81 của Toàn. Frame 16 là frame gối; phần được giao của Thắng nằm trong Job 80 (11–16).
 - Kiểm tra trực tiếp giao diện CVAT lúc 2026-12-12 10:51 (GMT+7) qua địa chỉ người dùng cung cấp: Job 80 có 6 frame (11–16), Overview thống kê tổng 0 cuboid; frame 16 của Job 81 hiển thị 53 Cuboid Shape. Chưa xác nhận chất lượng nhãn hoặc tác giả từng khối vì dùng chung tài khoản.
 - Cập nhật 2026-12-12 11:25 (GMT+7), AI hỗ trợ theo yêu cầu người dùng sau khi RULES.md bỏ mục giới hạn AI: đã thêm 119 cuboid mô hình vào Job 80, frame 11–16; đây là bản dự thảo.
