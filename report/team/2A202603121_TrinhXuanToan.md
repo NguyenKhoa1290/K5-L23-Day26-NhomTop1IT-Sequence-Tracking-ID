@@ -25,22 +25,23 @@
 
 - Hiệu chỉnh frame 0 và 12, đóng góp vào quyết định chung: [Chưa điền]
 - Phase 1:
-  - Gán cuboid trên Job 81 (Task 62, frame `16–24`), đã xuất tệp backup Task 62 lúc `11:08` ngày 12/12/2026 (lưu ngoài repo): Job 81 có `236` Cuboid Shape (`152 manual`, `74 auto`, `10 semi-auto`), `0` Track, `gid` trống; số khối theo frame `16–24` là `54/33/34/21/19/21/17/18/19`.
-  - Đối chiếu hình học với PCD gốc (`cvat/d26_nhom_backup.zip`, cao độ mặt đường tăng từ `-0,57 m` ở frame 16 lên `+0,54 m` ở frame 24) phát hiện các lỗi cần dọn trước khi chốt bản gốc: trùng lặp 2–3 lớp tại frame `16–18` (frame 16 bị trộn với phần gán nhầm và `auto`), `53` khối `x < 0`, `15` khối `> 40 m`, `4` khối `< 10` điểm (frame 19 Cyclist `(12,8; 2,3)` 0 điểm), Cyclist `(12,8→4,2; 4,1)` sai hướng `yaw = 0°` (ngược `180°`), Car `(15,1; 6,7)` đảo chiều `180°` từ frame 20, xe buýt còn gán `Car` (frame 16 có thêm 1 khối Van `L 1,94 < W 2,65 m`). Hiện chưa xuất `nop_bai/p1/goc/5.json` và `nop_bai/p1/5.json`.
+  - Gán cuboid trên Job 81 (Task 62, frame `16–24`), tự rà 2 vòng qua backup `11:08` (`236` khối) và backup `11:47` (`89` Cuboid Shape: `17/19/8/6/7/9/8/7/8`; `48 manual`, `37 auto`, `4 semi-auto`; `0` Track; `gid` trống).
+  - Đã xóa sạch `53` khối `x < 0`, bỏ khối `0` điểm lơ lửng ở frame 19 và đổi xe buýt sang `Van`; xác minh lại theo quỹ đạo xe ghi hình thực (`x_ego ≈ +9,9 → +16,9 m` ở frame `16–24`) và 9 ảnh camera `frame 16–24` cho thấy xe buýt (`28,6–30,3 m`), xe đỗ xa `(39,6; 6,7)` (`23,4–26,6 m`) và 2 người đi bộ xa (`31–39 m`) đều nằm trong phạm vi `≤ 40 m`.
+  - Đang chờ xử lý nốt các lỗi phát hiện ở vòng kiểm `11:47` trước khi xuất `nop_bai/p1/goc/5.json` và `nop_bai/p1/5.json`: xóa vật thừa đã ra khỏi ảnh camera (f16–17, f20–24) và 2 cặp trùng (f16 `#14/#15`, f17 `#29/#34`), xoay lại hướng xe buýt `178° → ~0°`, ổn định hướng 3 người đi bộ bên phải quanh `±180°`, hạ cao độ Pedestrian `#55` f20 (`zbot = +1,27 m`), đặt `truncated = có` ở mép ảnh và thống nhất lớp `Van` cho xe VW T4 xanh.
 - Kiểm chéo, lỗi phát hiện và sửa:
-  - Kiểm chéo phần Nguyễn Đăng Khoa (Job 77, frame `0–3`, `85` Shape trong backup `11:08`, gồm `34 manual`, `42 auto`, `9 semi-auto`) và đối chiếu frame gối `3` với `nop_bai/p1/2.json` của Phạm Văn Hùng: phát hiện `43` khối `x < 0`, `10` khối `> 40 m`, `2` khối `< 10` điểm, xe buýt `(28,5; 0,3)` gán `Car` thay vì `Van`, thiếu `4` Pedestrian và `1` Car ở frame 3 so với `2.json`, cùng `36` chỗ lệch tại frame gối `3` (`4` Pedestrian lệch hướng `161,5°–172,5°`, `6` khối lệch kích thước `> 15%`, khác lớp `Car/Van` tại `(38,2; 3,4)`). Đã ghi đầy đủ vào `KIEM_CHEO.md` (trạng thái `Chưa sửa`).
+  - Kiểm chéo 2 vòng phần Nguyễn Đăng Khoa (Job 77 `11:08` 85 khối → `nop_bai/p1/1.json` `15cd7f0` 56 khối): xác nhận Khoa đã xóa hết `43` khối `x < 0`, bổ sung xe buýt `Van` (`0–3`) và cụm Pedestrian ở frame 3; còn tồn xe `(41,0→39,6; 3,2–3,4)` vượt `40 m` thực ở f0–2 (`44,2/43,2/41,2 m`), 2 Pedestrian lơ lửng `< 10` điểm ở f2 (`3` và `0` điểm), thiếu 3 vật ở f3 so với `2.json`, cùng lệch hướng (`4` Pedestrian) và lệch kích thước `> 15%` (`9` khối, gồm xe buýt `9,69` vs `7,60 m` `[27%]` và Cyclist `20%/30%`) tại frame gối 3. Đã cập nhật trạng thái vào `KIEM_CHEO.md`.
 - Phase 2, bàn giao `gid` và xử lý ca khó: [Chưa điền]
 - Vai trò bổ sung / đóng góp khác:
-  - Rà soát hướng và kích thước tại 4 frame gối (`3, 7, 11, 16`) trên backup `11:08` kết hợp `nop_bai/p1/2.json`: frame `3` (`4` lệch hướng, `6` lệch kích thước), frame `7` (`0` lệch hướng, `9` lệch kích thước tới `108%` và `1` khác lớp `Van/Car`), frame `11` (chưa đối chiếu được do Job 79 trống frame 11 và Job 80 đang là dự thảo 119 khối `auto`), frame `16` (`9` lệch hướng, `6` lệch kích thước trên `11` cặp khớp, cộng `43` khối chỉ Job 81 có do trùng lặp và Job 80 chưa nhập bản chỉnh). Đã ghi biên bản vào `KIEM_CHEO.md`.
+  - Rà hướng và kích thước tại 4 frame gối (`3, 7, 11, 16`) trên bộ tệp mới nhất (`1.json`, `2.json`, `4.json` và Job 79/81 `11:47`): frame 3 (`4` lệch hướng, `9` lệch kích thước), frame 7 (`0` lệch hướng, `10` lệch kích thước tới `108%`), frame 11 (xe buýt lệch L `26%`, H `24%`; xe `(31,2; 3,6)` lệch W `15%`), frame 16 (đối chiếu với `4.json` 5 khối, cần khớp lại sau khi cả hai dọn vật ngoài ảnh). Đã xác minh trên ảnh camera `16–22` xe ngược chiều `(26,4→20,3; 4,0)` là minibus Volkswagen T4 (`Van`) phục vụ chốt `QUYET_DINH.md #3`.
 
 ## 4. Minh chứng
 
 Điền thời điểm, commit, dòng sổ hoặc kết quả liên quan sau khi có dữ liệu.
 
-- Bản gốc: `nop_bai/p1/goc/5.json` [Chưa xuất — chờ xử lý lỗi Job 81 hoặc xác nhận xuất], `nop_bai/p2/goc/5.json` [Chưa có].
+- Bản gốc: `nop_bai/p1/goc/5.json` [Chưa xuất — chờ hoàn tất chỉnh sửa vòng cuối Job 81], `nop_bai/p2/goc/5.json` [Chưa có].
 - Bản sau kiểm chéo: `nop_bai/p1/5.json` [Chưa xuất], `nop_bai/p2/5.json` [Chưa có].
-- Mục liên quan trong `QUYET_DINH.md`, `SO_ID.csv`, `KIEM_CHEO.md`: 7 dòng kiểm chéo và rà hướng/kích thước Phase 1 trong `KIEM_CHEO.md` (12/12/2026); `QUYET_DINH.md` và `SO_ID.csv` [Chưa có mục cá nhân].
-- Minh chứng khác: Rà soát trực tiếp trên tệp backup Task 62 (`11:08`, lưu ngoài repo, không commit ZIP) và `nop_bai/p1/2.json`.
+- Mục liên quan trong `QUYET_DINH.md`, `SO_ID.csv`, `KIEM_CHEO.md`: 7 dòng kiểm chéo và rà hướng/kích thước Phase 1 trong `KIEM_CHEO.md` (cập nhật 12/12/2026 trên `1.json`, `2.json`, `4.json` và backup `11:47`); `QUYET_DINH.md` và `SO_ID.csv` [Chưa có mục cá nhân].
+- Minh chứng khác: Rà soát bằng PCD gốc (`cvat/d26_nhom_backup.zip`), ảnh camera `frame 16–24` và 2 bản backup Task 62 (`11:08`, `11:47`, lưu ngoài repo).
 
 ## 5. Tự đánh giá và bài học
 
