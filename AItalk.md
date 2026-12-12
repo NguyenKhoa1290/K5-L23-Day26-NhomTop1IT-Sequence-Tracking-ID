@@ -18,12 +18,18 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 - Theo nhật ký origin: đã tạo mẫu báo cáo, phân công và task CVAT 62 với job 77–81.
 - Theo nhật ký origin: đã sao lưu và sửa 72 byte lỗi cuối AOF Redis để khôi phục CVAT.
-- Theo nhật ký origin: đã kiểm tra importer, cách chia segment và đăng nhập trước khi restore; không dùng mô hình gán nhãn.
+- Theo nhật ký origin: đã kiểm tra importer, chia segment, đăng nhập và gửi restore (202); không dùng mô hình gán nhãn.
 - Rà soát cục bộ trước pull: nop_bai/ chỉ có .gitkeep, báo cáo chưa điền kết quả, ba sổ mới có trong mau/; chưa kiểm tra CVAT/LMS.
 - Đã đọc đề, guideline, quy trình và công cụ; xác định Bùi Văn Thắng phụ trách frame 11–16, QC phần Toàn, phối hợp Lượng/Toàn.
 - Các mẫu tài liệu đã tạo từ lượt trước; thông tin chuẩn bị và rà soát cũ được gộp để giữ tối đa 10 mục.
 
 ## Nhật ký gần nhất
+
+### 2026-12-12 10:08 (GMT+7) | Codex | Tra cứu hướng trục cuboid
+- Đọc AItalk.md, AGENTS.md, GUIDELINE.md, data/NOTICE.md và kiểm tra trạng thái Git sạch.
+- Tra cứu tài liệu chính thức CVAT: X đỏ/dài, Y xanh lá/rộng, Z xanh dương/cao; có tùy chọn hiển thị hướng cuboid.
+- NOTICE xác nhận dữ liệu đã chuyển sang hệ cố định; không suy ra hướng trục cảnh chỉ từ quy ước KITTI thô.
+- Chỉ hướng dẫn thao tác xem trục và quy tắc hướng khối, không quyết định hoặc sửa nhãn; tiếp theo đồng bộ chính nhật ký.
 
 ### 2026-12-12 10:04 (GMT+7) | Codex | Đồng bộ Git và gộp nhật ký
 - Pull --rebase --autostash đã fast-forward main từ 86440ef lên f425879; khôi phục autostash xung đột riêng AItalk.md.
@@ -71,7 +77,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 ### 2026-12-12 | Codex | Task đã tạo
 - Restore hoàn tất, task mới ID 62 thuộc tài khoản được yêu cầu.
 - Kiểm tra model Job trước khi cấu hình năm segment không đều; chưa thêm nhãn.
-
-### 2026-12-12 | Codex | Theo dõi restore
-- API đã nhận yêu cầu restore (202); kiểm tra trạng thái xử lý và cấu trúc Segment/Job.
-- Đang chuẩn bị chia đúng 5 khoảng frame của TEAM.md.
