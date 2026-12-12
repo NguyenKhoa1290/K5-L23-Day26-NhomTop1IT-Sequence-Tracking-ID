@@ -35,6 +35,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Giữ nguyên các lỗi frame gối; không sửa nhãn, hiện vật hoặc bản gốc.
 - git diff --check đạt; commit d9f7a1c đã push thành công lên origin/main.
 
+### 2026-12-12 12:11 (GMT+7) | Codex | Sửa bàn giao theo yêu cầu người dùng
+- Người dùng yêu cầu chỉ gửi prompt trong chat, xóa HANDOFF_ANTIGRAVITY.md và sửa commit vừa tạo.
+- Kiểm tra HEAD là commit bàn giao chưa push, working tree sạch; đã xóa tệp prompt khỏi Git và thư mục làm việc.
+- Khôi phục nhật ký trước commit bàn giao rồi ghi nhận sửa sai; amend commit chỉ giữ nhật ký, không đưa prompt vào repo.
+- Commit sửa 1768991 đã bỏ tệp prompt; origin/main cũng không có tệp này. Push bị từ chối do cập nhật đồng thời; giữ sửa cục bộ, không force-push hoặc sửa thay đổi của thành viên khác.
+
 ### 2026-12-12 12:03 (GMT+7) | Antigravity | Kiểm tra Job 81 mới chỉnh (`11:47`), đối chiếu ảnh camera và `1/2/4.json`
 - Dùng browser subagent kiểm chỉ đọc Task 62 và tải `D:\task62_backup_check.zip` (`11:47`); đồng bộ `main` lên `a21079b`; chạy script tính quỹ đạo `x_ego` trên 25 PCD, xem đủ 9 ảnh camera `16–24` và đối chiếu `1.json`, `2.json`, `4.json`, Job 79/81.
 - Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`, `nop_bai/p1/{1,2,4}.json`, `D:\task62_backup_check.zip`.
@@ -79,9 +85,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Overview thực tế là 50 Shape; chưa có bản 68 khối trên CVAT. Client ID sau tải lại không giữ thứ tự cũ, không tiếp tục dựa vào ánh xạ cũ.
 - Mở Make a copy để kiểm tra thao tác, phát hiện thẻ nguồn là Van; đã nhấn Escape hủy, chưa đặt/lưu khối mới.
 - Cần người dùng chỉ/zoom vật thiếu cụ thể trước khi căn ba hình chiếu; không đánh dấu hoàn tất. Git checkpoint trước chưa push được do origin cập nhật; giữ cục bộ.
-
-### 2026-12-12 11:50 (GMT+7) | Codex | Chuyển sang chỉnh trực tiếp
-- Sau khi người dùng báo nhập xong, Overview Job 80 thực tế có 50 Shape: 8 Car, 11 Van, 28 Pedestrian, 3 Cyclist; không phải 68.
-- Frame 11 vẫn có 9 khối; giữ nguyên nhãn hiện tại, không ghi đè bằng file hoặc tạo goc/.
-- Người dùng xác nhận bỏ import và chỉnh trực tiếp trên CVAT; tiếp tục bổ sung vật thấy trong camera.
-- Việc còn lại: tạo và chỉnh cuboid qua UI, kiểm ba hình chiếu, lưu theo từng phần.
