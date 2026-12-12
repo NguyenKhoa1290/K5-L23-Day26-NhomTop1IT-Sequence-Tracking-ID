@@ -29,6 +29,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 18:32 (GMT+7) | Antigravity | Hoàn tất Phase 2 khúc Thắng (`nop_bai/p2/4.json`, `goc/4.json`) và cập nhật `SO_ID.csv`
+- CVAT devtunnel đóng; đối chiếu `nop_bai/p1/nhom.json`, `nop_bai/p2/2.json`, `SO_ID.csv` (`gid 1–17`) và truy vết PCD liên tục `f7→f17` để dựng trọn bộ Track/Shape khúc `11–16` đúng schema CVAT.
+- Tệp liên quan: `nop_bai/p2/4.json`, `nop_bai/p2/goc/4.json`, `SO_ID.csv`, `TEAM.md`, `report/team/2A202603150_BuiVanThang.md`, `report/team/group_report.md`, `AItalk.md`, `D:\Downloads\P2-Thang_backup.zip` (ngoài repo).
+- Kết quả: Xuất `4.json`/`goc/4.json` (SHA256 `3cb25248...`, `11` Track + `4` Shape 1-frame, `15` `gid` kế thừa trong `1–17`, `0` ID mới; chứng minh `f16 (16,32;-7,83)=gid 6` lệch `0,08 m`, `f14 (16,43;-6,11)=gid 13`, `f14 Car=gid 15`; xóa 1 trùng f11 & 1 rác `x<0` f13); kiểm `ghep.khoi()` đạt `0` lỗi và `kiem_tra.py --phase 2` giảm còn `7` lỗi.
+- Việc còn lại: Commit/push; mở khóa cho Toàn cấp `gid 18–20` & xuất `p2/5.json`; chờ Khoa (`1.json`), Lượng (`3.json`), Toàn (`5.json`) để kiểm chéo P2, ghép `p2/nhom.json` và nộp LMS.
+
 ### 2026-12-12 15:59 (GMT+7) | Antigravity | Kiểm ổn định Track `p2/2.json`, hoàn thiện phần không bị chặn của Toàn & tạo script chốt P2
 - Chạy `scratch/audit_p2_hung.py` kiểm `nop_bai/p2/2.json` (`17` Track `f3–7`), đọc `QUYET_DINH.md`, `KIEM_CHEO.md`, báo cáo Hùng; viết & kiểm `--dry-run` `scratch/finalize_p2_toan.py`.
 - Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `report/team/group_report.md`, `AItalk.md` (không sửa `nop_bai/p1/` hay tệp của thành viên khác).
@@ -80,9 +86,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Ghép 282 Shape/25 frame vào nhom.json; backup ZIP ở thư mục tạm ngoài repo; bản gốc 5 người giữ nguyên.
 - kiem_tra đạt 0 lỗi/0 cảnh báo; còn 51 bất đồng (f3/7/11/16: 17/11/13/10), ghi CSV và báo cáo nhóm.
 - Đã push commit Phase 1 (00aeab5); CSV bị gitignore nên bổ sung riêng vào Git để minh chứng 51 bất đồng, không khẳng định đạt QC.
-
-### 2026-12-12 12:27 (GMT+7) | Antigravity | Hậu kiểm `5.json`, chạy thử `ghep.py` 5/5 tệp và cập nhật tiến độ/báo cáo Thắng
-- Kiểm trạng thái sau khi pull `0de2dd5` (đủ `1..5.json` + bản gốc; `kiem_tra.py` chỉ còn 1 lỗi thiếu `nhom.json`); hậu kiểm độc lập `nop_bai/p1/5.json` (77 Shape) với PCD/ảnh và chạy thử `tools/ghep.py` ngoài repo trên cả 5 tệp.
-- Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603150_BuiVanThang.md`, `AItalk.md`, `nop_bai/p1/{1..5}.json` (không sửa nhãn hay bản gốc).
-- Kết quả: Xác nhận `5.json` đạt 5/5 mục QC (`0` lỗi ngoài ảnh/`<10` điểm/`>40 m`/hướng/lớp; lưu ý nhỏ VW f22 `bot-gz=-0,55 m`); ghép thử ra `282` khối, `0` lỗi khác lớp, `51` dòng bất đồng (f3: `17`, f7: `11`, f11: `13`, f16: `10`); đã cập nhật `KIEM_CHEO.md`, `TEAM.md` và báo cáo Thắng.
-- Việc còn lại: Commit/push cập nhật; chờ Thắng quyết định chỉnh frame gối `11/16` trên `4.json` (giữ `goc/4.json`) cùng các thành viên xử lý `51` dòng bất đồng trước khi trưởng nhóm ghép và chốt `nop_bai/p1/nhom.json`.
