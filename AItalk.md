@@ -24,10 +24,16 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Phase 1 dùng Cuboid Shape, gid để trống; Phase 2 gộp Track, vật một frame giữ Shape và điền gid.
 - Đã đọc đề, guideline, quy trình và công cụ; Bùi Văn Thắng phụ trách frame 11–16, QC phần Toàn; backup gốc gồm 25 PCD binary (trục X trước/Y trái/Z lên).
 - Job 78 của Hùng đã xuất `nop_bai/p1/goc/2.json` (63 Shape, `3778a4e`) và `nop_bai/p1/2.json` (69 Shape, `bb1b32d`); backup task chung gồm 5 job nên cần tách từng job thành list 1 phần tử cho `ghep.py`.
-- Job 80 hiện đã xuất 50 Shape vào 4.json/goc/4.json (trùng hash); Job 77 xuất 56 Shape vào 1.json/goc/1.json (15cd7f0); chưa chốt Phase 1 nhóm.
+- Đã xuất Phase 1 + gốc cho Khoa (`1.json`, 56), Hùng (`2.json`, 84 / gốc 63), Thắng (`4.json`, 50) và Toàn (`5.json`, 77); chờ Lượng (`3.json`) và ghép `nhom.json`.
 - PCD `d26_nhom_backup.zip` dùng tọa độ thế giới (`x_ego` tiến từ `-3,1 m` f0 lên `+16,9 m` f24), khoảng cách 40 m phải tính từ `(x_ego, y_ego)`.
 
 ## Nhật ký gần nhất
+
+### 2026-12-12 12:20 (GMT+7) | Antigravity | Cập nhật Job 81 (77 khối chuẩn), xuất `5.json`/`goc/5.json` và cập nhật biên bản
+- Đo PCD + ảnh crop f17/f24, cập nhật trực tiếp CVAT Job 81 thành 77 Shape `manual`, tải `D:\task62_p1_clean81.zip` (`testzip=None`), đồng bộ `main`, xuất `nop_bai/p1/5.json` & `goc/5.json` (trùng SHA256 `a3f5132f...`) và cập nhật `KIEM_CHEO.md`, `TEAM.md`, báo cáo Toàn.
+- Tệp liên quan: `nop_bai/p1/5.json`, `nop_bai/p1/goc/5.json`, `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`, `D:\task62_p1_clean81.zip`.
+- Kết quả: 77 khối (`8/10/11/8/8/9/8/8/7`, `16 Van`/`15 Car`/`46 Pedestrian`, `0` Track, `gid` trống) xử lý đủ 5 mục QC của Thắng; `tools/kiem_tra.py --phase 1 --so-nguoi 5` còn 3 lỗi (thiếu `3.json`, `goc/3.json`, `nhom.json`), `0` cảnh báo.
+- Việc còn lại: Commit & push hiện vật Phase 1 của Toàn lên `origin/main`; chờ Lượng nộp `3.json` và nhóm xử lý lệch frame gối trước khi ghép `nhom.json`.
 
 ### 2026-12-12 | Codex | Chuẩn bị ghép Phase 1
 - Người dùng yêu cầu Lượng/Toàn nộp 3/5 cùng goc; xuất lại 1.json giữ lớp Van, đủ tệp thì ghép và push Phase 1.
@@ -79,9 +85,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Đã commit hiện vật Job 77, rebase lên origin/main có xung đột riêng AItalk.md.
 - Giải quyết bằng giữ nhật ký mới từ remote, bổ sung mục Job 77 và xoay vòng còn 10 mục.
 - Rebase thành công; hiện vật Job 77 đã push origin/main ở commit 15cd7f0.
-
-### 2026-12-12 11:57 (GMT+7) | Codex | Hoàn tất lưu hiện vật cá nhân và kiểm tra cổng Phase 1
-- Đã xuất bản Shape hiện tại của người dùng, lưu 4.json/goc/4.json 50 cuboid; hash hai bản trùng, frame 11–16 và gid trống.
-- Phát hiện rebase đang diễn ra khi lưu hiện vật; giữ nhánh dự phòng, gộp nhật ký hai phía, bỏ marker xung đột và hoàn tất rebase; push tới 995c4c5 thành công, không force-push.
-- Lệnh kiem_tra ban đầu lỗi mã hóa cp1252; chạy lại với PYTHONIOENCODING=utf-8: Phase 1 chưa đạt 7 lỗi do thiếu 1.json/3.json/5.json cùng goc và nhom.json.
-- Chưa tạo P2 hoặc sửa nhãn; cần kiểm chéo, đủ hiện vật ba thành viên còn lại và chốt Phase 1 nhóm trước tracking.
