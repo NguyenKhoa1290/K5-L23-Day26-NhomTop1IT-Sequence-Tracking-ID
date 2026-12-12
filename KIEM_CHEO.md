@@ -14,4 +14,4 @@
 | P1 | Hùng → Lượng | 7–8 | Xe tối màu chạy ngược chiều tại (34–35; 3,5) | Lượng gán Car, Hùng gán Van → chờ chốt trong QUYET_DINH.md | Chưa |
 | P1 | Hùng → Lượng | 7–8 | Car đỗ bên trái tại (29,0; 6,5) | Thiếu khối (22 điểm LiDAR ở frame 7, thấy trong ảnh) → kiểm tra và bổ sung | Chưa |
 | P1 | Hùng → Lượng | 7–8 | Pedestrian tại (33,6; −4,6) rộng 0,29 m; (14,5; −6,7) 0,43 × 0,48 m | Kích thước người đi bộ dao động mạnh, lệch > 15% so với khúc 2 ở frame 7 → ôm lại theo đám điểm | Chưa |
-| P1 | Hùng → Lượng | 9–11 | Cả khúc | Chưa gán xong (lần kiểm lại: frame 9 có 12 khối, frame 10 có 5, frame 11 chưa có) | Chưa |
+| P1 | Hùng → Lượng | 9–11 | Cả khúc | Chưa gán xong (kiểm lại lần 2: frame 9 có 12 khối, frame 10 có 12, frame 11 chưa có) | Chưa |
