@@ -28,6 +28,20 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 | Codex | Xuất Phase 1 Job 77
+- API ghi nhận 56 Shape, 14 khối mỗi frame 0–3; không có Track, gid trống.
+- Xuất 1.json và goc/1.json giống nhau; ánh xạ label/spec ID thành tên, giữ nguyên hình học và giá trị thuộc tính.
+- Kiểm finite/kích thước dương/phạm vi frame đạt; cập nhật báo cáo cá nhân bằng dữ liệu thực tế.
+- git diff --check đạt; origin/main có thêm 2 commit, sẽ rebase trước khi push; chưa chốt Phase 1 toàn nhóm.
+
+### 2026-12-12 | Codex | Tiếp nhận Phase 1 của Khoa
+- Người dùng báo hoàn tất Phase 1; đọc quy định và kiểm tra hiện vật: mới có 2.json, 4.json và bản gốc.
+- Chuẩn bị kiểm tra Job 77 và xuất kết quả, không sửa nhãn hay ghi đè bản gốc đã tồn tại.
+
+### 2026-12-12 | Codex | Đồng bộ repo
+- Đã commit hiện vật Job 77, rebase lên origin/main có xung đột riêng AItalk.md.
+- Giải quyết bằng giữ nhật ký mới từ remote, bổ sung mục Job 77 và xoay vòng còn 10 mục.
+
 ### 2026-12-12 11:57 (GMT+7) | Codex | Hoàn tất lưu hiện vật cá nhân và kiểm tra cổng Phase 1
 - Đã xuất bản Shape hiện tại của người dùng, lưu 4.json/goc/4.json 50 cuboid; hash hai bản trùng, frame 11–16 và gid trống.
 - Phát hiện rebase đang diễn ra khi lưu hiện vật; giữ nhánh dự phòng, gộp nhật ký hai phía, bỏ marker xung đột và hoàn tất rebase; push tới 995c4c5 thành công, không force-push.
@@ -69,21 +83,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Người dùng yêu cầu tiếp tục sau bước bàn giao chọn tệp; chưa suy đoán bản 68 khối đã import thành công.
 - Giữ phạm vi Phase 1, frame 11–16, không sửa Job 81 hoặc bản goc/ đã có.
 - Việc còn lại: đọc trạng thái CVAT trực tiếp, rà ba hình chiếu và bổ sung vật đủ điều kiện còn thiếu.
-
-### 2026-12-12 11:32 (GMT+7) | Antigravity | Ghi biên bản kiểm chéo phần Khoa, rà hướng/KT frame gối và cập nhật tiến độ
-- Đồng bộ `main` lên `5c982c8`; ghi 7 dòng kiểm chéo phần Khoa (Job 77), rà hướng/kích thước 4 frame gối (`3, 7, 11, 16`) và tự rà Job 81 vào `KIEM_CHEO.md`, cập nhật `TEAM.md` và `report/team/2A202603121_TrinhXuanToan.md`.
-- Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`.
-- Kết quả: Hoàn thành vòng 1 kiểm chéo phần Khoa và rà hướng/kích thước theo vai trò STT 5; tạm chưa ghi `nop_bai/p1/goc/5.json` và `5.json` do bản `11:08` còn lỗi chồng lặp và sai hướng nặng.
-- Việc còn lại: Kiểm tra `git status`/diff và `tools/kiem_tra.py`, commit/push thay đổi tài liệu; chờ Toàn xác nhận dọn Job 81 trên CVAT hay xuất nguyên bản `11:08`.
-
-### 2026-12-12 11:31 (GMT+7) | Antigravity | Tìm và phân tích backup Task 62 (11:08), PCD gốc và 4 frame gối
-- Người dùng hủy subagent trình duyệt và báo đã tải tệp; tìm thấy `D:\task_d26-nhomtop1it-p1_backup_2026_12_12_04_06_19.zip` (`11:08`, ngoài repo) và chạy 2 script chỉ đọc đối chiếu với PCD gốc và `nop_bai/p1/2.json`.
-- Tệp liên quan: `D:\task_d26-nhomtop1it-p1_backup_2026_12_12_04_06_19.zip`, `cvat/d26_nhom_backup.zip`, `nop_bai/p1/2.json`, `tools/ghep.py`.
-- Kết quả: Xác nhận mặt đất PCD tăng từ `-0,57 m` (f16) lên `+0,54 m` (f24); Job 81 có 236 khối (`152 manual/74 auto/10 semi-auto`) nhưng chồng lặp 2–3 lớp (f16: 54 khối), 53 khối `x<0`, 15 `>40m`, 4 `<10` điểm, Cyclist ngược `180°`; Job 77 có 85 khối (`43 x<0`, `10 >40m`, 36 điểm lệch frame gối 3).
-- Việc còn lại: Ghi biên bản kiểm chéo và cập nhật tiến độ, báo cáo cá nhân trung thực theo hiện vật đã kiểm tra.
-
-### 2026-12-12 11:30 (GMT+7) | Codex | Đối chiếu phản hồi thiếu nhãn
-- Người dùng phản ánh thiếu vật; đọc trực tiếp frame 15 trên CVAT: Items 14, vẫn là bản dự đoán ban đầu.
-- Bản đã rà 68 khối có bổ sung người trong nhóm bên phải, người phía trái và xe bị che; chưa được áp dụng vào CVAT.
-- Mở lại Import annotation to job 80, chọn Datumaro 3D 1.0 và giữ Replace; chờ người dùng chọn job80_reviewed.zip.
-- Chưa khẳng định hoàn thành hoặc sửa thêm nhãn; bàn giao bước chọn tệp do quyền đọc file của công cụ Chrome còn thiếu.
