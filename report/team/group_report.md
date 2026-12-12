@@ -1,40 +1,54 @@
 # Báo cáo nhóm — Day 26
 
-## 1. Thông tin nhóm
+> Mẫu để nhóm tự điền sau khi thực hiện. Không xem thông tin chưa điền là kết quả đã đạt.
 
-- Tên nhóm: ...
-- Số thành viên: ...
-- Thành viên, MSSV, khúc frame và vai trò: xem [TEAM.md](../../TEAM.md)
+## 1. Thông tin
 
-## 2. Quy trình phối hợp và hiệu chỉnh
+- Tên nhóm, lớp, ngày thực hiện: [Chưa điền]
+- Link repo công khai: [Chưa điền]
+- Số thành viên: 5; danh sách, frame và phân công: [TEAM.md](../../TEAM.md).
 
-Tóm tắt kết quả buổi hiệu chỉnh frame 0 và frame 12 (số điểm bất đồng ban đầu, các quy ước nhóm đã chốt trong `QUYET_DINH.md`).
+## 2. Hiệu chỉnh và phối hợp
 
-...
+- Kết quả gán độc lập frame 0 và 12, số điểm bất đồng ban đầu: [Chưa điền]
+- Quy ước đã thống nhất, lý do và mục tương ứng trong `QUYET_DINH.md`: [Chưa điền]
+- Quy trình kiểm chéo, xử lý frame gối và bàn giao ID thực tế: [Chưa điền]
 
-## 3. Số liệu bất đồng trước và sau xử lý
+## 3. Kết quả và bất đồng trước / sau xử lý
 
-Ghi số dòng trong `khac_biet_p1.csv` và `khac_biet_p2.csv` ở lần ghép đầu tiên và sau khi cả nhóm sửa xong:
+Đếm dòng dữ liệu, không tính dòng tiêu đề; ghi nhận lần đầu trước khi tệp báo cáo bị ghi đè.
 
-| Phase | Số dòng bất đồng ban đầu | Số dòng sau khi xử lý | Loại lỗi gặp nhiều nhất |
-|---|---:|---:|---|
-| Phase 1 (`khac_biet_p1.csv`) | ... | ... | ... |
-| Phase 2 (`khac_biet_p2.csv`) | ... | ... | ... |
+| Phase | Số dòng ban đầu | Số dòng sau xử lý | Loại lỗi phổ biến | Minh chứng |
+|---|---|---|---|---|
+| Phase 1: `khac_biet_p1.csv` | [Chưa điền] | [Chưa điền] | [Chưa điền] | [Chưa điền] |
+| Phase 2: `khac_biet_p2.csv` | [Chưa điền] | [Chưa điền] | [Chưa điền] | [Chưa điền] |
+
+- Kết quả gán cuboid, tracking và kiểm tra 25 frame: [Chưa điền]
+- Commit Phase 1 và thời điểm push: [Chưa điền]
+- Kết quả kiểm tra từng phase: [Chưa điền]
 
 ## 4. Ba ca khó nhất
 
-Nêu 3 trường hợp khó nhất nhóm gặp phải (ghi rõ frame, vật / `gid`, các ý kiến khác nhau, cách nhóm chốt và lý do):
+Ghi frame, vật / `gid`, các ý kiến khác nhau, quyết định, lý do và minh chứng.
 
-1. ...
-2. ...
-3. ...
+1. [Chưa điền]
+2. [Chưa điền]
+3. [Chưa điền]
 
-## 5. Tổng hợp đóng góp
+## 5. Đóng góp thực tế
 
-Chi tiết đóng góp của từng thành viên nằm trong [TEAM.md](../../TEAM.md) và các tệp `report/team/<MSSV>_<HoTen>.md`.
+| Thành viên | Việc đã làm và minh chứng | Báo cáo cá nhân |
+|---|---|---|
+| Nguyễn Đăng Khoa | [Chưa điền] | [Xem báo cáo](2A202603168_NguyenDangKhoa.md) |
+| Phạm Văn Hùng | [Chưa điền] | [Xem báo cáo](2A202603161_PhamVanHung.md) |
+| Lê Đức Lượng | [Chưa điền] | [Xem báo cáo](2A202603137_LeDucLuong.md) |
+| Bùi Văn Thắng | [Chưa điền] | [Xem báo cáo](2A202603150_BuiVanThang.md) |
+| Trịnh Xuân Toàn | [Chưa điền] | [Xem báo cáo](2A202603121_TrinhXuanToan.md) |
 
-## 6. Nếu làm lại (đề xuất bổ sung guideline)
+## 6. Bài học và đề xuất
 
-Những quy ước nào nhóm thấy nên bổ sung vào `GUIDELINE.md` hoặc quy trình kiểm chéo để giảm sai lệch giữa các thành viên:
+- Khó khăn thực tế: [Chưa điền]
+- Đề xuất bổ sung guideline hoặc cải thiện kiểm chéo: [Chưa điền]
+- Tình trạng hoàn thiện bộ sổ, repo và nộp LMS: [Chưa điền]
 
-...
+Thành viên tự viết và giải thích nội dung báo cáo theo [RULES.md](../../RULES.md).
