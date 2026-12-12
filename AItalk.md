@@ -29,6 +29,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 19:35 (GMT+7) | Antigravity | Kiểm ổn định `p2/3.json` (Lượng), kiểm 3 gối `7/11/16` & ghi nhận QC đạt `0` lỗi cho Toàn (`1dfea45`)
+- Đồng bộ `origin/main` (`6b76fae` Lượng + `1dfea45` Thắng QC xác nhận `p2/5.json` đạt `0` lỗi), chạy `scratch/audit_p2_2345.py` kiểm `nop_bai/p2/3.json`, `SO_ID.csv` và ghép `--track` chuỗi `2/3/4/5.json` (`f3–24`).
+- Tệp liên quan: `KIEM_CHEO.md`, `report/team/2A202603121_TrinhXuanToan.md`, `report/team/group_report.md`, `AItalk.md`, `nop_bai/p2/{2,3,4,5}.json`, `SO_ID.csv`.
+- Kết quả: `p2/3.json` (`14` Track + `3` Shape, `goc/3.json` trùng 100%) có `0` lỗi hướng `> 15°` (`max_dyaw ≤ 12,7°`); ghép `2/3/4/5.json` tạo liền mạch `20` Track (`gid 1–20`) với **`0` lỗi tại cả 3 frame gối `7, 11, 16`**; `SO_ID.csv` khớp 100% 4 tệp; cập nhật xác nhận QC `1dfea45` vào báo cáo Toàn & `group_report.md`; `kiem_tra.py --phase 2` còn `3` lỗi (`1.json`, `goc/1.json`, `nhom.json`).
+- Việc còn lại: Commit/push cập nhật; chỉ còn chờ Khoa nộp `p2/1.json` để Toàn kiểm chéo P2 phần Khoa, rà nốt gối `f3` trong `khac_biet_p2.csv`, trưởng nhóm ghép `nhom.json` và Toàn tự nộp LMS.
+
 ### 2026-12-12 19:33 (GMT+7) | Antigravity | Kiểm chéo chính thức Phase 2 phần Toàn (`nop_bai/p2/5.json`) và cập nhật tiến độ
 - Pull `origin/main` (`6b76fae`, đủ `2/3/4/5.json` + bản gốc; Lượng đã xác nhận `p2/4.json` đạt `0` lỗi); chạy `scratch/audit_p2_toan.py` kiểm định lượng `nop_bai/p2/5.json` (`12` Track + `2` Shape f16) và chạy `ghep.ghep(..., track=True)` trên 4 tệp `2/3/4/5.json`.
 - Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603150_BuiVanThang.md`, `report/team/group_report.md`, `AItalk.md` (không sửa `nop_bai/p1/` hay tệp nhãn thành viên khác).
@@ -80,9 +86,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 ### 2026-12-12 | Codex | Chuẩn bị cấp gid Khoa
 - Đọc quy định và sổ SO_ID.csv (đang trống), fetch origin; người dùng yêu cầu cấp ID cho 14 vật frame 3.
 - Kiểm tra task Phase 2 và Track của Hùng trước khi lập bảng bàn giao; không sửa Phase 1.
-
-### 2026-12-12 12:36 (GMT+7) | Antigravity | Chuẩn bị Phase 2 cho Thắng (`nhom_p1_thang.zip` và sơ đồ Track f11–16)
-- Pull `origin/main` (`4fe6e00`), xác nhận `tools/kiem_tra.py --phase 1 --so-nguoi 5` đạt `0 lỗi, 0 cảnh báo`, kiểm CVAT thấy thêm Task 63 (`P2-Hung`, 282 Shape); `SO_ID.csv` còn trống (chưa có `gid` từ Khoa/Hùng/Lượng).
-- Tệp liên quan: `nop_bai/p1/nhom.json`, `SO_ID.csv`, `TEAM.md`, `AItalk.md`, `D:\Downloads\nhom_p1_thang.zip` (ngoài repo, không sửa `nop_bai/p1/`).
-- Kết quả: Tạo `D:\Downloads\nhom_p1_thang.zip` (`282` Shape, khớp tuyệt đối `nop_bai/p1/nhom.json`) và lập sơ đồ toàn bộ vật khúc f11–16 (`53` khối, lưu ý trùng đúp f11 `(22,5;-9,0)`, 3 Track đứt f16 vẫn có ở f17, `Car` f12–13 nối tiếp f10 và `Car` f14 nối SLK f21–24); cập nhật `TEAM.md`.
-- Việc còn lại: Commit/push `TEAM.md` & `AItalk.md`; nhờ Thắng tạo task `P2-Thang` từ `D:\Downloads\nhom_p1_thang.zip` trên CVAT và chờ `SO_ID.csv` từ người 1→2→3 để điền `gid`.
