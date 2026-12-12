@@ -29,6 +29,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 12:12 (GMT+7) | Antigravity | Kiểm chéo chính thức Job 81 (`12:03`) và đối chiếu frame gối 11, 16 (Thắng - QC)
+- Đồng bộ `main` qua rebase lên `d9f7a1c`; đọc chỉ đọc CVAT trực tiếp Job 81 (`12:03`, 80 Shape/0 Track) và Job 79 (`11:55`, 63 Shape/0 Track), đối chiếu PCD gốc + ảnh camera f11, f16–24 và `QUYET_DINH.md #3/#4`.
+- Tệp liên quan: `KIEM_CHEO.md`, `AItalk.md`, `nop_bai/p1/4.json`, `nop_bai/p1/goc/4.json` (giữ nguyên SHA256, không sửa nhãn hay bản gốc).
+- Kết quả: Ghi 5 dòng lỗi thực tế Job 81 (13 khối ngoài ảnh, trùng f17, xe buýt & Opel Corsa ngược `180°`, VW T4 sai lớp `Car→Van`, thiếu SLK f21/Corsa f19, Ped f20 lơ lửng `+0,96 m`, hướng 3 Ped phải loạn, thiếu `truncated`) và 2 dòng đối chiếu frame gối 16, 11 vào `KIEM_CHEO.md`.
+- Việc còn lại: Push lên `origin/main`; chờ Toàn/Lượng sửa và nộp `3.json`, `5.json` cùng bản gốc; chờ Thắng chốt có sửa các điểm frame gối của `4.json` (giữ nguyên `goc/4.json`) trước khi ghép Phase 1.
+
 ### 2026-12-12 | Codex | Ghi nhận kiểm chéo phần Hùng
 - Đọc quy định, biên bản và báo cáo Khoa; fetch origin, nhánh main đã đồng bộ.
 - Ghi đúng nhận xét của Khoa “Hùng tốt” vào KIEM_CHEO.md và báo cáo Khoa.
@@ -79,9 +85,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Repo mới có P1 của Hùng; chưa có 4.json/goc/4.json hoặc bản ghép. Main có 2 commit cục bộ và thiếu 2 commit origin theo thông tin đã fetch.
 - Không sửa thêm nhãn Shape; cần xuất bản hiện tại, giữ gốc trước kiểm chéo, rồi mới chuẩn bị Phase 2.
 - Việc còn lại: xác minh CVAT, xuất hiện vật và đồng bộ Git an toàn.
-
-### 2026-12-12 11:53 (GMT+7) | Codex | Xác minh lỗi và dừng bản sao chưa đặt
-- Giao diện báo lỗi tus HEAD tới localhost:8080 khi upload qua tunnel; người dùng chọn bỏ import, chỉnh trực tiếp.
-- Overview thực tế là 50 Shape; chưa có bản 68 khối trên CVAT. Client ID sau tải lại không giữ thứ tự cũ, không tiếp tục dựa vào ánh xạ cũ.
-- Mở Make a copy để kiểm tra thao tác, phát hiện thẻ nguồn là Van; đã nhấn Escape hủy, chưa đặt/lưu khối mới.
-- Cần người dùng chỉ/zoom vật thiếu cụ thể trước khi căn ba hình chiếu; không đánh dấu hoàn tất. Git checkpoint trước chưa push được do origin cập nhật; giữ cục bộ.
