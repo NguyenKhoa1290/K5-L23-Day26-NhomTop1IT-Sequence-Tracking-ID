@@ -24,10 +24,16 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Phase 1 dùng Cuboid Shape, gid để trống; Phase 2 gộp Track, vật một frame giữ Shape và điền gid.
 - Đã đọc đề, guideline, quy trình và công cụ; Bùi Văn Thắng phụ trách frame 11–16, QC phần Toàn; backup gốc gồm 25 PCD binary (trục X trước/Y trái/Z lên).
 - Job 78 của Hùng đã xuất `nop_bai/p1/goc/2.json` (63 Shape, `3778a4e`) và `nop_bai/p1/2.json` (69 Shape, `bb1b32d`); backup task chung gồm 5 job nên cần tách từng job thành list 1 phần tử cho `ghep.py`.
-- Đã xuất Phase 1 + gốc cho đủ 5 thành viên: Khoa (`1.json`, 56), Hùng (`2.json`, 84 / gốc 63), Lượng (`3.json`, 63), Thắng (`4.json`, 50), Toàn (`5.json`, 77); chờ xử lý lệch frame gối và ghép `nhom.json`.
+- Đã hoàn tất Phase 1 (`00aeab5`, `ĐẠT Phase 1: 0 lỗi, 0 cảnh báo`): đủ `1..5.json`, `goc/1..5.json` và `nhom.json` (282 Shape, 51 bất đồng ghi trong `khac_biet_p1.csv`); không sửa `nop_bai/p1/` nữa.
 - PCD `d26_nhom_backup.zip` dùng tọa độ thế giới (`x_ego` tiến từ `-3,1 m` f0 lên `+16,9 m` f24), khoảng cách 40 m phải tính từ `(x_ego, y_ego)`.
 
 ## Nhật ký gần nhất
+
+### 2026-12-12 12:32 (GMT+7) | Antigravity | Rà chi tiết 51 dòng `khac_biet_p1.csv` theo vai trò hướng/kích thước của Toàn
+- Kiểm tra `origin/main` (`e755a37` → rebase lên `74d2288`), chạy `tools/ghep.py` ngoài repo và `scratch/audit_51_diffs.py` đối chiếu điểm PCD trên 4 frame gối (`3, 7, 11, 16`); xác nhận `tools/kiem_tra.py --phase 1 --so-nguoi 5` báo `ĐẠT Phase 1: 0 lỗi, 0 cảnh báo`.
+- Tệp liên quan: `KIEM_CHEO.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`, `nop_bai/p1/{1..5,nhom}.json`, `khac_biet_p1.csv`.
+- Kết quả: Chốt phân rã 51 dòng bất đồng (`0` khác lớp, `8` lệch hướng `>15°`, `27` lệch KT `>15%`, `16` thiếu/thừa), cập nhật 3 dòng gối `3/7/11` trong `KIEM_CHEO.md` kèm chuẩn KT/hướng và cập nhật báo cáo Toàn.
+- Việc còn lại: Push cập nhật tài liệu; không sửa `nop_bai/p1/` sau commit `Phase 1` (`00aeab5`); sẵn sàng sang Phase 2 (tracking & nhận/cấp `gid` vào `SO_ID.csv` khi người 1–4 bàn giao).
 
 ### 2026-12-12 | Codex | Ghép Phase 1 đủ 5 người
 - Đọc quy định, fetch origin và xác nhận đủ 1–5.json cùng goc/1–5.json.
@@ -82,9 +88,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Kiểm tra HEAD là commit bàn giao chưa push, working tree sạch; đã xóa tệp prompt khỏi Git và thư mục làm việc.
 - Khôi phục nhật ký trước commit bàn giao rồi ghi nhận sửa sai; amend commit chỉ giữ nhật ký, không đưa prompt vào repo.
 - Commit sửa 1768991 đã bỏ tệp prompt; origin/main cũng không có tệp này. Push bị từ chối do cập nhật đồng thời; giữ sửa cục bộ, không force-push hoặc sửa thay đổi của thành viên khác.
-
-### 2026-12-12 12:03 (GMT+7) | Antigravity | Kiểm tra Job 81 mới chỉnh (`11:47`), đối chiếu ảnh camera và `1/2/4.json`
-- Dùng browser subagent kiểm chỉ đọc Task 62 và tải `D:\task62_backup_check.zip` (`11:47`); đồng bộ `main` lên `a21079b`; chạy script tính quỹ đạo `x_ego` trên 25 PCD, xem đủ 9 ảnh camera `16–24` và đối chiếu `1.json`, `2.json`, `4.json`, Job 79/81.
-- Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`, `nop_bai/p1/{1,2,4}.json`, `D:\task62_backup_check.zip`.
-- Kết quả: Job 81 còn 89 Shape (hết `x<0` và `<10` điểm, xe buýt đổi `Van` và thực tế `<40m`), nhưng còn vật thừa ngoài ảnh camera, trùng lặp f16/f17, xe buýt ngược hướng `180°`, hướng 3 Ped phải nhảy loạn, Ped `#55` f20 lơ lửng; đã cập nhật biên bản kiểm chéo `1.json` và 4 frame gối.
-- Việc còn lại: Commit & push cập nhật tài liệu; chờ Toàn sửa nốt các điểm cụ thể trên CVAT (hoặc xác nhận xuất) trước khi chốt `nop_bai/p1/goc/5.json` và `5.json`.
