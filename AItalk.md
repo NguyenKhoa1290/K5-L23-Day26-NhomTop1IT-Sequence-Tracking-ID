@@ -29,6 +29,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 23:22 (GMT+7) | Antigravity | Hoàn tất kiểm chéo độc lập P2 phần Khoa (`p2/1.json`) & rà bản ghép `p2/nhom.json` (Toàn)
+- Pull `origin/main` (`6bf8654` & `1b3c294` Phase 2 của Khoa), dừng tác vụ theo dõi nền; chạy `scratch/audit_p2_khoa_and_nhom.py` kiểm `nop_bai/p2/1.json`, `goc/1.json`, ghép độc lập `1..5.json`, đối chiếu `nhom.json` & `SO_ID.csv`, chạy `tools/kiem_tra.py --phase 1 & 2 --so-nguoi 5`.
+- Tệp liên quan: `KIEM_CHEO.md`, `report/team/2A202603121_TrinhXuanToan.md`, `report/team/group_report.md`, `AItalk.md`, `nop_bai/p2/{1..5,nhom}.json`, `khac_biet_p2.csv`, `SO_ID.csv`.
+- Kết quả: Xác nhận `p2/1.json` ĐẠT kiểm chéo độc lập (`goc/1.json` trùng SHA256 `9f589a01...`, `14` Track `f0–3`, `0,0%` KT jitter, `max_dyaw ≤ 10,0°`, `occluded` f2 cho `gid=3/14`); ghép độc lập trùng 100% `nhom.json` (`20` Track `f0–24`, `khac_biet_p2.csv` = `0` dòng qua đủ 4 gối `3/7/11/16`, khớp `20/20` `SO_ID.csv`); `kiem_tra.py` Phase 1 & Phase 2 đều đạt **`0 lỗi, 0 cảnh báo`**.
+- Việc còn lại: Commit/push hoàn tất phần Toàn; nhắc Toàn tự nộp link repo công khai trên LMS trước `23h59` và báo để cập nhật dòng LMS trong báo cáo cá nhân.
+
 ### 2026-12-12 | Codex | Kiểm định P2 và chuẩn bị bàn giao
 - kiem_tra đạt 0 lỗi/0 cảnh báo; 20/20 gid đúng lớp/phạm vi SO_ID, không trùng gid/frame, đủ f0–24.
 - Kiểm byte ban đầu lệch CRLF/LF; đối chiếu JSON xác nhận P1 và P2 thành viên 2–5 nguyên vẹn, goc/1 trùng 1.json.
@@ -79,9 +85,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Tệp liên quan: `nop_bai/p2/3.json`, `nop_bai/p2/goc/3.json`, `SO_ID.csv`, `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603137_LeDucLuong.md`, `report/team/group_report.md`, `AItalk.md`.
 - Kết quả: Trùng SHA256 `46875e3e...`; ghép `--track` chuỗi `2/3/4/5.json` (`f3–24`) ra `20` Track, **`0` lỗi** ở cả 3 frame gối `7/11/16`; `SO_ID.csv` sửa `gid=4` `frame_cuoi` `7→8` và khớp 100% `20/20` dòng; ghi kiểm chéo P2 `Lượng → Thắng` vào `KIEM_CHEO.md`; `kiem_tra.py --phase 2 --so-nguoi 5` giảm còn `3` lỗi (`p2/1.json`, `goc/1.json`, `p2/nhom.json`).
 - Việc còn lại: Commit & push hiện vật Phase 2 của Lượng lên `origin/main`; chờ Khoa nộp `p2/1.json`, trưởng nhóm ghép `p2/nhom.json` đạt `0` lỗi rồi Lượng tự nộp LMS.
-
-### 2026-12-12 18:45 (GMT+7) | Antigravity | Hoàn tất và nộp Phase 2 khúc Toàn (`nop_bai/p2/5.json`, `goc/5.json`, `gid 18–20`)
-- Pull `origin/main` (`4c285c5` của Thắng), xác nhận `5/5` vật f16 (`gid 3/5/6/9/11`), chạy `scratch/finalize_p2_toan.py --f16-gid 6 --apply` và `scratch/verify_p2_5_and_handoff.py` kiểm khớp với `4.json` & `SO_ID.csv`.
-- Tệp liên quan: `nop_bai/p2/5.json`, `nop_bai/p2/goc/5.json`, `SO_ID.csv`, `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `report/team/group_report.md`, `AItalk.md`, `D:\P2-Toan_final.zip` (ngoài repo).
-- Kết quả: Xuất `5.json`/`goc/5.json` (SHA256 `2e4ebc75...`, `12` Track + `2` Shape 1-frame f16, `14` `gid` gồm `11` kế thừa + cấp mới `18–20`, `occluded` f19/22, `outside` f19/20/23/24); kiểm `ghep.so_sanh --track` gối f16 `4.json–5.json` đạt **`0` lỗi**, ghép `f11–24` tạo `18` Track (`0` lỗi); `SO_ID.csv` đủ `20` dòng khớp `2/4/5.json`; `kiem_tra.py --phase 2` giảm còn `5` lỗi (`1/3/nhom.json`).
-- Việc còn lại: Commit/push hiện vật Phase 2 của Toàn; chờ Thắng kiểm chéo P2 phần Toàn, chờ Khoa (`1.json`) & Lượng (`3.json`) để Toàn kiểm chéo P2 phần Khoa, rà `khac_biet_p2.csv`, ghép `nhom.json` và Toàn tự nộp LMS.
