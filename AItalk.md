@@ -29,6 +29,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 12:43 (GMT+7) | Antigravity | Chuẩn bị Phase 2 cho Toàn (`D:\P2-Toan_tracks_cho_gid.zip` & khớp sẵn 7 `gid` của Khoa)
+- Đồng bộ `origin/main` (`963770a`, đã có `SO_ID.csv` `gid 1–14` của Khoa `2cb431e`), kiểm chỉ đọc CVAT thấy Task 63 `P2-Hung` (`17` Track f3–8, `gid` trống); chạy `tools/ghep.py`, `scratch/trace_all_objects.py`, `scratch/trace_gids_1_14.py`, `scratch/build_p2_toan.py`.
+- Tệp liên quan: `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `SO_ID.csv`, `nop_bai/p1/nhom.json`, `AItalk.md`, `D:\nhom_p1_toan.zip`, `D:\P2-Toan_tracks_cho_gid.zip` (2 tệp ZIP ngoài repo, không sửa `nop_bai/p1/`).
+- Kết quả: Tạo `D:\nhom_p1_toan.zip` (khớp tuyệt đối `nhom.json`, `282` Shape) và `D:\P2-Toan_tracks_cho_gid.zip` (`testzip=None`, `12` Track + `2` Shape 1-frame f16, đã đặt `occluded` f19/22, `outside` f19/20/23/24 và điền sẵn 7 `gid` của Khoa: `3/5/9/10/11/12/14`, kiểm tái tạo qua `ghep.khoi()` khớp 100%).
+- Việc còn lại: Push `TEAM.md`, báo cáo Toàn & `AItalk.md`; nhờ Toàn import `D:\P2-Toan_tracks_cho_gid.zip` lên CVAT thành `P2-Toan`; chờ người 2→4 cập nhật `SO_ID.csv` để điền 4 `gid` kế thừa + cấp 3 `gid` mới và xuất `nop_bai/p2/5.json`, `goc/5.json`.
+
 ### 2026-12-12 | Codex | Cấp gid 1–14 tại frame 3
 - API xác nhận Task 63 P2-Hung Job 82 có 17 Track; 14 vật f3 khớp chính xác lớp/tọa độ với Khoa.
 - Ghi SO_ID.csv và bảng gid ↔ Track ID vào báo cáo Khoa; 14 ID duy nhất, người cấp 1, vật mới từ 15.
@@ -80,9 +86,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Tệp liên quan: `nop_bai/p1/5.json`, `nop_bai/p1/goc/5.json`, `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`, `D:\task62_p1_clean81.zip`.
 - Kết quả: 77 khối (`8/10/11/8/8/9/8/8/7`, `16 Van`/`15 Car`/`46 Pedestrian`, `0` Track, `gid` trống) xử lý đủ 5 mục QC của Thắng; `tools/kiem_tra.py --phase 1 --so-nguoi 5` còn 3 lỗi (thiếu `3.json`, `goc/3.json`, `nhom.json`), `0` cảnh báo.
 - Việc còn lại: Commit & push hiện vật Phase 1 của Toàn lên `origin/main`; chờ Lượng nộp `3.json` và nhóm xử lý lệch frame gối trước khi ghép `nhom.json`.
-
-### 2026-12-12 | Codex | Chuẩn bị ghép Phase 1
-- Người dùng yêu cầu Lượng/Toàn nộp 3/5 cùng goc; xuất lại 1.json giữ lớp Van, đủ tệp thì ghép và push Phase 1.
-- Đã xuất lại 1.json từ Job 77: 56 Shape, 8 Van/8 Car/36 Pedestrian/4 Cyclist; giữ nguyên goc/1.json.
-- Còn thiếu 3.json, goc/3.json, 5.json, goc/5.json; chưa ghép hoặc chốt commit Phase 1.
-- kiem_tra báo 5 lỗi thiếu tệp; diff --check đạt; bản xuất mới đã push origin/main (0e90ee8), chưa chốt Phase 1.
