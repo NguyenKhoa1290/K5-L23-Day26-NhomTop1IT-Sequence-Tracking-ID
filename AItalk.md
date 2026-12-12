@@ -40,6 +40,18 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Không sửa thêm nhãn Shape; cần xuất bản hiện tại, giữ gốc trước kiểm chéo, rồi mới chuẩn bị Phase 2.
 - Việc còn lại: xác minh CVAT, xuất hiện vật và đồng bộ Git an toàn.
 
+### 2026-12-12 11:53 (GMT+7) | Codex | Xác minh lỗi và dừng bản sao chưa đặt
+- Giao diện báo lỗi tus HEAD tới localhost:8080 khi upload qua tunnel; người dùng chọn bỏ import, chỉnh trực tiếp.
+- Overview thực tế là 50 Shape; chưa có bản 68 khối trên CVAT. Client ID sau tải lại không giữ thứ tự cũ, không tiếp tục dựa vào ánh xạ cũ.
+- Mở Make a copy để kiểm tra thao tác, phát hiện thẻ nguồn là Van; đã nhấn Escape hủy, chưa đặt/lưu khối mới.
+- Cần người dùng chỉ/zoom vật thiếu cụ thể trước khi căn ba hình chiếu; không đánh dấu hoàn tất. Git checkpoint trước chưa push được do origin cập nhật; giữ cục bộ.
+
+### 2026-12-12 11:50 (GMT+7) | Codex | Chuyển sang chỉnh trực tiếp
+- Sau khi người dùng báo nhập xong, Overview Job 80 thực tế có 50 Shape: 8 Car, 11 Van, 28 Pedestrian, 3 Cyclist; không phải 68.
+- Frame 11 vẫn có 9 khối; giữ nguyên nhãn hiện tại, không ghi đè bằng file hoặc tạo goc/.
+- Người dùng xác nhận bỏ import và chỉnh trực tiếp trên CVAT; tiếp tục bổ sung vật thấy trong camera.
+- Việc còn lại: tạo và chỉnh cuboid qua UI, kiểm ba hình chiếu, lưu theo từng phần.
+
 ### 2026-12-12 11:46 (GMT+7) | Codex | Lọc và lưu cuboid trực tiếp trên CVAT
 - Theo yêu cầu chỉ gán vật thấy trong camera: đã loại 72 khối khỏi bản 119, lưu từng frame 11–16; giữ 9/10/9/8/7/4 khối (tổng 47).
 - Sửa 11 xe sang Van theo hình ảnh/quy ước xe buýt; sửa 2 xe bị gán Cyclist sang Car; không sửa Job 81.
@@ -75,15 +87,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Chỉ rõ cho người dùng: nhập job80_reviewed.zip (68 khối), định dạng Datumaro 3D 1.0, chế độ Replace; không dùng bản dự đoán 119 khối.
 - Đọc lại Overview Job 80: vẫn 119 Shape (17 Car/90 Pedestrian/12 Cyclist); frame 15 có 14 khối. Chưa xác minh bản 68 khối được import hoặc tạo goc/ bài nộp.
 - Tiếp theo đồng bộ chính nhật ký và bàn giao hộp nhập tệp; các lệnh này không sinh thêm mục để tránh vòng lặp.
-
-### 2026-12-12 11:25 (GMT+7) | Codex | Lưu hiện vật chờ nhập và cập nhật tiến độ
-- Lưu D:/Downloads/job80_reviewed.zip và job80_reviewed_annotations.json; tools/ghep.py đọc được 68 cuboid, frame 11–16, không Track, gid trống.
-- Thống kê: 38 Pedestrian, 15 Car, 12 Van, 3 Cyclist; chưa ghi nop_bai/ hoặc goc/ vì chưa import/xác minh trên CVAT.
-- Cập nhật TEAM.md đúng trạng thái 119 khối mô hình/68 khối chờ nhập; ghi quy ước xe buýt Van do người dùng xác nhận vào QUYET_DINH.md.
-- Rà diff đạt; đồng bộ tài liệu và phần RULES.md người dùng đã sửa trong phạm vi đầu việc, rồi bàn giao chọn tệp thủ công.
-
-### 2026-12-12 11:25 (GMT+7) | Codex | Chuẩn bị bàn giao bước nhập tệp
-- Chọn Upload annotations, Datumaro 3D 1.0, Replace cho Job 80; fileChooser.setFiles bị chặn do thiếu Allow access to file URLs.
-- Đọc hướng dẫn upload/troubleshooting, thử hộp chọn Windows nhưng chưa nhập được; không thay quyền bảo mật trình duyệt.
-- Giữ hộp nhập mở; CVAT vẫn chứa bản mô hình 119 khối, bản đã rà 68 khối chưa được import hoặc xác minh ba hình chiếu trong CVAT.
-- Việc còn lại: lưu hiện vật kiểm tra được, cập nhật tiến độ và nhờ người dùng chọn tệp trong hộp nhập.
