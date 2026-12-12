@@ -29,6 +29,21 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 | Codex | Xác minh bốn phần Phase 2 và điểm chặn
+- Đối chiếu P1 Khoa f3 với P2 Hùng: 14 vật khớp, nhưng chưa có Track Khoa f0–3 trên local hoặc tệp p2/1.json.
+- Ghép kiểm thử 2/3/4/5.json theo khúc f3–24: 20 Track, 0 dòng bất đồng; không ghi đè hiện vật.
+- Đã hỏi người dùng Task/Job ID phần Khoa; không tự tạo tệp nộp giả từ Shape khi chưa xác nhận Track.
+- Chờ đúng nguồn p2/1.json và goc/1.json trước ghép nhóm; chưa đánh dấu đạt Phase 2 toàn nhóm.
+
+### 2026-12-12 | Codex | Xác minh CVAT và quy định hiện tại
+- API local chỉ có Task 62 P1 và Task 63 P2-Hung; không có P2-Khoa hoặc Track f0–2.
+- RULES.md hiện không còn mục cấm AI gán nhãn; thư mục scratch được nhắc trong nhật ký không có trên máy này.
+- Đối chiếu trực tiếp 1.json P1 và 2.json P2 để chuẩn bị phần còn thiếu, không sửa P1.
+
+### 2026-12-12 | Codex | Kiểm tra phần còn thiếu Phase 2
+- Người dùng báo chỉ còn p2/1.json của Khoa; đọc quy định/sổ ID, fetch và xác nhận repo có 2–5 cùng bản gốc.
+- Kiểm tra CVAT để tìm Track đã làm của Khoa trước khi xuất; không tự đánh dấu hoàn tất.
+
 ### 2026-12-12 19:35 (GMT+7) | Antigravity | Kiểm ổn định `p2/3.json` (Lượng), kiểm 3 gối `7/11/16` & ghi nhận QC đạt `0` lỗi cho Toàn (`1dfea45`)
 - Đồng bộ `origin/main` (`6b76fae` Lượng + `1dfea45` Thắng QC xác nhận `p2/5.json` đạt `0` lỗi), chạy `scratch/audit_p2_2345.py` kiểm `nop_bai/p2/3.json`, `SO_ID.csv` và ghép `--track` chuỗi `2/3/4/5.json` (`f3–24`).
 - Tệp liên quan: `KIEM_CHEO.md`, `report/team/2A202603121_TrinhXuanToan.md`, `report/team/group_report.md`, `AItalk.md`, `nop_bai/p2/{2,3,4,5}.json`, `SO_ID.csv`.
@@ -70,19 +85,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Tệp liên quan: `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `SO_ID.csv`, `nop_bai/p2/2.json`, `AItalk.md`, `D:\P2-Toan_tracks_cho_gid.zip` (ngoài repo).
 - Kết quả: Đã điền sẵn `10/14` `gid` (`3/5/9/10/11/12/14/15/16/17`) vào `D:\P2-Toan_tracks_cho_gid.zip` (khớp 100% schema `p2/2.json`, `testzip=None`); xác nhận f8–11 của Lượng không có vật mới ngoài `1–17`; CVAT devtunnel `nm98rh94-8080.asse.devtunnels.ms` hiện timeout/không kết nối được.
 - Việc còn lại: Push `TEAM.md`, báo cáo Toàn & `AItalk.md`; chờ CVAT mở lại để import `P2-Toan` và chờ Lượng/Thắng chốt `SO_ID.csv` (xác nhận `Ped f16 (16,32;-7,83)` & số ID kế tiếp) để Toàn cấp `3` `gid` mới và xuất `nop_bai/p2/5.json`, `goc/5.json`.
-
-### 2026-12-12 12:43 (GMT+7) | Antigravity | Chuẩn bị Phase 2 cho Toàn (`D:\P2-Toan_tracks_cho_gid.zip` & khớp sẵn 7 `gid` của Khoa)
-- Đồng bộ `origin/main` (`963770a`, đã có `SO_ID.csv` `gid 1–14` của Khoa `2cb431e`), kiểm chỉ đọc CVAT thấy Task 63 `P2-Hung` (`17` Track f3–8, `gid` trống); chạy `tools/ghep.py`, `scratch/trace_all_objects.py`, `scratch/trace_gids_1_14.py`, `scratch/build_p2_toan.py`.
-- Tệp liên quan: `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `SO_ID.csv`, `nop_bai/p1/nhom.json`, `AItalk.md`, `D:\nhom_p1_toan.zip`, `D:\P2-Toan_tracks_cho_gid.zip` (2 tệp ZIP ngoài repo, không sửa `nop_bai/p1/`).
-- Kết quả: Tạo `D:\nhom_p1_toan.zip` (khớp tuyệt đối `nhom.json`, `282` Shape) và `D:\P2-Toan_tracks_cho_gid.zip` (`testzip=None`, `12` Track + `2` Shape 1-frame f16, đã đặt `occluded` f19/22, `outside` f19/20/23/24 và điền sẵn 7 `gid` của Khoa: `3/5/9/10/11/12/14`, kiểm tái tạo qua `ghep.khoi()` khớp 100%).
-- Việc còn lại: Push `TEAM.md`, báo cáo Toàn & `AItalk.md`; nhờ Toàn import `D:\P2-Toan_tracks_cho_gid.zip` lên CVAT thành `P2-Toan`; chờ người 2→4 cập nhật `SO_ID.csv` để điền 4 `gid` kế thừa + cấp 3 `gid` mới và xuất `nop_bai/p2/5.json`, `goc/5.json`.
-
-### 2026-12-12 | Codex | Cấp gid 1–14 tại frame 3
-- API xác nhận Task 63 P2-Hung Job 82 có 17 Track; 14 vật f3 khớp chính xác lớp/tọa độ với Khoa.
-- Ghi SO_ID.csv và bảng gid ↔ Track ID vào báo cáo Khoa; 14 ID duy nhất, người cấp 1, vật mới từ 15.
-- Phạm vi CSV là keyframe Track Hùng đã xác minh, chưa liên kết f0–2; không sửa CVAT hoặc Phase 1.
-- Đã kiểm tra 14 gid duy nhất, đối chiếu 1–1; diff --check đạt; push thành công commit 2cb431e.
-
-### 2026-12-12 | Codex | Chuẩn bị cấp gid Khoa
-- Đọc quy định và sổ SO_ID.csv (đang trống), fetch origin; người dùng yêu cầu cấp ID cho 14 vật frame 3.
-- Kiểm tra task Phase 2 và Track của Hùng trước khi lập bảng bàn giao; không sửa Phase 1.
