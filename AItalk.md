@@ -16,10 +16,38 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Tóm lược tích lũy
 
-- Đã tạo mẫu báo cáo, phân công và task CVAT 62 với job 77–81.
-- Đã sao lưu và sửa 72 byte lỗi cuối AOF Redis để khôi phục CVAT.
+- Theo nhật ký origin: đã tạo mẫu báo cáo, phân công và task CVAT 62 với job 77–81.
+- Theo nhật ký origin: đã sao lưu và sửa 72 byte lỗi cuối AOF Redis để khôi phục CVAT.
+- Theo nhật ký origin: đã kiểm tra importer, cách chia segment và đăng nhập trước khi restore; không dùng mô hình gán nhãn.
+- Rà soát cục bộ trước pull: nop_bai/ chỉ có .gitkeep, báo cáo chưa điền kết quả, ba sổ mới có trong mau/; chưa kiểm tra CVAT/LMS.
+- Đã đọc đề, guideline, quy trình và công cụ; xác định Bùi Văn Thắng phụ trách frame 11–16, QC phần Toàn, phối hợp Lượng/Toàn.
+- Các mẫu tài liệu đã tạo từ lượt trước; thông tin chuẩn bị và rà soát cũ được gộp để giữ tối đa 10 mục.
 
 ## Nhật ký gần nhất
+
+### 2026-12-12 10:04 (GMT+7) | Codex | Đồng bộ Git và gộp nhật ký
+- Pull --rebase --autostash đã fast-forward main từ 86440ef lên f425879; khôi phục autostash xung đột riêng AItalk.md.
+- Đọc AGENTS.md mới: yêu cầu tự commit/push sau đầu việc; kiểm tra index, stash và hai phiên bản nhật ký.
+- Gộp nội dung hai phía, giữ 10 mục gần nhất và tóm lược mục cũ; stash vẫn giữ bản đầy đủ để dự phòng.
+- Đã rà staged diff và git diff --cached --check đạt; chỉ AItalk.md thay đổi, không còn xung đột; tiếp theo đồng bộ chính nhật ký theo ngoại lệ tránh vòng lặp.
+
+### 2026-12-12 10:03 (GMT+7) | Codex | Chuẩn bị đồng bộ Git
+- Đọc skill git-workflow để áp dụng quy tắc rà diff, stage đúng phạm vi và commit tiếng Anh.
+- Phạm vi đã xác minh chỉ là AItalk.md; sẽ dùng autostash khi pull để bảo toàn thay đổi.
+- Dự kiến lưu nhật ký bằng commit cục bộ, không push lên remote.
+- Việc còn lại: thực hiện pull và kiểm tra kết quả trước khi chốt nhật ký.
+
+### 2026-12-12 10:03 (GMT+7) | Codex | Chẩn đoán lỗi git pull
+- Đọc lại hướng dẫn; kiểm tra working tree, index, stash, cấu hình pull và remote.
+- Kết quả: chỉ AItalk.md có thay đổi staged và unstaged; pull.rebase=true; không có stash.
+- Nguyên nhân: nhật ký AI chưa được lưu vào commit khiến Git từ chối pull với rebase.
+- Việc còn lại: bảo toàn nhật ký và đồng bộ nhánh, không đụng dữ liệu gán nhãn.
+
+### 2026-12-12 10:01 (GMT+7) | Codex | Tra cứu Shape/Track và lộ trình cá nhân
+- Đọc lại quy tắc AI, hướng dẫn CVAT, phân công, quy trình phối hợp và mẫu báo cáo Bùi Văn Thắng.
+- Xác nhận Phase 1 dùng Cuboid Shape, gid để trống; Phase 2 gộp thành Track, vật một frame giữ Shape và điền gid.
+- Tổng hợp lộ trình dự kiến cho frame 11–16, QC phần Toàn, nhận bàn giao từ Lượng và bàn giao cho Toàn.
+- Đây là hướng dẫn thao tác và kế hoạch, chưa phải kết quả; chỉ cập nhật AItalk.md, không sửa nhãn hoặc báo cáo.
 
 ### 2026-12-12 | Codex | Tự động push sau đầu việc
 - Đã đọc quy định và kiểm tra Git: origin là repo nhóm, nhánh main.
@@ -47,19 +75,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 ### 2026-12-12 | Codex | Theo dõi restore
 - API đã nhận yêu cầu restore (202); kiểm tra trạng thái xử lý và cấu trúc Segment/Job.
 - Đang chuẩn bị chia đúng 5 khoảng frame của TEAM.md.
-
-### 2026-12-12 | Codex | Restore task
-- Gửi backup gốc qua API restore bằng tài khoản được cung cấp; đang chờ kết quả.
-- Không dùng mô hình tự gán nhãn; dữ liệu backup gốc giữ nguyên.
-
-### 2026-12-12 | Codex | Kiểm tra cách chia job
-- Importer mặc định suy ra segment_size cố định, không đáp ứng các khúc không đều trong đề.
-- Đọc API restore để tạo task trước, sau đó cấu hình segment local đúng khoảng frame.
-
-### 2026-12-12 | Codex | Đọc mã CVAT
-- Tìm thấy importer tại /opt/cvat/cvat/apps/engine/backup.py; đọc logic job và khoảng frame.
-- Không thay đổi task hiện có.
-
-### 2026-12-12 | Codex | Đăng nhập
-- Đăng nhập thành công; tài khoản có task Day25 số 61, không có Day26.
-- Schema trả 200 nhưng không phải JSON; chưa tạo task.
