@@ -31,6 +31,8 @@
 
 ## 4. Minh chứng
 
+Xuất lại Job 77 theo yêu cầu cập nhật lớp: bản làm việc `nop_bai/p1/1.json` có 56 Shape (8 Van, 8 Car, 36 Pedestrian, 4 Cyclist); bản gốc `goc/1.json` giữ nguyên. Chờ Lượng và Toàn nộp `3.json`, `5.json` cùng bản gốc trước khi ghép nhóm.
+
 Điền thời điểm, commit, dòng sổ hoặc kết quả liên quan sau khi có dữ liệu.
 
 - Bản gốc: `nop_bai/p1/goc/1.json`, `nop_bai/p2/goc/1.json`.
