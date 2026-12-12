@@ -4,6 +4,7 @@
 
 ## 1. Thông tin
 
+- CVAT Phase 2: [P2-Khoa — Task 64 / Job 83](http://localhost:8080/tasks/64/jobs/83); bản ghép [P2-Nhom — Task 65 / Job 84](http://localhost:8080/tasks/65/jobs/84).
 - CVAT Phase 1: [Task 62 / Job 77](http://localhost:8080/tasks/62/jobs/77); tài khoản dùng chung theo phân công.
 - Họ tên: Nguyễn Đăng Khoa
 - MSSV: 2A202603168
@@ -75,4 +76,4 @@ Hùng điền gid tương ứng cho các Track trên; Track ID nội bộ CVAT k
 - Chuẩn kích thước theo f3 và nội suy hướng theo cung ngắn từ f0 đến f3, tránh góc 360° gây quay vòng. Giữ tâm gán sẵn, riêng gid3/14 ở f2 có 0/3 điểm LiDAR trong khối gốc được nội suy tâm từ f1/f3 và đặt Occluded; đặt Outside tại f4 để bản cá nhân không kéo dài ngoài khúc.
 - Bản gốc `p2/goc/1.json` là bản đầu tiên AI tạo theo ủy quyền, trước kiểm chéo độc lập, không phải bản xuất thủ công từ CVAT. Tệp `p2/1.json` trùng SHA256 `9f589a01cd18dacddf23c6204d565f2922b9c387fde473962b9b7e652122c74e`.
 - Sổ `SO_ID.csv` cập nhật frame_dau=0 cho gid1–14; giữ nguyên người cấp và frame cuối từ các khúc sau. Đối soát 20/20 gid đúng lớp/phạm vi, không trùng gid trong cùng frame.
-- Hai backup ngoài repo: `C:/Users/Khoa/Downloads/D26-P2-Khoa.zip` và `C:/Users/Khoa/Downloads/D26-P2-Nhom.zip`. Chưa nhập lên CVAT vì localhost:8080 từ chối kết nối. Kết quả kiểm tra tự động không thay thế kiểm chéo hình học/ID độc lập.
+- Hai backup ngoài repo: `C:/Users/Khoa/Downloads/D26-P2-Khoa.zip` và `C:/Users/Khoa/Downloads/D26-P2-Nhom.zip`. Ban đầu CVAT từ chối kết nối; sau khi Docker mở lại đã nhập lên Task 64 (Khoa), Task 65 (nhóm) và đối chiếu API thành công. Kết quả kiểm tra tự động không thay thế kiểm chéo hình học/ID độc lập.

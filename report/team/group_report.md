@@ -56,6 +56,7 @@ Thành viên tự viết và giải thích nội dung báo cáo theo [RULES.md](
 
 ## Cập nhật ghép Phase 2 đủ 5 phần
 
+- Đã nhập bản ghép lên [P2-Nhom — Task 65 / Job 84](http://localhost:8080/tasks/65/jobs/84); phần Khoa tại [Task 64 / Job 83](http://localhost:8080/tasks/64/jobs/83). Đối chiếu API xác nhận Track/gid/hình học và trạng thái khớp JSON repo, dữ liệu chunk tải thành công.
 - `nop_bai/p2/nhom.json`: 20 Track, gid1–20, đủ 25 frame; `khac_biet_p2.csv` có 0 dòng dữ liệu.
 - `python tools/kiem_tra.py --phase 2 --so-nguoi 5`: ĐẠT, 0 lỗi, 0 cảnh báo. SO_ID khớp phạm vi và lớp 20/20 gid, không trùng gid/frame.
 - P1 và P2 thành viên 2–5 giữ nguyên; Khoa có 14 Track do AI hỗ trợ theo yêu cầu, xử lý che khuất f2 cho gid3/14. Chưa thay thế kiểm chéo độc lập của Toàn hoặc xác nhận nộp LMS của từng người.

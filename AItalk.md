@@ -29,6 +29,22 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 | Codex | Xác minh task P2 và cập nhật link
+- Restore hoàn tất: P2-Khoa Task64/Job83 có14 Track; P2-Nhom Task65/Job84 có20 Track, cùng tài khoản.
+- Đối chiếu API đúng lớp/gid/points/keyframe/Occluded/Outside với JSON repo; đủ25 frame kèm ảnh, chunk20.173.698 byte tải được.
+- Cập nhật TEAM và báo cáo Khoa/nhóm; không sửa JSON nộp bài hoặc P1, chưa thay thế kiểm chéo độc lập.
+- diff --check đạt; push bị remote mới chặn, đã gộp nhật ký hai phía để rebase, không force-push.
+
+### 2026-12-12 | Codex | Restore P2 lên CVAT
+- Xác minh ZIP trùng JSON repo, gửi restore P2-Khoa/P2-Nhom; poll đầu chưa xong vì worker lưu DB chậm.
+- Log xác định vector:8282 không phân giải do cvat_vector dừng; đã start container log có sẵn, không gửi restore trùng.
+
+### 2026-12-12 | Codex | Kiểm tra Docker đã mở lại
+- Đọc quy định và trạng thái Git; thử API localhost:8080 sau khi người dùng chạy lại Docker.
+- API trả 502 Bad Gateway; chưa đăng nhập hoặc gửi restore mới, đang kiểm tra container.
+- Container Redis hoạt động ổn định, cvat_server vừa khởi động; chờ API sẵn sàng, chưa sửa cấu hình/dữ liệu.
+- API đã sẵn sàng (2.74.1), đăng nhập thành công; chưa có P2-Khoa/P2-Nhom nên có thể restore mà không tạo trùng.
+
 ### 2026-12-12 23:22 (GMT+7) | Antigravity | Hoàn tất kiểm chéo độc lập P2 phần Khoa (`p2/1.json`) & rà bản ghép `p2/nhom.json` (Toàn)
 - Pull `origin/main` (`6bf8654` & `1b3c294` Phase 2 của Khoa), dừng tác vụ theo dõi nền; chạy `scratch/audit_p2_khoa_and_nhom.py` kiểm `nop_bai/p2/1.json`, `goc/1.json`, ghép độc lập `1..5.json`, đối chiếu `nhom.json` & `SO_ID.csv`, chạy `tools/kiem_tra.py --phase 1 & 2 --so-nguoi 5`.
 - Tệp liên quan: `KIEM_CHEO.md`, `report/team/2A202603121_TrinhXuanToan.md`, `report/team/group_report.md`, `AItalk.md`, `nop_bai/p2/{1..5,nhom}.json`, `khac_biet_p2.csv`, `SO_ID.csv`.
@@ -67,21 +83,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 ### 2026-12-12 | Codex | Kiểm tra phần còn thiếu Phase 2
 - Người dùng báo chỉ còn p2/1.json của Khoa; đọc quy định/sổ ID, fetch và xác nhận repo có 2–5 cùng bản gốc.
 - Kiểm tra CVAT để tìm Track đã làm của Khoa trước khi xuất; không tự đánh dấu hoàn tất.
-
-### 2026-12-12 19:35 (GMT+7) | Antigravity | Kiểm ổn định `p2/3.json` (Lượng), kiểm 3 gối `7/11/16` & ghi nhận QC đạt `0` lỗi cho Toàn (`1dfea45`)
-- Đồng bộ `origin/main` (`6b76fae` Lượng + `1dfea45` Thắng QC xác nhận `p2/5.json` đạt `0` lỗi), chạy `scratch/audit_p2_2345.py` kiểm `nop_bai/p2/3.json`, `SO_ID.csv` và ghép `--track` chuỗi `2/3/4/5.json` (`f3–24`).
-- Tệp liên quan: `KIEM_CHEO.md`, `report/team/2A202603121_TrinhXuanToan.md`, `report/team/group_report.md`, `AItalk.md`, `nop_bai/p2/{2,3,4,5}.json`, `SO_ID.csv`.
-- Kết quả: `p2/3.json` (`14` Track + `3` Shape, `goc/3.json` trùng 100%) có `0` lỗi hướng `> 15°` (`max_dyaw ≤ 12,7°`); ghép `2/3/4/5.json` tạo liền mạch `20` Track (`gid 1–20`) với **`0` lỗi tại cả 3 frame gối `7, 11, 16`**; `SO_ID.csv` khớp 100% 4 tệp; cập nhật xác nhận QC `1dfea45` vào báo cáo Toàn & `group_report.md`; `kiem_tra.py --phase 2` còn `3` lỗi (`1.json`, `goc/1.json`, `nhom.json`).
-- Việc còn lại: Commit/push cập nhật; chỉ còn chờ Khoa nộp `p2/1.json` để Toàn kiểm chéo P2 phần Khoa, rà nốt gối `f3` trong `khac_biet_p2.csv`, trưởng nhóm ghép `nhom.json` và Toàn tự nộp LMS.
-
-### 2026-12-12 19:33 (GMT+7) | Antigravity | Kiểm chéo chính thức Phase 2 phần Toàn (`nop_bai/p2/5.json`) và cập nhật tiến độ
-- Pull `origin/main` (`6b76fae`, đủ `2/3/4/5.json` + bản gốc; Lượng đã xác nhận `p2/4.json` đạt `0` lỗi); chạy `scratch/audit_p2_toan.py` kiểm định lượng `nop_bai/p2/5.json` (`12` Track + `2` Shape f16) và chạy `ghep.ghep(..., track=True)` trên 4 tệp `2/3/4/5.json`.
-- Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603150_BuiVanThang.md`, `report/team/group_report.md`, `AItalk.md` (không sửa `nop_bai/p1/` hay tệp nhãn thành viên khác).
-- Kết quả: Xác nhận `p2/5.json` ĐẠT kiểm chéo Phase 2 (`0` lỗi cứng, trùng SHA256 `goc/5.json` `2e4ebc75...`, đủ `74/74` khối f16–24 + `2` `occluded` f19/22 mượt `0°`, khớp `14/14` `gid` trong `SO_ID.csv`, ghép `--track` 4 tệp ra `20` Track với **`0` lỗi** qua 3 frame gối `7/11/16`).
-- Việc còn lại: Commit/push biên bản để Toàn chốt bản cá nhân; chờ Khoa nộp `nop_bai/p2/1.json` + `goc/1.json`, ghép `nop_bai/p2/nhom.json` đạt `0` lỗi và tự nộp LMS trước 23h59.
-
-### 2026-12-12 19:15 (GMT+7) | Antigravity | Hoàn tất Phase 2 khúc Lượng (`3.json`, `goc/3.json`), kiểm chéo `p2/4.json` & đối soát `SO_ID.csv`
-- Pull `origin/main` (`e7c7547`), dựng `nop_bai/p2/3.json` & `goc/3.json` từ `nop_bai/p1/nhom.json` (`14` Track + `3` Shape 1-frame `f7–11`, `17` `gid 1–17`, `occluded` f8–9 cho `gid=11`, xóa trùng f11, kèm `P2-Luong_backup.zip` ngoài repo), kiểm chéo `p2/4.json` và rà toàn bộ `SO_ID.csv`.
-- Tệp liên quan: `nop_bai/p2/3.json`, `nop_bai/p2/goc/3.json`, `SO_ID.csv`, `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603137_LeDucLuong.md`, `report/team/group_report.md`, `AItalk.md`.
-- Kết quả: Trùng SHA256 `46875e3e...`; ghép `--track` chuỗi `2/3/4/5.json` (`f3–24`) ra `20` Track, **`0` lỗi** ở cả 3 frame gối `7/11/16`; `SO_ID.csv` sửa `gid=4` `frame_cuoi` `7→8` và khớp 100% `20/20` dòng; ghi kiểm chéo P2 `Lượng → Thắng` vào `KIEM_CHEO.md`; `kiem_tra.py --phase 2 --so-nguoi 5` giảm còn `3` lỗi (`p2/1.json`, `goc/1.json`, `p2/nhom.json`).
-- Việc còn lại: Commit & push hiện vật Phase 2 của Lượng lên `origin/main`; chờ Khoa nộp `p2/1.json`, trưởng nhóm ghép `p2/nhom.json` đạt `0` lỗi rồi Lượng tự nộp LMS.

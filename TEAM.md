@@ -1,5 +1,12 @@
 # Phân công nhóm — Day 26
 
+## CVAT local — Phase 2 đã nhập
+
+- [P2-Khoa — Task 64 / Job 83](http://localhost:8080/tasks/64/jobs/83): 14 Track, gid1–14, phần việc frame 0–3; từ frame 4 các Track ở Outside. Task giữ 25 frame dữ liệu gốc.
+- [P2-Nhom — Task 65 / Job 84](http://localhost:8080/tasks/65/jobs/84): 20 Track, gid1–20, toàn chuỗi frame 0–24.
+- Cả hai job giao cho tài khoản nguyenkhoa. Đã đối chiếu lớp/gid/keyframe/tọa độ/Occluded/Outside với JSON repo; chunk LiDAR tải được, mỗi frame có một ảnh camera liên quan.
+- Đây là xác minh nhập dữ liệu; không thay thế kiểm chéo độc lập phần Khoa của Toàn.
+
 ## CVAT local — Phase 1
 
 - Task: [D26-NhomTop1IT-P1 — ID 62](http://localhost:8080/tasks/62).
