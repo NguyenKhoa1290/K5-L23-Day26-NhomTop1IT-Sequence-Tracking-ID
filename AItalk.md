@@ -28,6 +28,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 11:57 (GMT+7) | Codex | Hoàn tất lưu hiện vật cá nhân và kiểm tra cổng Phase 1
+- Đã xuất bản Shape hiện tại của người dùng, lưu 4.json/goc/4.json 50 cuboid; hash hai bản trùng, frame 11–16 và gid trống.
+- Phát hiện rebase đang diễn ra khi lưu hiện vật; giữ nhánh dự phòng, gộp nhật ký hai phía, bỏ marker xung đột và hoàn tất rebase; push tới 995c4c5 thành công, không force-push.
+- Lệnh kiem_tra ban đầu lỗi mã hóa cp1252; chạy lại với PYTHONIOENCODING=utf-8: Phase 1 chưa đạt 7 lỗi do thiếu 1.json/3.json/5.json cùng goc và nhom.json.
+- Chưa tạo P2 hoặc sửa nhãn; cần kiểm chéo, đủ hiện vật ba thành viên còn lại và chốt Phase 1 nhóm trước tracking.
+
 ### 2026-12-12 11:55 (GMT+7) | Codex | Xuất và bảo quản Shape đã hoàn tất
 - Người dùng báo đã hoàn tất Shape; xuất Job 80 qua Datumaro 3D, Save images tắt, tải đúng miền tunnel.
 - Bản xuất thực tế có 50 cuboid: frame 11–16 là 9/10/10/9/7/5; lớp 8 Car, 11 Van, 28 Pedestrian, 3 Cyclist.
@@ -81,9 +87,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Bản đã rà 68 khối có bổ sung người trong nhóm bên phải, người phía trái và xe bị che; chưa được áp dụng vào CVAT.
 - Mở lại Import annotation to job 80, chọn Datumaro 3D 1.0 và giữ Replace; chờ người dùng chọn job80_reviewed.zip.
 - Chưa khẳng định hoàn thành hoặc sửa thêm nhãn; bàn giao bước chọn tệp do quyền đọc file của công cụ Chrome còn thiếu.
-
-### 2026-12-12 11:26 (GMT+7) | Codex | Đồng bộ checkpoint và chỉ rõ tệp nhập
-- Commit checkpoint b60056e ban đầu push bị từ chối vì origin có commit mới; git pull --rebase đã thành công, không force-push.
-- Chỉ rõ cho người dùng: nhập job80_reviewed.zip (68 khối), định dạng Datumaro 3D 1.0, chế độ Replace; không dùng bản dự đoán 119 khối.
-- Đọc lại Overview Job 80: vẫn 119 Shape (17 Car/90 Pedestrian/12 Cyclist); frame 15 có 14 khối. Chưa xác minh bản 68 khối được import hoặc tạo goc/ bài nộp.
-- Tiếp theo đồng bộ chính nhật ký và bàn giao hộp nhập tệp; các lệnh này không sinh thêm mục để tránh vòng lặp.
