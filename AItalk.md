@@ -29,6 +29,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 19:15 (GMT+7) | Antigravity | Hoàn tất Phase 2 khúc Lượng (`3.json`, `goc/3.json`), kiểm chéo `p2/4.json` & đối soát `SO_ID.csv`
+- Pull `origin/main` (`e7c7547`), dựng `nop_bai/p2/3.json` & `goc/3.json` từ `nop_bai/p1/nhom.json` (`14` Track + `3` Shape 1-frame `f7–11`, `17` `gid 1–17`, `occluded` f8–9 cho `gid=11`, xóa trùng f11, kèm `P2-Luong_backup.zip` ngoài repo), kiểm chéo `p2/4.json` và rà toàn bộ `SO_ID.csv`.
+- Tệp liên quan: `nop_bai/p2/3.json`, `nop_bai/p2/goc/3.json`, `SO_ID.csv`, `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603137_LeDucLuong.md`, `report/team/group_report.md`, `AItalk.md`.
+- Kết quả: Trùng SHA256 `46875e3e...`; ghép `--track` chuỗi `2/3/4/5.json` (`f3–24`) ra `20` Track, **`0` lỗi** ở cả 3 frame gối `7/11/16`; `SO_ID.csv` sửa `gid=4` `frame_cuoi` `7→8` và khớp 100% `20/20` dòng; ghi kiểm chéo P2 `Lượng → Thắng` vào `KIEM_CHEO.md`; `kiem_tra.py --phase 2 --so-nguoi 5` giảm còn `3` lỗi (`p2/1.json`, `goc/1.json`, `p2/nhom.json`).
+- Việc còn lại: Commit & push hiện vật Phase 2 của Lượng lên `origin/main`; chờ Khoa nộp `p2/1.json`, trưởng nhóm ghép `p2/nhom.json` đạt `0` lỗi rồi Lượng tự nộp LMS.
+
 ### 2026-12-12 18:45 (GMT+7) | Antigravity | Hoàn tất và nộp Phase 2 khúc Toàn (`nop_bai/p2/5.json`, `goc/5.json`, `gid 18–20`)
 - Pull `origin/main` (`4c285c5` của Thắng), xác nhận `5/5` vật f16 (`gid 3/5/6/9/11`), chạy `scratch/finalize_p2_toan.py --f16-gid 6 --apply` và `scratch/verify_p2_5_and_handoff.py` kiểm khớp với `4.json` & `SO_ID.csv`.
 - Tệp liên quan: `nop_bai/p2/5.json`, `nop_bai/p2/goc/5.json`, `SO_ID.csv`, `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `report/team/group_report.md`, `AItalk.md`, `D:\P2-Toan_final.zip` (ngoài repo).
@@ -80,9 +86,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Tệp liên quan: `KIEM_CHEO.md`, `report/team/2A202603137_LeDucLuong.md`, `AItalk.md` (không chạm `nop_bai/p1/` đã khóa sau `00aeab5`).
 - Kết quả: Ghi 5 dòng lỗi thực tế `Lê Đức Lượng → Bùi Văn Thắng` (4 `Ped` ngoài ảnh/`x<0`, thiếu 5 vật f16 + 2 `Ped`/frame f11–15 + `Car (15,7;6,0)` f11, lỗi hướng `180°`/nhảy loạn, xe buýt co `9,70→6,54 m`, `50/50` thiếu `truncated`/`occlusion`) và cập nhật báo cáo Lượng.
 - Việc còn lại: Push cập nhật tài liệu kiểm chéo; chuyển sang Phase 2 (tracking & quản lý `SO_ID.csv`), xử lý các điểm tồn đọng trên `P2` mà không sửa `nop_bai/p1/`.
-
-### 2026-12-12 12:32 (GMT+7) | Antigravity | Rà chi tiết 51 dòng `khac_biet_p1.csv` theo vai trò hướng/kích thước của Toàn
-- Kiểm tra `origin/main` (`e755a37` → rebase lên `74d2288`), chạy `tools/ghep.py` ngoài repo và `scratch/audit_51_diffs.py` đối chiếu điểm PCD trên 4 frame gối (`3, 7, 11, 16`); xác nhận `tools/kiem_tra.py --phase 1 --so-nguoi 5` báo `ĐẠT Phase 1: 0 lỗi, 0 cảnh báo`.
-- Tệp liên quan: `KIEM_CHEO.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`, `nop_bai/p1/{1..5,nhom}.json`, `khac_biet_p1.csv`.
-- Kết quả: Chốt phân rã 51 dòng bất đồng (`0` khác lớp, `8` lệch hướng `>15°`, `27` lệch KT `>15%`, `16` thiếu/thừa), cập nhật 3 dòng gối `3/7/11` trong `KIEM_CHEO.md` kèm chuẩn KT/hướng và cập nhật báo cáo Toàn.
-- Việc còn lại: Push cập nhật tài liệu; không sửa `nop_bai/p1/` sau commit `Phase 1` (`00aeab5`); sẵn sàng sang Phase 2 (tracking & nhận/cấp `gid` vào `SO_ID.csv` khi người 1–4 bàn giao).
