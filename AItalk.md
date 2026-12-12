@@ -6,6 +6,8 @@ Mọi AI hỗ trợ trong repo đọc tệp này trước khi làm việc. Sau m
 
 Việc tự cập nhật nhật ký không tạo thêm một mục mới. Không ghi mật khẩu, token hoặc dữ liệu nhạy cảm. Không bịa kết quả, số liệu hay trạng thái hoàn thành. Nếu không ghi được tệp, báo rõ cho người dùng.
 
+Sau mỗi job / đầu việc AI hoàn tất, tự kiểm tra, commit và push thay đổi liên quan lên origin ở nhánh hiện tại theo ủy quyền của người dùng. Nếu lỗi thì ghi rõ và thông báo; không force-push. Các lệnh chỉ dùng để đồng bộ chính nhật ký không sinh mục nhật ký mới, tránh vòng lặp commit/push.
+
 ## Xoay vòng
 
 Giữ tối đa 10 mục mới nhất, mới nhất ở trên. Mỗi mục tối đa 5 dòng ngắn. Khi vượt 10 mục, gộp thông tin còn hữu ích của mục cũ nhất vào phần tóm lược tích lũy rồi xóa mục đó; không tạo tệp lưu trữ phụ. Tóm lược tích lũy tối đa 10 dòng, gộp nội dung trùng và bỏ chi tiết hết giá trị.
@@ -14,9 +16,19 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Tóm lược tích lũy
 
-- Chưa có mục xoay vòng.
+- Đã tạo mẫu báo cáo, phân công và task CVAT 62 với job 77–81.
+- Đã sao lưu và sửa 72 byte lỗi cuối AOF Redis để khôi phục CVAT.
 
 ## Nhật ký gần nhất
+
+### 2026-12-12 | Codex | Tự động push sau đầu việc
+- Đã đọc quy định và kiểm tra Git: origin là repo nhóm, nhánh main.
+- Thêm ủy quyền tự commit/push sau mỗi đầu việc vào AGENTS.md và AItalk.md.
+- git diff --check đạt; thay đổi gồm quy định và nhật ký, đang commit/push origin/main.
+
+### 2026-12-12 | Codex | Kiểm tra số frame LiDAR
+- API Job 77 xác nhận 4 frame 0–3, bốn tệp PCD khác tên, mỗi frame có một ảnh liên quan.
+- Task 62 đủ 25 frame, không có deleted_frames; đối chiếu phím chuyển frame trong HUONG_DAN.md.
 
 ### 2026-12-12 | Codex | Xác minh API
 - Task 62 có 25 frame 3D, đủ 5 lớp; job 77–81 đúng khúc, cùng người được giao.
@@ -51,11 +63,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 ### 2026-12-12 | Codex | Đăng nhập
 - Đăng nhập thành công; tài khoản có task Day25 số 61, không có Day26.
 - Schema trả 200 nhưng không phải JSON; chưa tạo task.
-
-### 2026-12-12 | Codex | Tìm importer
-- Đã cập nhật nhật ký bằng UTF-8; đường dẫn engine/backup.py không tồn tại trong container.
-- Tiếp tục tìm mã importer và đăng nhập API.
-
-### 2026-12-12 | Codex | API hoạt động
-- API xác nhận CVAT 2.74.1; đọc schema thất bại vì phản hồi không phải JSON.
-- Lệnh cập nhật nhật ký trước bị lỗi mã hóa, đã sửa cách truyền UTF-8.
