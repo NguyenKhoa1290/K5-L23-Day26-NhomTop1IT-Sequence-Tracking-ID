@@ -30,7 +30,7 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 ### 2026-12-12 11:26 (GMT+7) | Codex | Đồng bộ checkpoint và chỉ rõ tệp nhập
 - Commit checkpoint b60056e ban đầu push bị từ chối vì origin có commit mới; git pull --rebase đã thành công, không force-push.
 - Chỉ rõ cho người dùng: nhập job80_reviewed.zip (68 khối), định dạng Datumaro 3D 1.0, chế độ Replace; không dùng bản dự đoán 119 khối.
-- CVAT vẫn chờ bước chọn tệp thủ công; chưa xác minh import thành công hoặc tạo bản goc/ bài nộp.
+- Đọc lại Overview Job 80: vẫn 119 Shape (17 Car/90 Pedestrian/12 Cyclist); frame 15 có 14 khối. Chưa xác minh bản 68 khối được import hoặc tạo goc/ bài nộp.
 - Tiếp theo đồng bộ chính nhật ký và bàn giao hộp nhập tệp; các lệnh này không sinh thêm mục để tránh vòng lặp.
 
 ### 2026-12-12 11:25 (GMT+7) | Codex | Lưu hiện vật chờ nhập và cập nhật tiến độ
