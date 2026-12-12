@@ -29,6 +29,16 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 | Codex | Cấp gid 1–14 tại frame 3
+- API xác nhận Task 63 P2-Hung Job 82 có 17 Track; 14 vật f3 khớp chính xác lớp/tọa độ với Khoa.
+- Ghi SO_ID.csv và bảng gid ↔ Track ID vào báo cáo Khoa; 14 ID duy nhất, người cấp 1, vật mới từ 15.
+- Phạm vi CSV là keyframe Track Hùng đã xác minh, chưa liên kết f0–2; không sửa CVAT hoặc Phase 1.
+- Chuẩn bị kiểm tra và push bảng bàn giao.
+
+### 2026-12-12 | Codex | Chuẩn bị cấp gid Khoa
+- Đọc quy định và sổ SO_ID.csv (đang trống), fetch origin; người dùng yêu cầu cấp ID cho 14 vật frame 3.
+- Kiểm tra task Phase 2 và Track của Hùng trước khi lập bảng bàn giao; không sửa Phase 1.
+
 ### 2026-12-12 12:36 (GMT+7) | Antigravity | Chuẩn bị Phase 2 cho Thắng (`nhom_p1_thang.zip` và sơ đồ Track f11–16)
 - Pull `origin/main` (`4fe6e00`), xác nhận `tools/kiem_tra.py --phase 1 --so-nguoi 5` đạt `0 lỗi, 0 cảnh báo`, kiểm CVAT thấy thêm Task 63 (`P2-Hung`, 282 Shape); `SO_ID.csv` còn trống (chưa có `gid` từ Khoa/Hùng/Lượng).
 - Tệp liên quan: `nop_bai/p1/nhom.json`, `SO_ID.csv`, `TEAM.md`, `AItalk.md`, `D:\Downloads\nhom_p1_thang.zip` (ngoài repo, không sửa `nop_bai/p1/`).
@@ -76,15 +86,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Tệp liên quan: `nop_bai/p1/{1,2,4}.json`, `nop_bai/p1/goc/{1,2,4}.json`, `KIEM_CHEO.md`, `QUYET_DINH.md`, `SO_ID.csv`, `AItalk.md`.
 - Kết quả: Repo có `1/2/4.json` + bản gốc (thiếu `3/5.json`, gốc tương ứng và `nhom.json`, 5 lỗi); CVAT mới có Task 62 (chưa có P2): Job 77 `56`, Job 78 `84`, Job 79 `63` (`12:09`), Job 80 `50`, Job 81 vừa cập nhật `12:14` còn `77` Shape (`8/10/11/8/8/9/8/8/7`).
 - Việc còn lại: Chờ Lượng và Toàn xuất `3.json`, `5.json` + bản gốc, Lượng kiểm chéo phần Thắng, xử lý các điểm lệch frame gối và chốt Phase 1 trước khi sang P2.
-
-### 2026-12-12 12:12 (GMT+7) | Antigravity | Kiểm chéo chính thức Job 81 (`12:03`) và đối chiếu frame gối 11, 16 (Thắng - QC)
-- Đồng bộ `main` qua rebase lên `d9f7a1c`; đọc chỉ đọc CVAT trực tiếp Job 81 (`12:03`, 80 Shape/0 Track) và Job 79 (`11:55`, 63 Shape/0 Track), đối chiếu PCD gốc + ảnh camera f11, f16–24 và `QUYET_DINH.md #3/#4`.
-- Tệp liên quan: `KIEM_CHEO.md`, `AItalk.md`, `nop_bai/p1/4.json`, `nop_bai/p1/goc/4.json` (giữ nguyên SHA256, không sửa nhãn hay bản gốc).
-- Kết quả: Ghi 5 dòng lỗi thực tế Job 81 (13 khối ngoài ảnh, trùng f17, xe buýt & Opel Corsa ngược `180°`, VW T4 sai lớp `Car→Van`, thiếu SLK f21/Corsa f19, Ped f20 lơ lửng `+0,96 m`, hướng 3 Ped phải loạn, thiếu `truncated`) và 2 dòng đối chiếu frame gối 16, 11 vào `KIEM_CHEO.md`.
-- Việc còn lại: Push lên `origin/main`; chờ Toàn/Lượng sửa và nộp `3.json`, `5.json` cùng bản gốc; chờ Thắng chốt có sửa các điểm frame gối của `4.json` (giữ nguyên `goc/4.json`) trước khi ghép Phase 1.
-
-### 2026-12-12 | Codex | Ghi nhận kiểm chéo phần Hùng
-- Đọc quy định, biên bản và báo cáo Khoa; fetch origin, nhánh main đã đồng bộ.
-- Ghi đúng nhận xét của Khoa “Hùng tốt” vào KIEM_CHEO.md và báo cáo Khoa.
-- Giữ nguyên các lỗi frame gối; không sửa nhãn, hiện vật hoặc bản gốc.
-- git diff --check đạt; commit d9f7a1c đã push thành công lên origin/main.

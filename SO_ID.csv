@@ -1,1 +1,15 @@
 gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
+1,Pedestrian,f3 x/y/z=12.912/-5.026/-0.796; P2-Hung task63 job82 Track#184,3,7,1
+2,Car,f3 x/y/z=15.523/6.069/-1.022; P2-Hung task63 job82 Track#185,3,7,1
+3,Pedestrian,f3 x/y/z=34.920/-3.797/-0.602; P2-Hung task63 job82 Track#186,3,7,1
+4,Pedestrian,f3 x/y/z=12.912/-6.803/-0.730; P2-Hung task63 job82 Track#187,3,7,1
+5,Van,f3 x/y/z=38.441/3.363/-0.842; P2-Hung task63 job82 Track#188,3,7,1
+6,Pedestrian,f3 x/y/z=12.299/-8.243/-0.792; P2-Hung task63 job82 Track#189,3,7,1
+7,Cyclist,f3 x/y/z=26.692/4.178/-0.919; P2-Hung task63 job82 Track#190,3,7,1
+8,Pedestrian,f3 x/y/z=12.853/-7.501/-0.745; P2-Hung task63 job82 Track#191,3,7,1
+9,Pedestrian,f3 x/y/z=35.126/-5.309/-0.781; P2-Hung task63 job82 Track#192,3,7,1
+10,Car,f3 x/y/z=23.731/6.153/-0.874; P2-Hung task63 job82 Track#193,3,7,1
+11,Pedestrian,f3 x/y/z=20.429/-9.213/-0.698; P2-Hung task63 job82 Track#194,3,7,1
+12,Van,f3 x/y/z=29.723/0.312/-0.303; P2-Hung task63 job82 Track#195,3,7,1
+13,Pedestrian,f3 x/y/z=12.733/-6.050/-0.768; P2-Hung task63 job82 Track#196,3,7,1
+14,Pedestrian,f3 x/y/z=35.126/-4.693/-0.831; P2-Hung task63 job82 Track#197,3,7,1

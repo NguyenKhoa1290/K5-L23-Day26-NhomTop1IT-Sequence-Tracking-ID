@@ -45,3 +45,26 @@ Xuất lại Job 77 theo yêu cầu cập nhật lớp: bản làm việc `nop_b
 - Kết quả, khó khăn, cách xử lý: [Chưa điền]
 - Bài học và đề xuất cải thiện: [Chưa điền]
 - Tình trạng tự nộp LMS: [Chưa điền]
+
+## Bàn giao gid tại frame 3
+
+Cấp gid 1–14 theo 14 Shape của Khoa ở frame 3; đối chiếu đúng lớp và tọa độ với Track đã gộp của Hùng, không suy đoán từ khoảng cách gần nhất. Sổ chính: `SO_ID.csv`; người cấp STT 1.
+
+| gid | Track ID trong Task 63 / Job 82 | Lớp | Tọa độ x/y/z frame 3 (m) |
+|---|---|---|---|
+| 1 | 184 | Pedestrian | 12.912/-5.026/-0.796 |
+| 2 | 185 | Car | 15.523/6.069/-1.022 |
+| 3 | 186 | Pedestrian | 34.920/-3.797/-0.602 |
+| 4 | 187 | Pedestrian | 12.912/-6.803/-0.730 |
+| 5 | 188 | Van | 38.441/3.363/-0.842 |
+| 6 | 189 | Pedestrian | 12.299/-8.243/-0.792 |
+| 7 | 190 | Cyclist | 26.692/4.178/-0.919 |
+| 8 | 191 | Pedestrian | 12.853/-7.501/-0.745 |
+| 9 | 192 | Pedestrian | 35.126/-5.309/-0.781 |
+| 10 | 193 | Car | 23.731/6.153/-0.874 |
+| 11 | 194 | Pedestrian | 20.429/-9.213/-0.698 |
+| 12 | 195 | Van | 29.723/0.312/-0.303 |
+| 13 | 196 | Pedestrian | 12.733/-6.050/-0.768 |
+| 14 | 197 | Pedestrian | 35.126/-4.693/-0.831 |
+
+Hùng điền gid tương ứng cho các Track trên; Track ID nội bộ CVAT không phải gid. Vật mới sau bàn giao cấp từ 15, ghi sổ để người tiếp theo nhận. frame_dau/frame_cuoi hiện ghi phạm vi keyframe nhìn thấy đã xác minh trên Track của Hùng (bắt đầu frame 3); chưa xác nhận liên kết frame 0–2 của Khoa hoặc sau frame 7. Chưa thay đổi nhãn/Track trên CVAT.
