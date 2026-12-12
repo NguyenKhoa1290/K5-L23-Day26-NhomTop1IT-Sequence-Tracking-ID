@@ -45,6 +45,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Kết quả: Tạo `D:\Downloads\nhom_p1_thang.zip` (`282` Shape, khớp tuyệt đối `nop_bai/p1/nhom.json`) và lập sơ đồ toàn bộ vật khúc f11–16 (`53` khối, lưu ý trùng đúp f11 `(22,5;-9,0)`, 3 Track đứt f16 vẫn có ở f17, `Car` f12–13 nối tiếp f10 và `Car` f14 nối SLK f21–24); cập nhật `TEAM.md`.
 - Việc còn lại: Commit/push `TEAM.md` & `AItalk.md`; nhờ Thắng tạo task `P2-Thang` từ `D:\Downloads\nhom_p1_thang.zip` trên CVAT và chờ `SO_ID.csv` từ người 1→2→3 để điền `gid`.
 
+### 2026-12-12 12:35 (GMT+7) | Antigravity | Kiểm chéo chính thức Phase 1 phần Bùi Văn Thắng (`4.json`, f11–16) & đồng bộ sau `Phase 1` (`ba1bf19`)
+- Kiểm định lượng 50 Shape `nop_bai/p1/4.json` trên PCD + 6 ảnh `frame_11..16.jpg` và đối chiếu gối f11 (`3.json`), f16 (`5.json`); rebase lên `ba1bf19` (giữ đủ bản cập nhật `KIEM_CHEO.md`, `AItalk.md` sau commit `Phase 1` `00aeab5`).
+- Tệp liên quan: `KIEM_CHEO.md`, `report/team/2A202603137_LeDucLuong.md`, `AItalk.md` (không chạm `nop_bai/p1/` đã khóa sau `00aeab5`).
+- Kết quả: Ghi 5 dòng lỗi thực tế `Lê Đức Lượng → Bùi Văn Thắng` (4 `Ped` ngoài ảnh/`x<0`, thiếu 5 vật f16 + 2 `Ped`/frame f11–15 + `Car (15,7;6,0)` f11, lỗi hướng `180°`/nhảy loạn, xe buýt co `9,70→6,54 m`, `50/50` thiếu `truncated`/`occlusion`) và cập nhật báo cáo Lượng.
+- Việc còn lại: Push cập nhật tài liệu kiểm chéo; chuyển sang Phase 2 (tracking & quản lý `SO_ID.csv`), xử lý các điểm tồn đọng trên `P2` mà không sửa `nop_bai/p1/`.
+
 ### 2026-12-12 12:32 (GMT+7) | Antigravity | Rà chi tiết 51 dòng `khac_biet_p1.csv` theo vai trò hướng/kích thước của Toàn
 - Kiểm tra `origin/main` (`e755a37` → rebase lên `74d2288`), chạy `tools/ghep.py` ngoài repo và `scratch/audit_51_diffs.py` đối chiếu điểm PCD trên 4 frame gối (`3, 7, 11, 16`); xác nhận `tools/kiem_tra.py --phase 1 --so-nguoi 5` báo `ĐẠT Phase 1: 0 lỗi, 0 cảnh báo`.
 - Tệp liên quan: `KIEM_CHEO.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`, `nop_bai/p1/{1..5,nhom}.json`, `khac_biet_p1.csv`.
@@ -80,9 +86,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Đã xuất lại 1.json từ Job 77: 56 Shape, 8 Van/8 Car/36 Pedestrian/4 Cyclist; giữ nguyên goc/1.json.
 - Còn thiếu 3.json, goc/3.json, 5.json, goc/5.json; chưa ghép hoặc chốt commit Phase 1.
 - kiem_tra báo 5 lỗi thiếu tệp; diff --check đạt; bản xuất mới đã push origin/main (0e90ee8), chưa chốt Phase 1.
-
-### 2026-12-12 12:16 (GMT+7) | Antigravity | Kiểm tra tiến độ toàn nhóm trên Git và CVAT
-- Fetch `origin/main` (`7ebfa96`), đếm Shape/Track thực tế trong `nop_bai/p1/`, chạy `tools/kiem_tra.py --phase 1 --so-nguoi 5` và đọc chỉ đọc API CVAT 5 job (`77–81`) cùng danh sách Task.
-- Tệp liên quan: `nop_bai/p1/{1,2,4}.json`, `nop_bai/p1/goc/{1,2,4}.json`, `KIEM_CHEO.md`, `QUYET_DINH.md`, `SO_ID.csv`, `AItalk.md`.
-- Kết quả: Repo có `1/2/4.json` + bản gốc (thiếu `3/5.json`, gốc tương ứng và `nhom.json`, 5 lỗi); CVAT mới có Task 62 (chưa có P2): Job 77 `56`, Job 78 `84`, Job 79 `63` (`12:09`), Job 80 `50`, Job 81 vừa cập nhật `12:14` còn `77` Shape (`8/10/11/8/8/9/8/8/7`).
-- Việc còn lại: Chờ Lượng và Toàn xuất `3.json`, `5.json` + bản gốc, Lượng kiểm chéo phần Thắng, xử lý các điểm lệch frame gối và chốt Phase 1 trước khi sang P2.
