@@ -27,6 +27,14 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 | Claude | Chép ba sổ ra gốc
+- Theo yêu cầu Hùng: chép nguyên mẫu QUYET_DINH.md, SO_ID.csv, KIEM_CHEO.md từ mau/ ra gốc (chưa điền nội dung).
+- Commit và push cùng AItalk.md; không đụng nop_bai hay dữ liệu CVAT.
+
+### 2026-12-12 | Claude | Xác nhận push P1 của Hùng
+- Hùng tự push commit 3778a4e (2.json, goc/2.json, AItalk.md) sau khi đổi email noreply; main đồng bộ origin.
+- Repo vẫn thiếu QUYET_DINH.md, SO_ID.csv, KIEM_CHEO.md ở gốc và 1/3/4/5.json; tư vấn bước kiểm chéo.
+
 ### 2026-12-12 | Claude | Gộp xung đột AItalk khi rebase
 - Rebase commit P1 của Hùng lên origin/main bị xung đột AItalk.md; gộp hai phía, giữ 10 mục mới nhất.
 - Mục cũ (Codex: tự push, kiểm tra frame, xác minh API, cấu hình job, restore, chẩn đoán pull) gộp vào tóm lược.
@@ -64,15 +72,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Tra cứu tài liệu chính thức CVAT: X đỏ/dài, Y xanh lá/rộng, Z xanh dương/cao; có tùy chọn hiển thị hướng cuboid.
 - NOTICE xác nhận dữ liệu đã chuyển sang hệ cố định; không suy ra hướng trục cảnh chỉ từ quy ước KITTI thô.
 - Chỉ hướng dẫn thao tác xem trục và quy tắc hướng khối, không quyết định hoặc sửa nhãn; tiếp theo đồng bộ chính nhật ký.
-
-### 2026-12-12 10:04 (GMT+7) | Codex | Đồng bộ Git và gộp nhật ký
-- Pull --rebase --autostash đã fast-forward main từ 86440ef lên f425879; khôi phục autostash xung đột riêng AItalk.md.
-- Đọc AGENTS.md mới: yêu cầu tự commit/push sau đầu việc; kiểm tra index, stash và hai phiên bản nhật ký.
-- Gộp nội dung hai phía, giữ 10 mục gần nhất và tóm lược mục cũ; stash vẫn giữ bản đầy đủ để dự phòng.
-- Đã rà staged diff và git diff --cached --check đạt; chỉ AItalk.md thay đổi, không còn xung đột; tiếp theo đồng bộ chính nhật ký theo ngoại lệ tránh vòng lặp.
-
-### 2026-12-12 10:03 (GMT+7) | Codex | Chuẩn bị đồng bộ Git
-- Đọc skill git-workflow để áp dụng quy tắc rà diff, stage đúng phạm vi và commit tiếng Anh.
-- Phạm vi đã xác minh chỉ là AItalk.md; sẽ dùng autostash khi pull để bảo toàn thay đổi.
-- Dự kiến lưu nhật ký bằng commit cục bộ, không push lên remote.
-- Việc còn lại: thực hiện pull và kiểm tra kết quả trước khi chốt nhật ký.
