@@ -16,16 +16,28 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Tóm lược tích lũy
 
-- Theo nhật ký origin: đã tạo mẫu báo cáo, phân công và task CVAT 62 với job 77–81.
-- Task 62: 25 frame 3D, 5 lớp; job 77–81 chia đúng khúc TEAM.md (qua ORM), cùng tài khoản; đã xác minh API.
+- Theo nhật ký origin: đã tạo mẫu báo cáo, phân công và Task 62 (25 frame 3D, 5 lớp; job 77–81 chia đúng khúc TEAM.md, đã xác minh API).
 - Theo nhật ký origin: đã sao lưu và sửa 72 byte lỗi cuối AOF Redis để khôi phục CVAT.
 - Theo nhật ký origin: đã kiểm tra importer, chia segment, đăng nhập và gửi restore (202); không dùng mô hình gán nhãn.
 - CVAT local chạy 2.74.1 (không phải 2.81.0 như đề); API schema không trả JSON.
 - AGENTS.md/AItalk.md có ủy quyền AI tự commit/push sau đầu việc (c1d7245); người dùng có thể yêu cầu tự làm.
 - Phase 1 dùng Cuboid Shape, gid để trống; Phase 2 gộp Track, vật một frame giữ Shape và điền gid.
-- Đã đọc đề, guideline, quy trình và công cụ; Bùi Văn Thắng phụ trách frame 11–16, QC phần Toàn.
+- Đã đọc đề, guideline, quy trình và công cụ; Bùi Văn Thắng phụ trách frame 11–16, QC phần Toàn; backup gốc gồm 25 PCD binary (trục X trước/Y trái/Z lên).
+- Job 78 của Hùng đã xuất `nop_bai/p1/goc/2.json` (63 Shape, `3778a4e`) và `nop_bai/p1/2.json` (69 Shape, `bb1b32d`); backup task chung gồm 5 job nên cần tách từng job thành list 1 phần tử cho `ghep.py`.
 
 ## Nhật ký gần nhất
+
+### 2026-12-12 11:32 (GMT+7) | Antigravity | Ghi biên bản kiểm chéo phần Khoa, rà hướng/KT frame gối và cập nhật tiến độ
+- Đồng bộ `main` lên `5c982c8`; ghi 7 dòng kiểm chéo phần Khoa (Job 77), rà hướng/kích thước 4 frame gối (`3, 7, 11, 16`) và tự rà Job 81 vào `KIEM_CHEO.md`, cập nhật `TEAM.md` và `report/team/2A202603121_TrinhXuanToan.md`.
+- Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`.
+- Kết quả: Hoàn thành vòng 1 kiểm chéo phần Khoa và rà hướng/kích thước theo vai trò STT 5; tạm chưa ghi `nop_bai/p1/goc/5.json` và `5.json` do bản `11:08` còn lỗi chồng lặp và sai hướng nặng.
+- Việc còn lại: Kiểm tra `git status`/diff và `tools/kiem_tra.py`, commit/push thay đổi tài liệu; chờ Toàn xác nhận dọn Job 81 trên CVAT hay xuất nguyên bản `11:08`.
+
+### 2026-12-12 11:31 (GMT+7) | Antigravity | Tìm và phân tích backup Task 62 (11:08), PCD gốc và 4 frame gối
+- Người dùng hủy subagent trình duyệt và báo đã tải tệp; tìm thấy `D:\task_d26-nhomtop1it-p1_backup_2026_12_12_04_06_19.zip` (`11:08`, ngoài repo) và chạy 2 script chỉ đọc đối chiếu với PCD gốc và `nop_bai/p1/2.json`.
+- Tệp liên quan: `D:\task_d26-nhomtop1it-p1_backup_2026_12_12_04_06_19.zip`, `cvat/d26_nhom_backup.zip`, `nop_bai/p1/2.json`, `tools/ghep.py`.
+- Kết quả: Xác nhận mặt đất PCD tăng từ `-0,57 m` (f16) lên `+0,54 m` (f24); Job 81 có 236 khối (`152 manual/74 auto/10 semi-auto`) nhưng chồng lặp 2–3 lớp (f16: 54 khối), 53 khối `x<0`, 15 `>40m`, 4 `<10` điểm, Cyclist ngược `180°`; Job 77 có 85 khối (`43 x<0`, `10 >40m`, 36 điểm lệch frame gối 3).
+- Việc còn lại: Ghi biên bản kiểm chéo và cập nhật tiến độ, báo cáo cá nhân trung thực theo hiện vật đã kiểm tra.
 
 ### 2026-12-12 11:30 (GMT+7) | Codex | Đối chiếu phản hồi thiếu nhãn
 - Người dùng phản ánh thiếu vật; đọc trực tiếp frame 15 trên CVAT: Items 14, vẫn là bản dự đoán ban đầu.
@@ -74,15 +86,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Giao diện xác nhận đã thêm 23 cuboid ở frame 11 và 96 ở frame 12–16; đây là nhãn dự thảo, chưa kiểm đủ guideline.
 - Xuất Datumaro 3D tên job80_draft đã Finished; lấy đường dẫn download bị timeout, trình duyệt chặn trang nội bộ downloads.
 - Đã đọc hướng dẫn khôi phục, giữ Job 80; tiếp theo chỉ kiểm tra hiện vật task cụ thể trên đĩa, không truy cập nội bộ trình duyệt.
-
-### 2026-12-12 11:01 (GMT+7) | Codex | Đối chiếu đúng frame 11
-- Đọc binary data/pointcloud/000011.pcd và ảnh rgb liên quan trực tiếp trong backup, không lấy nhãn bên ngoài.
-- Tạo và xem biểu đồ chẩn đoán ngoài repo; đối chiếu bố trí xe, vỉa hè và ảnh: hướng đường theo X dương, phía trái theo Y dương.
-- Cấu hình X trái/Y sau đang lưu không phù hợp quan sát này; cần sửa cấu hình lượt dự đoán, không đổi hệ trục toàn task.
-- Chưa tạo nhãn; sẽ thử một frame với giới hạn 40 m và xem kết quả trước khi thêm.
-
-### 2026-12-12 11:00 (GMT+7) | Codex | Đọc cấu trúc PCD và nhãn đã nộp
-- Backup có 25 PCD dạng binary x/y/z/intensity; đọc metadata và xác nhận 63 shape của Hùng đều là cuboid.
-- Danh sách ZIP không theo thứ tự frame; phần tử thứ 12 là frame 6, chưa coi đó là frame 11.
-- Tọa độ ví dụ trong JSON nhóm gợi ý cần kiểm tra lại trục; chưa chạy mô hình hoặc ghi nhãn.
-- Việc còn lại: đọc đúng tên 000011.pcd và ảnh liên quan để đối chiếu hệ trục.

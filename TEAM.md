@@ -33,21 +33,21 @@ Tại lần kiểm tra API khi khởi tạo: task có 25 frame 3D, 5 lớp; cả
 
 Các khúc tính cả hai đầu, gối nhau tại frame 3, 7, 11 và 16. Hai người liền kề đối chiếu và bàn giao ID ở frame gối. Mỗi người tự sửa phần của mình sau kiểm chéo.
 
-## Tiến độ theo hiện vật trong repo — 2026-12-12 11:25 (GMT+7)
+## Tiến độ theo hiện vật trong repo — 2026-12-12 11:32 (GMT+7)
 
 Bảng này phản ánh tệp đã có trong repo, chưa xác nhận chất lượng nhãn hoặc phần đang làm nhưng chưa xuất từ CVAT.
 
 | Thành viên | Phase 1 đã xuất | Bản gốc Phase 1 | Phase 2 đã xuất |
 |---|---|---|---|
 | Nguyễn Đăng Khoa | Chưa có 1.json | Chưa có | Chưa có |
-| Phạm Văn Hùng | [2.json](nop_bai/p1/2.json): 63 Shape, frame 3–7 | [goc/2.json](nop_bai/p1/goc/2.json), trùng SHA256 với bản làm việc | Chưa có |
+| Phạm Văn Hùng | [2.json](nop_bai/p1/2.json): 69 Shape sau rà soát (commit bb1b32d), frame 3–7 | [goc/2.json](nop_bai/p1/goc/2.json): 63 Shape (commit 3778a4e) | Chưa có |
 | Lê Đức Lượng | Chưa có 3.json | Chưa có | Chưa có |
 | Bùi Văn Thắng | Chưa có 4.json | Chưa có | Chưa có |
-| Trịnh Xuân Toàn | Chưa có 5.json | Chưa có | Chưa có |
+| Trịnh Xuân Toàn | Chưa có 5.json (đã rà backup 11:08, chờ xử lý lỗi Job 81 trước khi xuất) | Chưa có | Chưa có |
 
 - Minh chứng phần Hùng: commit 3778a4e; số Shape theo frame 3/4/5/6/7 lần lượt là 13/12/13/13/12; không có Track trong tệp này.
-- Đã có QUYET_DINH.md, SO_ID.csv, KIEM_CHEO.md ở gốc; hiện chỉ có tiêu đề, chưa có dòng ghi nhận.
-- Chưa có bản ghép nop_bai/p1/nhom.json hoặc nop_bai/p2/nhom.json; chưa có minh chứng kiểm chéo trong KIEM_CHEO.md.
+- Đã có `QUYET_DINH.md` (1 dòng), `SO_ID.csv` (chỉ có tiêu đề), `KIEM_CHEO.md` (đã ghi 7 dòng kiểm chéo Phase 1 và rà hướng/kích thước frame gối từ Trịnh Xuân Toàn).
+- Chưa có bản ghép `nop_bai/p1/nhom.json` hoặc `nop_bai/p2/nhom.json`.
 - Bùi Văn Thắng tự báo đã gán nhầm frame 16 trong Job 81 của Toàn. Frame 16 là frame gối; phần được giao của Thắng nằm trong Job 80 (11–16).
 - Kiểm tra trực tiếp giao diện CVAT lúc 2026-12-12 10:51 (GMT+7) qua địa chỉ người dùng cung cấp: Job 80 có 6 frame (11–16), Overview thống kê tổng 0 cuboid; frame 16 của Job 81 hiển thị 53 Cuboid Shape. Chưa xác nhận chất lượng nhãn hoặc tác giả từng khối vì dùng chung tài khoản.
 - Cập nhật 2026-12-12 11:25 (GMT+7), AI hỗ trợ theo yêu cầu người dùng sau khi RULES.md bỏ mục giới hạn AI: đã thêm 119 cuboid mô hình vào Job 80, frame 11–16; đây là bản dự thảo.
@@ -55,6 +55,8 @@ Bảng này phản ánh tệp đã có trong repo, chưa xác nhận chất lư�
 - Người dùng xác nhận nhóm xếp xe buýt lớn vào Van. Bản chỉnh đã áp dụng quy ước này; bỏ khối phía sau/ngoài ảnh và xe đạp không người, sửa lớp/hướng và bổ sung vật thiếu theo quan sát.
 - Bản chỉnh chưa import được do công cụ Chrome thiếu quyền đọc tệp cục bộ; chưa có nop_bai/p1/4.json hoặc goc/4.json. Hiện vật chờ nhập: job80_reviewed.zip và job80_reviewed_annotations.json trong thư mục Downloads của người dùng, không commit ZIP vào repo.
 - Việc tiếp theo: nhập bản chỉnh vào Job 80, xác minh kết quả và ba hình chiếu, rồi xuất/lưu bản gốc trước kiểm chéo. Giữ nguyên Job 81 và phối hợp Toàn ở frame gối 16; chưa đánh dấu Phase 1 hoàn tất.
+- Cập nhật 2026-12-12 11:32 (GMT+7), Trịnh Xuân Toàn đã rà tệp backup Task 62 lúc `11:08` (lưu ngoài repo): Job 81 hiện có `236` Shape (`54/33/34/21/19/21/17/18/19` theo frame `16–24`; `152 manual`, `74 auto`, `10 semi-auto`) nhưng còn chồng lặp nặng ở frame `16–18`, `53` khối `x < 0`, `15` khối `> 40 m`, `4` khối `< 10` điểm và lỗi hướng Cyclist/Car nên chưa xuất `nop_bai/p1/5.json` và `goc/5.json`.
+- Đã hoàn thành vòng 1 kiểm chéo phần Nguyễn Đăng Khoa (Job 77, frame `0–3`) và rà hướng/kích thước 4 frame gối (`3, 7, 11, 16`) dựa trên backup `11:08` và `nop_bai/p1/2.json`, ghi đầy đủ vào `KIEM_CHEO.md`.
 
 ## Việc chung
 
