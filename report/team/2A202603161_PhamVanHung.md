@@ -56,4 +56,4 @@
 - Bài học và đề xuất cải thiện:
   - Nên làm đủ bước hiệu chỉnh frame 0 và 12 trước khi chia khúc để chốt sớm phạm vi gán (chỉ vật thấy trong ảnh camera), lớp của xe buýt và quy ước kích thước người đi bộ.
   - Mở ảnh camera đối chiếu trước khi gán vật ở xa hoặc phía sau xe ghi hình; giữ kích thước một vật không đổi qua các frame.
-- Tình trạng tự nộp LMS: [Chưa điền]
+- Tình trạng tự nộp LMS: Đã nộp
