@@ -33,7 +33,7 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Đối chiếu P1 Khoa f3 với P2 Hùng: 14 vật khớp, nhưng chưa có Track Khoa f0–3 trên local hoặc tệp p2/1.json.
 - Ghép kiểm thử 2/3/4/5.json theo khúc f3–24: 20 Track, 0 dòng bất đồng; không ghi đè hiện vật.
 - Đã hỏi người dùng Task/Job ID phần Khoa; không tự tạo tệp nộp giả từ Shape khi chưa xác nhận Track.
-- Chờ đúng nguồn p2/1.json và goc/1.json trước ghép nhóm; chưa đánh dấu đạt Phase 2 toàn nhóm.
+- kiem_tra còn 3 lỗi thiếu 1.json/goc/1.json/nhom.json; nhật ký đã push e56af27, chưa đạt Phase 2 toàn nhóm.
 
 ### 2026-12-12 | Codex | Xác minh CVAT và quy định hiện tại
 - API local chỉ có Task 62 P1 và Task 63 P2-Hung; không có P2-Khoa hoặc Track f0–2.
