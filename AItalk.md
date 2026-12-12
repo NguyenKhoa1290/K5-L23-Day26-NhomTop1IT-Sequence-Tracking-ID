@@ -29,6 +29,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 | Codex | Ghi nhận kiểm chéo phần Hùng
+- Đọc quy định, biên bản và báo cáo Khoa; fetch origin, nhánh main đã đồng bộ.
+- Ghi đúng nhận xét của Khoa “Hùng tốt” vào KIEM_CHEO.md và báo cáo Khoa.
+- Giữ nguyên các lỗi frame gối; không sửa nhãn, hiện vật hoặc bản gốc.
+- Chuẩn bị kiểm tra diff và commit/push theo ủy quyền.
+
 ### 2026-12-12 12:03 (GMT+7) | Antigravity | Kiểm tra Job 81 mới chỉnh (`11:47`), đối chiếu ảnh camera và `1/2/4.json`
 - Dùng browser subagent kiểm chỉ đọc Task 62 và tải `D:\task62_backup_check.zip` (`11:47`); đồng bộ `main` lên `a21079b`; chạy script tính quỹ đạo `x_ego` trên 25 PCD, xem đủ 9 ảnh camera `16–24` và đối chiếu `1.json`, `2.json`, `4.json`, Job 79/81.
 - Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`, `nop_bai/p1/{1,2,4}.json`, `D:\task62_backup_check.zip`.
@@ -79,9 +85,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Frame 11 vẫn có 9 khối; giữ nguyên nhãn hiện tại, không ghi đè bằng file hoặc tạo goc/.
 - Người dùng xác nhận bỏ import và chỉnh trực tiếp trên CVAT; tiếp tục bổ sung vật thấy trong camera.
 - Việc còn lại: tạo và chỉnh cuboid qua UI, kiểm ba hình chiếu, lưu theo từng phần.
-
-### 2026-12-12 11:46 (GMT+7) | Codex | Lọc và lưu cuboid trực tiếp trên CVAT
-- Theo yêu cầu chỉ gán vật thấy trong camera: đã loại 72 khối khỏi bản 119, lưu từng frame 11–16; giữ 9/10/9/8/7/4 khối (tổng 47).
-- Sửa 11 xe sang Van theo hình ảnh/quy ước xe buýt; sửa 2 xe bị gán Cyclist sang Car; không sửa Job 81.
-- Bản 68 khối còn bổ sung 21 khối; thử upload và hộp chọn Windows vẫn không nhập được vì quyền đọc tệp của công cụ Chrome, chưa mở rộng quyền.
-- Giữ hộp nhập Datumaro 3D/Replace để người dùng chọn job80_reviewed.zip; chưa có 4.json/goc, chưa đánh dấu hoàn tất.

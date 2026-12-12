@@ -2,6 +2,7 @@
 
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
 |---|---|---|---|---|---|
+| Phase 1 | Nguyễn Đăng Khoa → Phạm Văn Hùng | 3–7 (Job 78) | Phần cá nhân của Hùng | Khoa xác nhận trong trao đổi: “Hùng tốt”. Ghi nhận đánh giá của người kiểm; nhận xét không nêu lỗi bổ sung. Các bất đồng tại frame gối trong những dòng khác vẫn cần xử lý riêng. | Người kiểm xác nhận tốt |
 | Phase 1 | Trịnh Xuân Toàn → Nguyễn Đăng Khoa | 0–3 | 43 khối (`x < 0`) | Gán vật phía sau xe ghi hình (`x < 0`, không thấy trong ảnh camera, vi phạm `GUIDELINE.md`). Nguồn ban đầu: backup `11:08`; kiểm lại trên `nop_bai/p1/1.json` (`15cd7f0`, 56 khối): đã xóa hết `x < 0`. | Đã sửa (kiểm lại `1.json`) |
 | Phase 1 | Trịnh Xuân Toàn → Nguyễn Đăng Khoa | 0–2 | Car/Van `(41,0→39,6; 3,2–3,4)` & 2 Pedestrian f2 | Theo vị trí xe ghi hình thực (`x_ego ≈ -3,1 → -1,5 m`), xe `(41,0→39,6; 3,2–3,4)` ở f0/f1/f2 cách xe `44,2 / 43,2 / 41,2 m` (`> 40 m`, f3 mới vào `39,4 m`); frame 2 có 2 Pedestrian `(35,8; -5,0)` (`3` điểm, đáy `-1,10`) và `(36,0; -4,5)` (`0` điểm, đáy `-0,91`) lơ lửng và `< 10` điểm LiDAR (`1.json`). | Chưa sửa |
 | Phase 1 | Trịnh Xuân Toàn → Nguyễn Đăng Khoa | 3 | Vật thiếu so với `2.json` | Đã bổ sung xe buýt `Van` (`0–3`) và cụm 4 Pedestrian ở frame 3; trong `nop_bai/p1/1.json` vẫn còn thiếu 3 vật so với `2.json` (84 khối): Car `(29,0; 6,5)` và 2 Pedestrian `(21,8; 8,0 & 8,6)` bên trái. | Sửa một phần (còn thiếu 3 vật) |

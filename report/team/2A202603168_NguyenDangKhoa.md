@@ -25,7 +25,7 @@
 
 - Hiệu chỉnh frame 0 và 12, đóng góp vào quyết định chung: [Chưa điền]
 - Phase 1: người dùng xác nhận hoàn tất Job 77; API ghi nhận 56 Cuboid Shape, mỗi frame 0–3 có 14 khối. Đã xuất `nop_bai/p1/1.json` và lưu bản gốc tại `nop_bai/p1/goc/1.json` trước đợt kiểm chéo tiếp theo. Kiểm tra cấu trúc đạt; chưa kết luận chất lượng hình học hoặc hoàn tất Phase 1 toàn nhóm.
-- Kiểm chéo, lỗi phát hiện và sửa: [Chưa điền]
+- Kiểm chéo: đã nhận xét phần Phase 1 của Phạm Văn Hùng (Job 78, frame 3–7) là tốt; ghi nhận tại `KIEM_CHEO.md`. Nhận xét này không thay thế việc xử lý các bất đồng frame gối đang ghi trong biên bản.
 - Phase 2, bàn giao `gid` và xử lý ca khó: [Chưa điền]
 - Vai trò bổ sung / đóng góp khác: [Chưa điền]
 
