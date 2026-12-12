@@ -44,7 +44,7 @@ Ghi frame, vật / `gid`, các ý kiến khác nhau, quyết định, lý do và
 | Phạm Văn Hùng | [Chưa điền] | [Xem báo cáo](2A202603161_PhamVanHung.md) |
 | Lê Đức Lượng | [Chưa điền] | [Xem báo cáo](2A202603137_LeDucLuong.md) |
 | Bùi Văn Thắng | Phase 1: gán & xuất Job 80 (`f11–16`, `50` Shape, `c0ef91c`); vai QC kiểm chéo Job 81 (`12:03`) và hậu kiểm xác nhận `5.json` đạt `5/5` mục (`7ebfa96`, `e755a37`), tổng hợp `51` dòng bất đồng `khac_biet_p1.csv`. Phase 2: gộp `11` Track + `4` Shape 1-frame (`f11–16`, `nop_bai/p2/4.json` & `goc/4.json`, trùng SHA256 `3cb25248...`), truy vết PCD xác nhận `f16 (16,32;-7,83) = gid 6` và cập nhật `SO_ID.csv` (kế thừa trọn `15` `gid` trong `1–17`, không cấp ID mới). | [Xem báo cáo](2A202603150_BuiVanThang.md) |
-| Trịnh Xuân Toàn | Phase 1: gán & chốt Job 81 (`f16–24`, `77` Shape `manual`, `c632c2f`, QC đạt `5/5` tại `e755a37`); kiểm chéo `1.json` (Khoa) và rà hướng/KT đủ `51` dòng `khac_biet_p1.csv` (`4fe6e00`). Phase 2: kiểm ổn định `17` Track `p2/2.json` (`KIEM_CHEO.md`), gộp sẵn `12` Track + `2` Shape f16 (`10/14` `gid` khớp `SO_ID.csv`, chờ chốt `4` `gid` còn lại để xuất `p2/5.json`). | [Xem báo cáo](2A202603121_TrinhXuanToan.md) |
+| Trịnh Xuân Toàn | Phase 1: gán & chốt Job 81 (`f16–24`, `77` Shape `manual`, `c632c2f`, QC đạt `5/5` tại `e755a37`); kiểm chéo `1.json` (Khoa) và rà hướng/KT đủ `51` dòng `khac_biet_p1.csv` (`4fe6e00`). Phase 2: nộp `nop_bai/p2/5.json` & `goc/5.json` (`12` Track + `2` Shape 1-frame f16, SHA256 `2e4ebc75...`, nhận `11` `gid` và cấp mới `gid 18–20` vào `SO_ID.csv`, `0` lỗi gối f16 với `4.json`); kiểm ổn định Track `p2/2.json` & `p2/4.json` (`KIEM_CHEO.md`). | [Xem báo cáo](2A202603121_TrinhXuanToan.md) |
 
 ## 6. Bài học và đề xuất
 

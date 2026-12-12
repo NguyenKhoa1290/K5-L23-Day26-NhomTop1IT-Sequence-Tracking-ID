@@ -29,6 +29,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 18:45 (GMT+7) | Antigravity | Hoàn tất và nộp Phase 2 khúc Toàn (`nop_bai/p2/5.json`, `goc/5.json`, `gid 18–20`)
+- Pull `origin/main` (`4c285c5` của Thắng), xác nhận `5/5` vật f16 (`gid 3/5/6/9/11`), chạy `scratch/finalize_p2_toan.py --f16-gid 6 --apply` và `scratch/verify_p2_5_and_handoff.py` kiểm khớp với `4.json` & `SO_ID.csv`.
+- Tệp liên quan: `nop_bai/p2/5.json`, `nop_bai/p2/goc/5.json`, `SO_ID.csv`, `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `report/team/group_report.md`, `AItalk.md`, `D:\P2-Toan_final.zip` (ngoài repo).
+- Kết quả: Xuất `5.json`/`goc/5.json` (SHA256 `2e4ebc75...`, `12` Track + `2` Shape 1-frame f16, `14` `gid` gồm `11` kế thừa + cấp mới `18–20`, `occluded` f19/22, `outside` f19/20/23/24); kiểm `ghep.so_sanh --track` gối f16 `4.json–5.json` đạt **`0` lỗi**, ghép `f11–24` tạo `18` Track (`0` lỗi); `SO_ID.csv` đủ `20` dòng khớp `2/4/5.json`; `kiem_tra.py --phase 2` giảm còn `5` lỗi (`1/3/nhom.json`).
+- Việc còn lại: Commit/push hiện vật Phase 2 của Toàn; chờ Thắng kiểm chéo P2 phần Toàn, chờ Khoa (`1.json`) & Lượng (`3.json`) để Toàn kiểm chéo P2 phần Khoa, rà `khac_biet_p2.csv`, ghép `nhom.json` và Toàn tự nộp LMS.
+
 ### 2026-12-12 18:32 (GMT+7) | Antigravity | Hoàn tất Phase 2 khúc Thắng (`nop_bai/p2/4.json`, `goc/4.json`) và cập nhật `SO_ID.csv`
 - CVAT devtunnel đóng; đối chiếu `nop_bai/p1/nhom.json`, `nop_bai/p2/2.json`, `SO_ID.csv` (`gid 1–17`) và truy vết PCD liên tục `f7→f17` để dựng trọn bộ Track/Shape khúc `11–16` đúng schema CVAT.
 - Tệp liên quan: `nop_bai/p2/4.json`, `nop_bai/p2/goc/4.json`, `SO_ID.csv`, `TEAM.md`, `report/team/2A202603150_BuiVanThang.md`, `report/team/group_report.md`, `AItalk.md`, `D:\Downloads\P2-Thang_backup.zip` (ngoài repo).
@@ -80,9 +86,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Tệp liên quan: `KIEM_CHEO.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`, `nop_bai/p1/{1..5,nhom}.json`, `khac_biet_p1.csv`.
 - Kết quả: Chốt phân rã 51 dòng bất đồng (`0` khác lớp, `8` lệch hướng `>15°`, `27` lệch KT `>15%`, `16` thiếu/thừa), cập nhật 3 dòng gối `3/7/11` trong `KIEM_CHEO.md` kèm chuẩn KT/hướng và cập nhật báo cáo Toàn.
 - Việc còn lại: Push cập nhật tài liệu; không sửa `nop_bai/p1/` sau commit `Phase 1` (`00aeab5`); sẵn sàng sang Phase 2 (tracking & nhận/cấp `gid` vào `SO_ID.csv` khi người 1–4 bàn giao).
-
-### 2026-12-12 | Codex | Ghép Phase 1 đủ 5 người
-- Đọc quy định, fetch origin và xác nhận đủ 1–5.json cùng goc/1–5.json.
-- Ghép 282 Shape/25 frame vào nhom.json; backup ZIP ở thư mục tạm ngoài repo; bản gốc 5 người giữ nguyên.
-- kiem_tra đạt 0 lỗi/0 cảnh báo; còn 51 bất đồng (f3/7/11/16: 17/11/13/10), ghi CSV và báo cáo nhóm.
-- Đã push commit Phase 1 (00aeab5); CSV bị gitignore nên bổ sung riêng vào Git để minh chứng 51 bất đồng, không khẳng định đạt QC.
