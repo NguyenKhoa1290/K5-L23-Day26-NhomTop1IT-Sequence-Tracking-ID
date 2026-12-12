@@ -12,6 +12,12 @@
 | P1 | Hùng → Lượng | 7–8 | 6 Pedestrian ở x âm: (−27,5; 3,3), (−25,4; 4,1), (−19,2; −5,0), (−19,2; −4,3), (−8,9; −4,8), (−9,2; −5,4) | Nằm sau xe ghi hình, không có trong ảnh camera → xóa theo GUIDELINE mục 1 | Đã sửa (đã xóa, kiểm lại 12/12) |
 | P1 | Hùng → Lượng | 7–9 | Xe buýt tại (32–34; 0,2) gán Van 7,77 × 2,75 m | Nhóm đã chốt xe buýt xếp lớp Van (QUYET_DINH.md #1) → đúng lớp | Không cần sửa |
 | P1 | Hùng → Lượng | 7–8 | Xe tối màu chạy ngược chiều tại (34–35; 3,5) | Lượng gán Car, Hùng gán Van → chờ chốt trong QUYET_DINH.md | Chưa |
-| P1 | Hùng → Lượng | 7–8 | Car đỗ bên trái tại (29,0; 6,5) | Thiếu khối (22 điểm LiDAR ở frame 7, thấy trong ảnh) → kiểm tra và bổ sung | Chưa |
+| P1 | Hùng → Lượng | 7–8 | Car đỗ bên trái tại (29,0; 6,5) | Thiếu khối (22 điểm LiDAR ở frame 7, thấy trong ảnh) → kiểm tra và bổ sung | Chưa (kiểm lại lần 3: vẫn thiếu ở frame 7–11) |
 | P1 | Hùng → Lượng | 7–8 | Pedestrian tại (33,6; −4,6) rộng 0,29 m; (14,5; −6,7) 0,43 × 0,48 m | Kích thước người đi bộ dao động mạnh, lệch > 15% so với khúc 2 ở frame 7 → ôm lại theo đám điểm | Chưa |
-| P1 | Hùng → Lượng | 9–11 | Cả khúc | Chưa gán xong (kiểm lại lần 2: frame 9 có 12 khối, frame 10 có 12, frame 11 chưa có) | Chưa |
+| P1 | Hùng → Lượng | 9–11 | Cả khúc | Chưa gán xong (kiểm lại lần 2: frame 9 có 12 khối, frame 10 có 12, frame 11 chưa có) | Đã sửa (kiểm lại lần 3: đủ frame 7–11, 63 khối) |
+| P1 | Hùng → Lượng | 11 | Pedestrian tại (22,5; −9,0) | Hai khối trùng hoàn toàn (cùng tâm, cùng kích thước) → xóa 1 khối | Chưa |
+| P1 | Hùng → Lượng | 11 | Car đỗ tại (15,8; 6,1) | Có ở frame 7–10 nhưng thiếu ở frame 11 → kiểm tra và bổ sung | Chưa |
+| P1 | Hùng → Lượng | 7–9 | Pedestrian tại (21,6 → 22,3; −9,2) | Chỉ có ở frame 10–11, thiếu ở frame 7–9 (khúc 2 có ở frame 7) → kiểm tra và bổ sung | Chưa |
+| P1 | Hùng → Lượng | 7–11 | Nhóm người đi bộ bên phải (x ≈ 14–15; y −8,3 đến −5,1) | Giảm dần từ 4 khối (frame 7) còn 1 khối (frame 10–11), thiếu (13,7; −8,3) ở frame 7 dù các khối còn 200–430 điểm LiDAR → kiểm tra trên ảnh: còn thấy thì giữ khối, chỉ thấy một phần thì đặt `truncated = có` | Chưa |
+| P1 | Hùng → Lượng | 8–11 | Cyclist tại (21,5 → 18,2; 4,0) | Chiều dài tăng 1,66 → 2,09 → 2,77 m (tham khảo 1,8 m) → ôm lại, giữ kích thước nhất quán | Chưa |
+| P1 | Hùng → Lượng | 7–11 | Car đỗ tại (24; 6,1) và Van (xe buýt) | Cùng một xe nhưng kích thước đổi theo frame: Car dài 3,91 → 5,06 m; xe buýt cao 2,37 → 2,95 m → thống nhất một kích thước | Chưa |
