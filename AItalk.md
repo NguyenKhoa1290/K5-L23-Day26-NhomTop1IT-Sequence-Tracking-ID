@@ -29,6 +29,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 12:16 (GMT+7) | Antigravity | Kiểm tra tiến độ toàn nhóm trên Git và CVAT
+- Fetch `origin/main` (`7ebfa96`), đếm Shape/Track thực tế trong `nop_bai/p1/`, chạy `tools/kiem_tra.py --phase 1 --so-nguoi 5` và đọc chỉ đọc API CVAT 5 job (`77–81`) cùng danh sách Task.
+- Tệp liên quan: `nop_bai/p1/{1,2,4}.json`, `nop_bai/p1/goc/{1,2,4}.json`, `KIEM_CHEO.md`, `QUYET_DINH.md`, `SO_ID.csv`, `AItalk.md`.
+- Kết quả: Repo có `1/2/4.json` + bản gốc (thiếu `3/5.json`, gốc tương ứng và `nhom.json`, 5 lỗi); CVAT mới có Task 62 (chưa có P2): Job 77 `56`, Job 78 `84`, Job 79 `63` (`12:09`), Job 80 `50`, Job 81 vừa cập nhật `12:14` còn `77` Shape (`8/10/11/8/8/9/8/8/7`).
+- Việc còn lại: Chờ Lượng và Toàn xuất `3.json`, `5.json` + bản gốc, Lượng kiểm chéo phần Thắng, xử lý các điểm lệch frame gối và chốt Phase 1 trước khi sang P2.
+
 ### 2026-12-12 12:12 (GMT+7) | Antigravity | Kiểm chéo chính thức Job 81 (`12:03`) và đối chiếu frame gối 11, 16 (Thắng - QC)
 - Đồng bộ `main` qua rebase lên `d9f7a1c`; đọc chỉ đọc CVAT trực tiếp Job 81 (`12:03`, 80 Shape/0 Track) và Job 79 (`11:55`, 63 Shape/0 Track), đối chiếu PCD gốc + ảnh camera f11, f16–24 và `QUYET_DINH.md #3/#4`.
 - Tệp liên quan: `KIEM_CHEO.md`, `AItalk.md`, `nop_bai/p1/4.json`, `nop_bai/p1/goc/4.json` (giữ nguyên SHA256, không sửa nhãn hay bản gốc).
@@ -79,9 +85,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Bản xuất thực tế có 50 cuboid: frame 11–16 là 9/10/10/9/7/5; lớp 8 Car, 11 Van, 28 Pedestrian, 3 Cyclist.
 - Chuyển nguyên hình học/thuộc tính sang định dạng annotations.json của lab, source=file; kiểm finite/kích thước dương/gid trống và lưu 4.json cùng goc/4.json trùng SHA256.
 - Chưa đánh giá đạt chất lượng hoặc kiểm chéo; chưa có bản ghép Phase 1 để chuyển tracking. Không sửa nhãn CVAT hoặc Job 81.
-
-### 2026-12-12 11:54 (GMT+7) | Codex | Chuẩn bị chốt Shape người dùng đã hoàn tất
-- Người dùng báo đã tự hoàn tất Shape và yêu cầu làm bước tiếp theo; đọc lại quy định, checkpoints, TEAM.md và trạng thái Git.
-- Repo mới có P1 của Hùng; chưa có 4.json/goc/4.json hoặc bản ghép. Main có 2 commit cục bộ và thiếu 2 commit origin theo thông tin đã fetch.
-- Không sửa thêm nhãn Shape; cần xuất bản hiện tại, giữ gốc trước kiểm chéo, rồi mới chuẩn bị Phase 2.
-- Việc còn lại: xác minh CVAT, xuất hiện vật và đồng bộ Git an toàn.
