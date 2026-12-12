@@ -29,6 +29,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 12:27 (GMT+7) | Antigravity | Hậu kiểm `5.json`, chạy thử `ghep.py` 5/5 tệp và cập nhật tiến độ/báo cáo Thắng
+- Kiểm trạng thái sau khi pull `0de2dd5` (đủ `1..5.json` + bản gốc; `kiem_tra.py` chỉ còn 1 lỗi thiếu `nhom.json`); hậu kiểm độc lập `nop_bai/p1/5.json` (77 Shape) với PCD/ảnh và chạy thử `tools/ghep.py` ngoài repo trên cả 5 tệp.
+- Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603150_BuiVanThang.md`, `AItalk.md`, `nop_bai/p1/{1..5}.json` (không sửa nhãn hay bản gốc).
+- Kết quả: Xác nhận `5.json` đạt 5/5 mục QC (`0` lỗi ngoài ảnh/`<10` điểm/`>40 m`/hướng/lớp; lưu ý nhỏ VW f22 `bot-gz=-0,55 m`); ghép thử ra `282` khối, `0` lỗi khác lớp, `51` dòng bất đồng (f3: `17`, f7: `11`, f11: `13`, f16: `10`); đã cập nhật `KIEM_CHEO.md`, `TEAM.md` và báo cáo Thắng.
+- Việc còn lại: Commit/push cập nhật; chờ Thắng quyết định chỉnh frame gối `11/16` trên `4.json` (giữ `goc/4.json`) cùng các thành viên xử lý `51` dòng bất đồng trước khi trưởng nhóm ghép và chốt `nop_bai/p1/nhom.json`.
+
 ### 2026-12-12 12:22 (GMT+7) | Antigravity | Xuất Phase 1 Job 79 của Lượng (`3.json`, `goc/3.json`) và đồng bộ `origin/main`
 - Xuất chỉ đọc Backup Task 62 qua browser subagent (`task62_p1_clean81.zip`, 12:17 GMT+7), tách nguyên `ann[2]` (Job 79, frame 7–11) không sửa nhãn/hình học; rebase lên `c632c2f` (gộp nhật ký `AItalk.md`).
 - Tệp liên quan: `nop_bai/p1/3.json`, `nop_bai/p1/goc/3.json`, `report/team/2A202603137_LeDucLuong.md`, `AItalk.md`.
@@ -82,7 +88,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Xuất 1.json và goc/1.json giống nhau; ánh xạ label/spec ID thành tên, giữ nguyên hình học và giá trị thuộc tính.
 - Kiểm finite/kích thước dương/phạm vi frame đạt; cập nhật báo cáo cá nhân bằng dữ liệu thực tế.
 - git diff --check đạt; origin/main có thêm 2 commit, sẽ rebase trước khi push; chưa chốt Phase 1 toàn nhóm.
-
-### 2026-12-12 | Codex | Tiếp nhận Phase 1 của Khoa
-- Người dùng báo hoàn tất Phase 1; đọc quy định và kiểm tra hiện vật: mới có 2.json, 4.json và bản gốc.
-- Chuẩn bị kiểm tra Job 77 và xuất kết quả, không sửa nhãn hay ghi đè bản gốc đã tồn tại.
