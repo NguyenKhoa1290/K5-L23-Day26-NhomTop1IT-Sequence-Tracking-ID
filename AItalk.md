@@ -31,10 +31,9 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ### 2026-12-12 | Codex | Chuẩn bị ghép Phase 1
 - Người dùng yêu cầu Lượng/Toàn nộp 3/5 cùng goc; xuất lại 1.json giữ lớp Van, đủ tệp thì ghép và push Phase 1.
-- Đọc quy định/công cụ, fetch và đồng bộ origin/main; kiểm tra hiện vật trước khi ghép.
 - Đã xuất lại 1.json từ Job 77: 56 Shape, 8 Van/8 Car/36 Pedestrian/4 Cyclist; giữ nguyên goc/1.json.
 - Còn thiếu 3.json, goc/3.json, 5.json, goc/5.json; chưa ghép hoặc chốt commit Phase 1.
-- kiem_tra Phase 1 báo 5 lỗi thiếu bốn tệp trên và nhom.json; git diff --check đạt; push bản xuất cá nhân trước.
+- kiem_tra báo 5 lỗi thiếu tệp; diff --check đạt; bản xuất mới đã push origin/main (0e90ee8), chưa chốt Phase 1.
 
 ### 2026-12-12 12:16 (GMT+7) | Antigravity | Kiểm tra tiến độ toàn nhóm trên Git và CVAT
 - Fetch `origin/main` (`7ebfa96`), đếm Shape/Track thực tế trong `nop_bai/p1/`, chạy `tools/kiem_tra.py --phase 1 --so-nguoi 5` và đọc chỉ đọc API CVAT 5 job (`77–81`) cùng danh sách Task.
