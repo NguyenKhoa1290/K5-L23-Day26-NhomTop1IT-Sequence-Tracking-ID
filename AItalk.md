@@ -29,6 +29,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 15:46 (GMT+7) | Antigravity | Cập nhật gói `P2-Toan` khớp `10/14` `gid` (Khoa `1–14` + Hùng `15–17`) và kiểm trạng thái CVAT
+- Kéo `origin/main` lên `4f5e007` (Hùng nộp `nop_bai/p2/2.json`, `goc/2.json` & cấp `gid 15–17` vào `SO_ID.csv`), đối chiếu schema `p2/2.json` & toàn bộ f8–16, build lại `D:\P2-Toan_tracks_cho_gid.zip`, kiểm chỉ đọc CVAT devtunnel.
+- Tệp liên quan: `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `SO_ID.csv`, `nop_bai/p2/2.json`, `AItalk.md`, `D:\P2-Toan_tracks_cho_gid.zip` (ngoài repo).
+- Kết quả: Đã điền sẵn `10/14` `gid` (`3/5/9/10/11/12/14/15/16/17`) vào `D:\P2-Toan_tracks_cho_gid.zip` (khớp 100% schema `p2/2.json`, `testzip=None`); xác nhận f8–11 của Lượng không có vật mới ngoài `1–17`; CVAT devtunnel `nm98rh94-8080.asse.devtunnels.ms` hiện timeout/không kết nối được.
+- Việc còn lại: Push `TEAM.md`, báo cáo Toàn & `AItalk.md`; chờ CVAT mở lại để import `P2-Toan` và chờ Lượng/Thắng chốt `SO_ID.csv` (xác nhận `Ped f16 (16,32;-7,83)` & số ID kế tiếp) để Toàn cấp `3` `gid` mới và xuất `nop_bai/p2/5.json`, `goc/5.json`.
+
 ### 2026-12-12 12:43 (GMT+7) | Antigravity | Chuẩn bị Phase 2 cho Toàn (`D:\P2-Toan_tracks_cho_gid.zip` & khớp sẵn 7 `gid` của Khoa)
 - Đồng bộ `origin/main` (`963770a`, đã có `SO_ID.csv` `gid 1–14` của Khoa `2cb431e`), kiểm chỉ đọc CVAT thấy Task 63 `P2-Hung` (`17` Track f3–8, `gid` trống); chạy `tools/ghep.py`, `scratch/trace_all_objects.py`, `scratch/trace_gids_1_14.py`, `scratch/build_p2_toan.py`.
 - Tệp liên quan: `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `SO_ID.csv`, `nop_bai/p1/nhom.json`, `AItalk.md`, `D:\nhom_p1_toan.zip`, `D:\P2-Toan_tracks_cho_gid.zip` (2 tệp ZIP ngoài repo, không sửa `nop_bai/p1/`).
@@ -80,9 +86,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Tệp liên quan: `nop_bai/p1/3.json`, `nop_bai/p1/goc/3.json`, `report/team/2A202603137_LeDucLuong.md`, `AItalk.md`.
 - Kết quả: 63 Shape (`f7:14, f8:13, f9:12, f10:12, f11:12`; 39 Ped, 10 Van, 9 Car, 5 Cyclist), 0 Track, `gid` trống, 0 `x<0`, đạt kiểm cấu trúc; hai bản trùng SHA256 `5eaccd3d...`.
 - Việc còn lại: Push hiện vật `3.json`; còn 12 sai lệch gối f7 (`2-3`) và 13 sai lệch gối f11 (`3-4`) cần rà theo `KIEM_CHEO.md` trước khi trưởng nhóm ghép `nop_bai/p1/nhom.json`.
-
-### 2026-12-12 12:20 (GMT+7) | Antigravity | Cập nhật Job 81 (77 khối chuẩn), xuất `5.json`/`goc/5.json` và cập nhật biên bản
-- Đo PCD + ảnh crop f17/f24, cập nhật trực tiếp CVAT Job 81 thành 77 Shape `manual`, tải `D:\task62_p1_clean81.zip` (`testzip=None`), đồng bộ `main`, xuất `nop_bai/p1/5.json` & `goc/5.json` (trùng SHA256 `a3f5132f...`) và cập nhật `KIEM_CHEO.md`, `TEAM.md`, báo cáo Toàn.
-- Tệp liên quan: `nop_bai/p1/5.json`, `nop_bai/p1/goc/5.json`, `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`, `D:\task62_p1_clean81.zip`.
-- Kết quả: 77 khối (`8/10/11/8/8/9/8/8/7`, `16 Van`/`15 Car`/`46 Pedestrian`, `0` Track, `gid` trống) xử lý đủ 5 mục QC của Thắng; `tools/kiem_tra.py --phase 1 --so-nguoi 5` còn 3 lỗi (thiếu `3.json`, `goc/3.json`, `nhom.json`), `0` cảnh báo.
-- Việc còn lại: Commit & push hiện vật Phase 1 của Toàn lên `origin/main`; chờ Lượng nộp `3.json` và nhóm xử lý lệch frame gối trước khi ghép `nhom.json`.
