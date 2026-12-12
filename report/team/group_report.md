@@ -25,7 +25,7 @@
 | Phase 2: `khac_biet_p2.csv` | [Chưa điền] | [Chưa điền] | [Chưa điền] | [Chưa điền] |
 
 - Kết quả gán cuboid, tracking và kiểm tra 25 frame: [Chưa điền]
-- Commit Phase 1 và thời điểm push: [Chưa điền]
+- Commit `Phase 1`: `00aeab5`, đã push lên `origin/main`; thời điểm chính xác đối chiếu lịch sử GitHub.
 - Kiểm tra cấu trúc Phase 1: `python tools/kiem_tra.py --phase 1 --so-nguoi 5` đạt 0 lỗi, 0 cảnh báo. Bản ghép `nop_bai/p1/nhom.json` có 282 Shape trên đủ 25 frame. Còn 51 dòng bất đồng ở frame gối (3: 17; 7: 11; 11: 13; 16: 10); chưa xác nhận đạt chất lượng chỗ nối.
 
 ## 4. Ba ca khó nhất

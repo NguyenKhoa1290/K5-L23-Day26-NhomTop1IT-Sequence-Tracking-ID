@@ -33,7 +33,7 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Đọc quy định, fetch origin và xác nhận đủ 1–5.json cùng goc/1–5.json.
 - Ghép 282 Shape/25 frame vào nhom.json; backup ZIP ở thư mục tạm ngoài repo; bản gốc 5 người giữ nguyên.
 - kiem_tra đạt 0 lỗi/0 cảnh báo; còn 51 bất đồng (f3/7/11/16: 17/11/13/10), ghi CSV và báo cáo nhóm.
-- Lần in thống kê đầu lỗi mã hóa console, đã chạy lại UTF-8; chuẩn bị push commit Phase 1 theo yêu cầu, không khẳng định đạt QC.
+- Đã push commit Phase 1 (00aeab5); CSV bị gitignore nên bổ sung riêng vào Git để minh chứng 51 bất đồng, không khẳng định đạt QC.
 
 ### 2026-12-12 12:27 (GMT+7) | Antigravity | Hậu kiểm `5.json`, chạy thử `ghep.py` 5/5 tệp và cập nhật tiến độ/báo cáo Thắng
 - Kiểm trạng thái sau khi pull `0de2dd5` (đủ `1..5.json` + bản gốc; `kiem_tra.py` chỉ còn 1 lỗi thiếu `nhom.json`); hậu kiểm độc lập `nop_bai/p1/5.json` (77 Shape) với PCD/ảnh và chạy thử `tools/ghep.py` ngoài repo trên cả 5 tệp.
