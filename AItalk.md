@@ -27,6 +27,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 11:26 (GMT+7) | Codex | Đồng bộ checkpoint và chỉ rõ tệp nhập
+- Commit checkpoint b60056e ban đầu push bị từ chối vì origin có commit mới; git pull --rebase đã thành công, không force-push.
+- Chỉ rõ cho người dùng: nhập job80_reviewed.zip (68 khối), định dạng Datumaro 3D 1.0, chế độ Replace; không dùng bản dự đoán 119 khối.
+- CVAT vẫn chờ bước chọn tệp thủ công; chưa xác minh import thành công hoặc tạo bản goc/ bài nộp.
+- Tiếp theo đồng bộ chính nhật ký và bàn giao hộp nhập tệp; các lệnh này không sinh thêm mục để tránh vòng lặp.
+
 ### 2026-12-12 11:25 (GMT+7) | Codex | Lưu hiện vật chờ nhập và cập nhật tiến độ
 - Lưu D:/Downloads/job80_reviewed.zip và job80_reviewed_annotations.json; tools/ghep.py đọc được 68 cuboid, frame 11–16, không Track, gid trống.
 - Thống kê: 38 Pedestrian, 15 Car, 12 Van, 3 Cyclist; chưa ghi nop_bai/ hoặc goc/ vì chưa import/xác minh trên CVAT.
@@ -80,9 +86,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Cấu hình đang lưu ghi X trái/Y sau/Z lên; camera overlay báo chưa có calib khớp Task 62.
 - Chưa thêm cuboid; cần đối chiếu PCD để tránh dùng sai hệ trục hoặc phép chiếu không có hiệu lực.
 - Không chỉnh Job 81 hoặc RULES.md; giữ mở Job 80 để tiếp tục.
-
-### 2026-12-12 10:58 (GMT+7) | Codex | Đọc quy định mới trước khi gán cuboid
-- Đọc RULES.md, AGENTS.md, AItalk.md, GUIDELINE.md, HUONG_DAN.md, TEAM.md và kiểm tra Git.
-- RULES.md do người dùng sửa đã bỏ mục giới hạn AI; người dùng yêu cầu bắt đầu gán Job 80, frame 11–16.
-- Phạm vi: Phase 1, Cuboid Shape, để trống gid; giữ bản gốc, không chỉnh Job 81 hoặc nội dung RULES.md.
-- Việc còn lại: kiểm tra trạng thái CVAT hiện tại và tạo nhãn theo quan sát; chưa có nhãn mới ở lượt này.
