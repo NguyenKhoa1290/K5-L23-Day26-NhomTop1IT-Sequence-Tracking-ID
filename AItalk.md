@@ -29,6 +29,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 | Codex | Ghép Phase 1 đủ 5 người
+- Đọc quy định, fetch origin và xác nhận đủ 1–5.json cùng goc/1–5.json.
+- Ghép 282 Shape/25 frame vào nhom.json; backup ZIP ở thư mục tạm ngoài repo; bản gốc 5 người giữ nguyên.
+- kiem_tra đạt 0 lỗi/0 cảnh báo; còn 51 bất đồng (f3/7/11/16: 17/11/13/10), ghi CSV và báo cáo nhóm.
+- Lần in thống kê đầu lỗi mã hóa console, đã chạy lại UTF-8; chuẩn bị push commit Phase 1 theo yêu cầu, không khẳng định đạt QC.
+
 ### 2026-12-12 12:27 (GMT+7) | Antigravity | Hậu kiểm `5.json`, chạy thử `ghep.py` 5/5 tệp và cập nhật tiến độ/báo cáo Thắng
 - Kiểm trạng thái sau khi pull `0de2dd5` (đủ `1..5.json` + bản gốc; `kiem_tra.py` chỉ còn 1 lỗi thiếu `nhom.json`); hậu kiểm độc lập `nop_bai/p1/5.json` (77 Shape) với PCD/ảnh và chạy thử `tools/ghep.py` ngoài repo trên cả 5 tệp.
 - Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603150_BuiVanThang.md`, `AItalk.md`, `nop_bai/p1/{1..5}.json` (không sửa nhãn hay bản gốc).
@@ -82,9 +88,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `AItalk.md`, `nop_bai/p1/{1,2,4}.json`, `D:\task62_backup_check.zip`.
 - Kết quả: Job 81 còn 89 Shape (hết `x<0` và `<10` điểm, xe buýt đổi `Van` và thực tế `<40m`), nhưng còn vật thừa ngoài ảnh camera, trùng lặp f16/f17, xe buýt ngược hướng `180°`, hướng 3 Ped phải nhảy loạn, Ped `#55` f20 lơ lửng; đã cập nhật biên bản kiểm chéo `1.json` và 4 frame gối.
 - Việc còn lại: Commit & push cập nhật tài liệu; chờ Toàn sửa nốt các điểm cụ thể trên CVAT (hoặc xác nhận xuất) trước khi chốt `nop_bai/p1/goc/5.json` và `5.json`.
-
-### 2026-12-12 | Codex | Xuất Phase 1 Job 77
-- API ghi nhận 56 Shape, 14 khối mỗi frame 0–3; không có Track, gid trống.
-- Xuất 1.json và goc/1.json giống nhau; ánh xạ label/spec ID thành tên, giữ nguyên hình học và giá trị thuộc tính.
-- Kiểm finite/kích thước dương/phạm vi frame đạt; cập nhật báo cáo cá nhân bằng dữ liệu thực tế.
-- git diff --check đạt; origin/main có thêm 2 commit, sẽ rebase trước khi push; chưa chốt Phase 1 toàn nhóm.
