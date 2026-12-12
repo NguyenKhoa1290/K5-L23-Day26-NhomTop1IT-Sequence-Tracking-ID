@@ -1,13 +1,12 @@
 # Báo cáo cá nhân — Bùi Văn Thắng — 2A202603150
 
-> Khuôn báo cáo; thành viên tự điền kết quả thực tế, không xem phần phân công là việc đã hoàn thành.
+> Báo cáo theo hiện vật và biên bản đã ghi nhận; trạng thái LMS giữ theo xác nhận của từng thành viên.
 
 ## 1. Thông tin
 
 - CVAT Phase 1: [Task 62 / Job 80](http://localhost:8080/tasks/62/jobs/80); tài khoản dùng chung theo phân công.
 - Họ tên: Bùi Văn Thắng
 - MSSV: 2A202603150
-- Email: [Tự điền nếu cần]
 - STT / tệp JSON: 4 / `4.json`
 - Frame phụ trách: 11–16 (tính cả frame gối)
 - Vai trò: QC, ghi biên bản kiểm chéo và theo dõi sửa lỗi
@@ -38,7 +37,7 @@
 
 ## 4. Minh chứng
 
-Điền thời điểm, commit, dòng sổ hoặc kết quả liên quan sau khi có dữ liệu.
+Minh chứng đối chiếu: các tệp, commit và sổ liên quan dưới đây.
 
 - Bản gốc: `nop_bai/p1/goc/4.json` (`50` Shape, SHA256 `fb9bec5c26ae48d8b63bf3b7ad733243965d92b12e0d486679330f36d2684d4c`, commit `c0ef91c`); `nop_bai/p2/goc/4.json` (`11` Track + `4` Shape 1-frame f11–16, SHA256 `3cb25248f6625f3f30aa3b445002fa6db7a05f225d622207f7102631db33f056`, 12/12/2026).
 - Bản sau kiểm chéo: `nop_bai/p1/4.json` (khóa sau commit `Phase 1` `00aeab5`); `nop_bai/p2/4.json` (đã được Lượng kiểm chéo đạt `0` lỗi gối `f11/f16` tại `6b76fae`, trùng `goc/4.json`).

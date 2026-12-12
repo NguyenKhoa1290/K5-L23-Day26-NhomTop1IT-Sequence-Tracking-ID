@@ -1,6 +1,6 @@
 # Báo cáo cá nhân — Phạm Văn Hùng — 2A202603161
 
-> Khuôn báo cáo; thành viên tự điền kết quả thực tế, không xem phần phân công là việc đã hoàn thành.
+> Báo cáo theo hiện vật và biên bản đã ghi nhận; trạng thái LMS giữ theo xác nhận của từng thành viên.
 
 ## 1. Thông tin
 

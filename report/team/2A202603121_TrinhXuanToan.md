@@ -1,6 +1,6 @@
 # Báo cáo cá nhân — Trịnh Xuân Toàn — 2A202603121
 
-> Khuôn báo cáo; thành viên tự điền kết quả thực tế, không xem phần phân công là việc đã hoàn thành.
+> Báo cáo theo hiện vật và biên bản đã ghi nhận; trạng thái LMS giữ theo xác nhận của từng thành viên.
 
 ## 1. Thông tin
 
@@ -42,7 +42,7 @@
 
 ## 4. Minh chứng
 
-Điền thời điểm, commit, dòng sổ hoặc kết quả liên quan sau khi có dữ liệu.
+Minh chứng đối chiếu: các tệp, commit và sổ liên quan dưới đây.
 
 - Bản gốc: `nop_bai/p1/goc/5.json` (`77` Shape, SHA256 `a3f5132f7998f92384a317367a90cfe1a39c0bdf803f6e121d7f599d087d91d7`, commit `c632c2f`, 12/12/2026); `nop_bai/p2/goc/5.json` (`12` Track + `2` Shape 1-frame f16, `14` `gid`, SHA256 `2e4ebc7553bd0bb4575779c177acaef9f369daa656afb725186951461d59d29c`, commit `e7c7547`, 12/12/2026).
 - Bản sau kiểm chéo: `nop_bai/p1/5.json` (`77` Shape, commit `c632c2f`, QC Thắng xác nhận đạt `5/5` mục tại commit `e755a37`); `nop_bai/p2/5.json` (commit `e7c7547`, trùng SHA256 bản gốc `2e4ebc75...`, **QC Thắng xác nhận đạt kiểm chéo Phase 2 `0` lỗi tại commit `1dfea45`, không cần sửa**).

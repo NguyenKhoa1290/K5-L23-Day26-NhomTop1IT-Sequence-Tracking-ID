@@ -52,25 +52,11 @@ Phase 1 đã chốt tại commit `00aeab5` (`tools/kiem_tra.py --phase 1 --so-ng
 | Bùi Văn Thắng | [4.json](nop_bai/p1/4.json): 50 Shape (commit c0ef91c), frame 11–16 | [goc/4.json](nop_bai/p1/goc/4.json), trùng SHA256 (`fb9bec5c...`) | [4.json](nop_bai/p2/4.json) & [goc/4.json](nop_bai/p2/goc/4.json): 11 Track + 4 Shape 1-frame f11–16 (`15` `gid` từ `1–17`, không cấp ID mới, trùng SHA256 `3cb25248...`) |
 | Trịnh Xuân Toàn | [5.json](nop_bai/p1/5.json): 77 Shape (commit c632c2f), frame 16–24 | [goc/5.json](nop_bai/p1/goc/5.json), trùng SHA256 (`a3f5132f...`) | [5.json](nop_bai/p2/5.json) & [goc/5.json](nop_bai/p2/goc/5.json): 12 Track + 2 Shape 1-frame f16–24 (`14` `gid`: 11 kế thừa + cấp mới `18–20`, trùng SHA256 `2e4ebc75...`, `0` lỗi gối f16 với `4.json`) |
 
-- Minh chứng phần Hùng: commit 3778a4e; số Shape theo frame 3/4/5/6/7 lần lượt là 13/12/13/13/12; không có Track trong tệp này.
-- Đã có [nop_bai/p1/nhom.json](nop_bai/p1/nhom.json) (`282` Shape, commit `00aeab5`), [khac_biet_p1.csv](khac_biet_p1.csv) (`51` dòng bất đồng frame gối, commit `74d2288`), `QUYET_DINH.md` (`4/4` đã chốt), `KIEM_CHEO.md` (`37` dòng, gồm kiểm chéo Phase 2 đạt `0` lỗi cho `4.json` và `5.json`), và `SO_ID.csv` (`20` dòng `gid 1–20`: Khoa `1–14`, Hùng `15–17`, Toàn `18–20`, đã đối soát khớp 100% với `2/3/4/5.json`).
-- Hiện vật Phase 2 đã có [nop_bai/p2/2.json](nop_bai/p2/2.json) + `goc/2.json` (Hùng), [nop_bai/p2/3.json](nop_bai/p2/3.json) + `goc/3.json` (Lượng), [nop_bai/p2/4.json](nop_bai/p2/4.json) + `goc/4.json` (Thắng) và [nop_bai/p2/5.json](nop_bai/p2/5.json) + `goc/5.json` (Toàn); đã bổ sung [1.json](nop_bai/p2/1.json) + [goc/1.json](nop_bai/p2/goc/1.json) của Khoa và [nhom.json](nop_bai/p2/nhom.json) (20 Track/25 frame, 0 bất đồng, kiểm tra Phase 2 đạt 0 lỗi/0 cảnh báo). Toàn đã kiểm chéo độc lập phần Khoa và bản ghép tại commit 1d99ec8.
-- Bùi Văn Thắng tự báo đã gán nhầm frame 16 trong Job 81 của Toàn. Frame 16 là frame gối; phần được giao của Thắng nằm trong Job 80 (11–16).
-- Kiểm tra trực tiếp giao diện CVAT lúc 2026-12-12 10:51 (GMT+7) qua địa chỉ người dùng cung cấp: Job 80 có 6 frame (11–16), Overview thống kê tổng 0 cuboid; frame 16 của Job 81 hiển thị 53 Cuboid Shape. Chưa xác nhận chất lượng nhãn hoặc tác giả từng khối vì dùng chung tài khoản.
-- Cập nhật 2026-12-12 11:25 (GMT+7), AI hỗ trợ theo yêu cầu người dùng sau khi RULES.md bỏ mục giới hạn AI: đã thêm 119 cuboid mô hình vào Job 80, frame 11–16; đây là bản dự thảo.
-- Sau đối chiếu camera/PCD, đã chuẩn bị bản chỉnh 68 Shape (13/13/12/10/10/10 theo frame 11–16), mỗi khối có ít nhất 28 điểm theo phép đếm hình học. Chưa xác minh đầy đủ ba hình chiếu trong CVAT; các kích thước/khối ước lượng được đánh dấu uncertain.
-- Người dùng xác nhận nhóm xếp xe buýt lớn vào Van. Bản chỉnh đã áp dụng quy ước này; bỏ khối phía sau/ngoài ảnh và xe đạp không người, sửa lớp/hướng và bổ sung vật thiếu theo quan sát.
-- Bản chỉnh chưa import được do công cụ Chrome thiếu quyền đọc tệp cục bộ; chưa có nop_bai/p1/4.json hoặc goc/4.json. Hiện vật chờ nhập: job80_reviewed.zip và job80_reviewed_annotations.json trong thư mục Downloads của người dùng, không commit ZIP vào repo.
-- Việc tiếp theo: nhập bản chỉnh vào Job 80, xác minh kết quả và ba hình chiếu, rồi xuất/lưu bản gốc trước kiểm chéo. Giữ nguyên Job 81 và phối hợp Toàn ở frame gối 16; chưa đánh dấu Phase 1 hoàn tất.
-- Cập nhật 2026-12-12 11:32 (GMT+7), Trịnh Xuân Toàn đã rà tệp backup Task 62 lúc `11:08` (lưu ngoài repo): Job 81 hiện có `236` Shape (`54/33/34/21/19/21/17/18/19` theo frame `16–24`; `152 manual`, `74 auto`, `10 semi-auto`) nhưng còn chồng lặp nặng ở frame `16–18`, `53` khối `x < 0`, `15` khối `> 40 m`, `4` khối `< 10` điểm và lỗi hướng Cyclist/Car nên chưa xuất `nop_bai/p1/5.json` và `goc/5.json`.
-- Đã hoàn thành vòng 1 kiểm chéo phần Nguyễn Đăng Khoa (Job 77, frame `0–3`) và rà hướng/kích thước 4 frame gối (`3, 7, 11, 16`) dựa trên backup `11:08` và `nop_bai/p1/2.json`, ghi đầy đủ vào `KIEM_CHEO.md`.
+- Đã có đủ hiện vật P1/P2 và các bản gốc; P1 chốt 00aeab5 (282 Shape), P2 chốt 6bf8654 (20 Track). Kiểm chéo độc lập phần Khoa/bản nhóm: 1d99ec8, KIEM_CHEO.md.
+- Kiểm định cấu trúc hai phase đạt 0 lỗi/0 cảnh báo; P2 ghép 0 bất đồng. P1 còn 51 dòng bất đồng tại mốc chốt; các hạn chế nội bộ ghi trong KIEM_CHEO.md, không chỉnh sửa P1 sau chốt.
+- Repo đã xác minh public/fork qua GitHub API không đăng nhập. Mốc commit không tự xác nhận mốc phút 130 hoặc deadline LMS.
+- LMS theo báo cáo cá nhân: Hùng ghi đã nộp; Khoa chưa xác nhận; Lượng/Thắng/Toàn ghi chưa nộp. Cần từng người xác nhận sau khi tự nộp.
 
-Cập nhật trực tiếp trên CVAT lúc 2026-12-12 11:46 (GMT+7):
-
-- Job 80 đã lưu 47 Shape sau khi bỏ 72 khối không phù hợp từ bản dự đoán 119. Số khối theo frame 11/12/13/14/15/16: 9/10/9/8/7/4.
-- Đã sửa 11 nhãn xe sang Van và 2 nhãn Cyclist sai sang Car. Tổng theo lớp sau sửa: 25 Pedestrian, 11 Van, 8 Car, 3 Cyclist.
-- Chưa hoàn tất: bản đã rà 68 khối có thêm 21 khối nhưng chưa nhập được; công cụ upload Chrome vẫn thiếu quyền đọc tệp. Chưa xác minh đầy đủ ba hình chiếu hoặc tạo bản gốc cá nhân; giữ nguyên Job 81.
-- Cập nhật 2026-12-12 12:20 (GMT+7): Job 81 của Trịnh Xuân Toàn đã được chỉnh trực tiếp trên CVAT (`12:14`) thành `77` Shape (`8/10/11/8/8/9/8/8/7`, `77/77 manual`, `0` Track, `gid` trống), xử lý đủ 5 mục QC trong `KIEM_CHEO.md`; đã xuất `nop_bai/p1/5.json` và `nop_bai/p1/goc/5.json` trùng SHA256 (`a3f5132f...`). `tools/kiem_tra.py --phase 1 --so-nguoi 5` còn `3 lỗi` (chỉ thiếu `3.json`, `goc/3.json` của Lượng và bản ghép `nhom.json`), `0 cảnh báo`.
 ## Việc chung
 
 1. Cả nhóm gán độc lập frame 0 và 12, so sánh và ghi quyết định vào `QUYET_DINH.md`.

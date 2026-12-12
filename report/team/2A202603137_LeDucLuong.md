@@ -1,13 +1,12 @@
 # Báo cáo cá nhân — Lê Đức Lượng — 2A202603137
 
-> Khuôn báo cáo; thành viên tự điền kết quả thực tế, không xem phần phân công là việc đã hoàn thành.
+> Báo cáo theo hiện vật và biên bản đã ghi nhận; trạng thái LMS giữ theo xác nhận của từng thành viên.
 
 ## 1. Thông tin
 
 - CVAT Phase 1: [Task 62 / Job 79](http://localhost:8080/tasks/62/jobs/79); tài khoản dùng chung theo phân công.
 - Họ tên: Lê Đức Lượng
 - MSSV: 2A202603137
-- Email: [Tự điền nếu cần]
 - STT / tệp JSON: 3 / `3.json`
 - Frame phụ trách: 7–11 (tính cả frame gối)
 - Vai trò: Quản lý sổ ID và theo dõi bàn giao gid
@@ -37,7 +36,7 @@
 
 ## 4. Minh chứng
 
-Điền thời điểm, commit, dòng sổ hoặc kết quả liên quan sau khi có dữ liệu.
+Minh chứng đối chiếu: các tệp, commit và sổ liên quan dưới đây.
 
 - Bản gốc: `nop_bai/p1/goc/3.json` (`63` Shape, SHA256 `5eaccd3d9bcac60969b2c1d6209e1ddbd88ce8e0e7f0d90f2e50a5d372f8b4ab`, commit `0de2dd5`); `nop_bai/p2/goc/3.json` (`14` Track + `3` Shape 1-frame `f7–11`, SHA256 `46875e3e56b9f307d4701c64f355ec9bc91661b874080c50e071e17bc985794d`, 12/12/2026).
 - Bản sau kiểm chéo: `nop_bai/p1/3.json` (khóa sau commit `Phase 1` `00aeab5`); `nop_bai/p2/3.json` (hiện trùng `goc/3.json`, đạt `0` lỗi ghép `--track` ở cả frame gối `7` và `11`).

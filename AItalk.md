@@ -29,6 +29,23 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 | Codex | Kiểm định hồ sơ cuối
+- Cả kiem_tra Phase1/Phase2 đạt 0 lỗi, 0 cảnh báo; báo cáo chính/cá nhân không còn ô mẫu Chưa điền.
+- Liên kết nội bộ TEAM và 6 báo cáo đều tồn tại; không có ZIP phát sinh/env/dữ liệu giải nén trong Git.
+- Đối chiếu xác nhận toàn bộ JSON nộp bài không thay đổi; chỉ hoàn thiện tài liệu theo bằng chứng.
+- Còn xác nhận LMS của Khoa/Lượng/Thắng/Toàn; chuẩn bị commit và push hồ sơ cuối.
+
+### 2026-12-12 | Codex | Xác minh nguồn hồ sơ và repo public
+- Đọc 5 báo cáo, TEAM, quyết định và lịch sử Git; Hùng đã ghi LMS đã nộp, người khác chưa có xác nhận mới.
+- GitHub API không đăng nhập trả 200, private=false; kiểm đủ số Shape/Track mỗi thành viên và thời điểm commit.
+- Đã hoàn thiện báo cáo nhóm/Khoa (3 ca khó, số liệu, đóng góp, giới hạn), bỏ hướng dẫn mẫu/email tùy chọn trong 5 báo cáo, rút gọn tiến độ TEAM.
+- Không bịa hiệu chỉnh f0/12, deadline hoặc LMS; giữ 51 bất đồng P1 và ghi chú hình học P2 trong hồ sơ.
+
+### 2026-12-12 | Codex | Rà soát hồ sơ nộp cuối
+- Người dùng yêu cầu làm nốt; đọc quy định/nộp bài/checkpoints, fetch và rà báo cáo.
+- Còn mẫu trống và trạng thái cũ ở báo cáo nhóm/Khoa/Hùng; sẽ tổng hợp từ hiện vật, không bịa hiệu chỉnh hoặc LMS.
+- Lệnh rg glob kiểu shell Windows không khớp, chuyển sang rg thư mục với -g *.md.
+
 ### 2026-12-12 | Codex | Xác minh task P2 và cập nhật link
 - Restore hoàn tất: P2-Khoa Task64/Job83 có14 Track; P2-Nhom Task65/Job84 có20 Track, cùng tài khoản.
 - Đối chiếu API đúng lớp/gid/points/keyframe/Occluded/Outside với JSON repo; đủ25 frame kèm ảnh, chunk20.173.698 byte tải được.
@@ -68,18 +85,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Người dùng xác nhận chưa làm và yêu cầu ghép thay; đọc quy định, fetch origin, giữ nguyên Phase 1.
 - Chuẩn bị liên kết 56 Shape f0–3 với gid1–14 của Hùng, kiểm ánh xạ từng bước trước khi xuất.
 - Đã đối chiếu theo lớp và ghép tối ưu từng cặp frame lùi từ f3, đủ 14/14 ở mỗi frame; kiểm PCD f2 để nhận diện che khuất.
-
-### 2026-12-12 | Codex | Xác minh bốn phần Phase 2 và điểm chặn
-- Đối chiếu P1 Khoa f3 với P2 Hùng: 14 vật khớp, nhưng chưa có Track Khoa f0–3 trên local hoặc tệp p2/1.json.
-- Ghép kiểm thử 2/3/4/5.json theo khúc f3–24: 20 Track, 0 dòng bất đồng; không ghi đè hiện vật.
-- Đã hỏi người dùng Task/Job ID phần Khoa; không tự tạo tệp nộp giả từ Shape khi chưa xác nhận Track.
-- kiem_tra còn 3 lỗi thiếu 1.json/goc/1.json/nhom.json; nhật ký đã push e56af27, chưa đạt Phase 2 toàn nhóm.
-
-### 2026-12-12 | Codex | Xác minh CVAT và quy định hiện tại
-- API local chỉ có Task 62 P1 và Task 63 P2-Hung; không có P2-Khoa hoặc Track f0–2.
-- RULES.md hiện không còn mục cấm AI gán nhãn; thư mục scratch được nhắc trong nhật ký không có trên máy này.
-- Đối chiếu trực tiếp 1.json P1 và 2.json P2 để chuẩn bị phần còn thiếu, không sửa P1.
-
-### 2026-12-12 | Codex | Kiểm tra phần còn thiếu Phase 2
-- Người dùng báo chỉ còn p2/1.json của Khoa; đọc quy định/sổ ID, fetch và xác nhận repo có 2–5 cùng bản gốc.
-- Kiểm tra CVAT để tìm Track đã làm của Khoa trước khi xuất; không tự đánh dấu hoàn tất.

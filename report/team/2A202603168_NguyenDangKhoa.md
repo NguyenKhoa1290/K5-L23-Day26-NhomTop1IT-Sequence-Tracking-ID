@@ -1,6 +1,6 @@
 # Báo cáo cá nhân — Nguyễn Đăng Khoa — 2A202603168
 
-> Khuôn báo cáo; thành viên tự điền kết quả thực tế, không xem phần phân công là việc đã hoàn thành.
+> Báo cáo theo hiện vật và biên bản đã ghi nhận; trạng thái LMS giữ theo xác nhận của từng thành viên.
 
 ## 1. Thông tin
 
@@ -8,7 +8,6 @@
 - CVAT Phase 1: [Task 62 / Job 77](http://localhost:8080/tasks/62/jobs/77); tài khoản dùng chung theo phân công.
 - Họ tên: Nguyễn Đăng Khoa
 - MSSV: 2A202603168
-- Email: [Tự điền nếu cần]
 - STT / tệp JSON: 1 / `1.json`
 - Frame phụ trách: 0–3 (tính cả frame gối)
 - Vai trò: Trưởng nhóm; quản lý repo, ghép bài và tổng hợp báo cáo
@@ -24,28 +23,28 @@
 
 ## 3. Công việc thực tế
 
-- Hiệu chỉnh frame 0 và 12, đóng góp vào quyết định chung: [Chưa điền]
+- Hiệu chỉnh frame 0 và 12: chưa có minh chứng gán độc lập hoặc số liệu so sánh của Khoa; không xác nhận đã hoàn thành bước này. Quy ước áp dụng theo QUYET_DINH #1–#4 và kiểm chéo frame gối.
 - Phase 1: người dùng xác nhận hoàn tất Job 77; API ghi nhận 56 Cuboid Shape, mỗi frame 0–3 có 14 khối. Đã xuất `nop_bai/p1/1.json` và lưu bản gốc tại `nop_bai/p1/goc/1.json` trước đợt kiểm chéo tiếp theo. Kiểm tra cấu trúc đạt; chưa kết luận chất lượng hình học hoặc hoàn tất Phase 1 toàn nhóm.
 - Kiểm chéo: đã nhận xét phần Phase 1 của Phạm Văn Hùng (Job 78, frame 3–7) là tốt; ghi nhận tại `KIEM_CHEO.md`. Nhận xét này không thay thế việc xử lý các bất đồng frame gối đang ghi trong biên bản.
 - Phase 2: theo yêu cầu Khoa, AI hỗ trợ nối 56 Shape thành 14 Track f0–3, gid 1–14; xuất `nop_bai/p2/1.json` và lưu bản gốc cùng nội dung. Ghép đủ 5 phần thành 20 Track trên 25 frame, 0 dòng bất đồng; `kiem_tra.py --phase 2 --so-nguoi 5` đạt 0 lỗi, 0 cảnh báo. Toàn chưa kiểm chéo độc lập phần mới này.
-- Vai trò bổ sung / đóng góp khác: [Chưa điền]
+- Trưởng nhóm: quản lý ánh xạ STT/Job trong TEAM.md, ghép và push Phase 1 (00aeab5), Phase 2 (6bf8654), điều phối bảng gid và hoàn thiện hồ sơ bằng AI theo yêu cầu; nhập P2-Khoa Task64 và P2-Nhom Task65, xác minh dữ liệu qua API.
 
 ## 4. Minh chứng
 
 Xuất lại Job 77 theo yêu cầu cập nhật lớp: bản làm việc `nop_bai/p1/1.json` có 56 Shape (8 Van, 8 Car, 36 Pedestrian, 4 Cyclist); bản gốc `goc/1.json` giữ nguyên. Phase 1 sau đó đã ghép tại commit `00aeab5`.
 
-Điền thời điểm, commit, dòng sổ hoặc kết quả liên quan sau khi có dữ liệu.
+Minh chứng đối chiếu: các tệp, commit và sổ liên quan dưới đây.
 
 - Bản gốc: `nop_bai/p1/goc/1.json`, `nop_bai/p2/goc/1.json`.
 - Bản sau kiểm chéo: `nop_bai/p1/1.json`, `nop_bai/p2/1.json`.
-- Mục liên quan trong `QUYET_DINH.md`, `SO_ID.csv`, `KIEM_CHEO.md`: [Chưa điền].
-- Minh chứng khác: [Chưa điền].
+- Sổ liên quan: QUYET_DINH #1/#3 (Van), SO_ID gid1–14 người cấp1; KIEM_CHEO dòng Khoa → Hùng và Toàn → Khoa/P2-nhóm (1d99ec8).
+- Minh chứng khác: Task64/Job83 (14 Track), Task65/Job84 (20 Track), CSV ghép P2 có 0 bất đồng, kết quả kiểm định cuối trong báo cáo nhóm.
 
 ## 5. Tự đánh giá và bài học
 
-- Kết quả, khó khăn, cách xử lý: [Chưa điền]
-- Bài học và đề xuất cải thiện: [Chưa điền]
-- Tình trạng tự nộp LMS: [Chưa điền]
+- Kết quả kỹ thuật: P1 có 56 Shape, P2 có 14 Track; sửa lớp Van qua xuất lại, bảo quản bản gốc. Docker/Redis/vector từng gián đoạn; sau khôi phục đã nhập và đối chiếu API đúng JSON. P1 còn sai lệch gối được lưu trong CSV, không coi 0 lỗi cấu trúc là xác nhận khít hình học.
+- Đề xuất từ kết quả thực tế: lưu minh chứng hiệu chỉnh ngay đầu buổi; kiểm frame gối trước chốt P1; phân biệt CVAT Track ID với gid; nội suy góc theo cung ngắn; không suy diễn hoàn thành LMS từ việc push Git.
+- Tình trạng tự nộp LMS: chưa có xác nhận của Khoa; cần tự nộp link repo bằng tài khoản cá nhân.
 
 ## Bàn giao gid tại frame 3
 
