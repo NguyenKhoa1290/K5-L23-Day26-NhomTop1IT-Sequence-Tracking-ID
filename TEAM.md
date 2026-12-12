@@ -14,7 +14,7 @@
 | Bùi Văn Thắng | 80 | 11–16 | [Job 80](http://localhost:8080/tasks/62/jobs/80) |
 | Trịnh Xuân Toàn | 81 | 16–24 | [Job 81](http://localhost:8080/tasks/62/jobs/81) |
 
-Đã kiểm tra qua API: task có 25 frame 3D, 5 lớp; cả 5 job còn trống, dữ liệu chunk tải được. Đây là task Phase 1; Phase 2 được tạo từ kết quả Phase 1 theo hướng dẫn đề.
+Tại lần kiểm tra API khi khởi tạo: task có 25 frame 3D, 5 lớp; cả 5 job còn trống, dữ liệu chunk tải được. Đây là thông tin lúc khởi tạo; tiến độ hiện vật mới nhất nằm ở bảng bên dưới. Task này dùng cho Phase 1; Phase 2 được tạo từ kết quả Phase 1 theo hướng dẫn đề.
 
 `localhost` trỏ đến máy đang chạy CVAT. Muốn thành viên truy cập từ máy khác cần cấu hình địa chỉ mạng của máy chủ.
 
@@ -32,6 +32,25 @@
 | 5 | [Trịnh Xuân Toàn](report/team/2A202603121_TrinhXuanToan.md) | 2A202603121 | 16–24 | Kiểm tra hướng và kích thước, đặc biệt tại frame gối | Nguyễn Đăng Khoa |
 
 Các khúc tính cả hai đầu, gối nhau tại frame 3, 7, 11 và 16. Hai người liền kề đối chiếu và bàn giao ID ở frame gối. Mỗi người tự sửa phần của mình sau kiểm chéo.
+
+## Tiến độ theo hiện vật trong repo — 2026-12-12 10:51 (GMT+7)
+
+Bảng này phản ánh tệp đã có trong repo, chưa xác nhận chất lượng nhãn hoặc phần đang làm nhưng chưa xuất từ CVAT.
+
+| Thành viên | Phase 1 đã xuất | Bản gốc Phase 1 | Phase 2 đã xuất |
+|---|---|---|---|
+| Nguyễn Đăng Khoa | Chưa có 1.json | Chưa có | Chưa có |
+| Phạm Văn Hùng | [2.json](nop_bai/p1/2.json): 63 Shape, frame 3–7 | [goc/2.json](nop_bai/p1/goc/2.json), trùng SHA256 với bản làm việc | Chưa có |
+| Lê Đức Lượng | Chưa có 3.json | Chưa có | Chưa có |
+| Bùi Văn Thắng | Chưa có 4.json | Chưa có | Chưa có |
+| Trịnh Xuân Toàn | Chưa có 5.json | Chưa có | Chưa có |
+
+- Minh chứng phần Hùng: commit 3778a4e; số Shape theo frame 3/4/5/6/7 lần lượt là 13/12/13/13/12; không có Track trong tệp này.
+- Đã có QUYET_DINH.md, SO_ID.csv, KIEM_CHEO.md ở gốc; hiện chỉ có tiêu đề, chưa có dòng ghi nhận.
+- Chưa có bản ghép nop_bai/p1/nhom.json hoặc nop_bai/p2/nhom.json; chưa có minh chứng kiểm chéo trong KIEM_CHEO.md.
+- Bùi Văn Thắng tự báo đã gán nhầm frame 16 trong Job 81 của Toàn. Frame 16 là frame gối; phần được giao của Thắng nằm trong Job 80 (11–16).
+- Kiểm tra trực tiếp giao diện CVAT lúc 2026-12-12 10:51 (GMT+7) qua địa chỉ người dùng cung cấp: Job 80 có 6 frame (11–16), Overview thống kê tổng 0 cuboid; frame 16 của Job 81 hiển thị 53 Cuboid Shape. Chưa xác nhận chất lượng nhãn hoặc tác giả từng khối vì dùng chung tài khoản.
+- Việc tiếp theo của Thắng: tiếp tục đúng Job 80; phối hợp Toàn về nhãn tại frame 16 trong Job 81, giữ nguyên dữ liệu hiện có. Chưa chuyển nhãn giữa hai job hoặc xuất 4.json.
 
 ## Việc chung
 

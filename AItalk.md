@@ -27,6 +27,36 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 10:51 (GMT+7) | Codex | Xác minh tiến độ trên CVAT qua trình duyệt
+- Mở địa chỉ người dùng cung cấp bằng skill computer-use; chỉ đọc giao diện, không tạo/sửa/xóa hoặc xuất nhãn.
+- Job 80: Overview xác nhận frame 11–16, 6 frame, tổng Cuboids 0; frame 11 hiển thị Items 0.
+- Job 81: frame 16 hiển thị Items 53 và CUBOID SHAPE; không quy toàn bộ số này cho Thắng hoặc xác nhận chất lượng.
+- Đã giữ mở Job 80; cập nhật TEAM.md bằng kết quả quan sát, tiếp theo kiểm tra diff và đồng bộ nhật ký/tài liệu.
+
+### 2026-12-12 10:50 (GMT+7) | Codex | Tiếp nhận địa chỉ CVAT từ người dùng
+- Đã cập nhật TEAM.md theo JSON và lời tự báo gán nhầm Job 81/frame 16; rà diff TEAM.md/AItalk.md đạt.
+- Người dùng cung cấp URL devtunnels của Task 62/Job 80, bổ sung cách truy cập thay cho localhost.
+- Chưa commit phần tiến độ vì đang tiếp tục xác minh bằng địa chỉ mới; không đổi dữ liệu nhãn.
+- Việc còn lại: đọc skill computer-use và kiểm tra Job 80 qua trình duyệt.
+
+### 2026-12-12 10:49 (GMT+7) | Codex | Ghi nhận tiến độ người dùng tự báo
+- Người dùng xác nhận vừa gán nhầm frame 16 trong Job 81; Job được phân công cho Thắng là 80 (frame 11–16).
+- Đã thêm bảng tiến độ theo JSON và sửa câu trạng thái CVAT cũ trong TEAM.md; diff kiểm tra đạt.
+- Cập nhật thêm thông tin tự báo, phân biệt với hiện vật đã xuất; chưa xác minh nhãn đã lưu trên CVAT.
+- Không di chuyển, xóa hoặc sửa nhãn Job 81; khuyến nghị phối hợp Toàn và tiếp tục đúng Job 80.
+
+### 2026-12-12 10:49 (GMT+7) | Codex | Xác minh hiện vật và giới hạn truy cập
+- Đếm JSON P1 của Hùng: 63 Shape, 0 Track, frame 3–7; SHA256 bản làm việc và goc/ trùng nhau; commit 3778a4e.
+- Đọc ba sổ: chỉ có tiêu đề, chưa có dòng ghi nhận; chưa có JSON của Thắng hoặc sản phẩm P2.
+- Docker daemon không kết nối được; localhost:8080 từ chối kết nối, chưa xác minh tiến độ CVAT hiện tại.
+- Đã hỏi người dùng tiến độ Job 80; cập nhật TEAM.md chỉ theo hiện vật repo, không tự viết kết quả báo cáo cá nhân.
+
+### 2026-12-12 10:48 (GMT+7) | Codex | Kiểm tra tiến độ hiện tại
+- Đọc quy định, TEAM.md, báo cáo Thắng/nhóm; kiểm tra Git và liệt kê hiện vật nộp bài.
+- Kết quả: main sạch; đã có P1 2.json và goc/2.json của Hùng, ba sổ đã có ở gốc; chưa có JSON của Thắng.
+- Nhật ký và TEAM.md chứa trạng thái CVAT cũ; cần xác minh trước khi cập nhật, không coi tệp đã xuất là đã kiểm chéo.
+- Việc còn lại: thống kê JSON, kiểm tra khả năng truy cập CVAT và cập nhật trạng thái có minh chứng.
+
 ### 2026-12-12 10:08 (GMT+7) | Codex | Tra cứu hướng trục cuboid
 - Đọc AItalk.md, AGENTS.md, GUIDELINE.md, data/NOTICE.md và kiểm tra trạng thái Git sạch.
 - Tra cứu tài liệu chính thức CVAT: X đỏ/dài, Y xanh lá/rộng, Z xanh dương/cao; có tùy chọn hiển thị hướng cuboid.
