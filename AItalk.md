@@ -24,10 +24,16 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Phase 1 dùng Cuboid Shape, gid để trống; Phase 2 gộp Track, vật một frame giữ Shape và điền gid.
 - Đã đọc đề, guideline, quy trình và công cụ; Bùi Văn Thắng phụ trách frame 11–16, QC phần Toàn; backup gốc gồm 25 PCD binary (trục X trước/Y trái/Z lên).
 - Job 78 của Hùng đã xuất `nop_bai/p1/goc/2.json` (63 Shape, `3778a4e`) và `nop_bai/p1/2.json` (69 Shape, `bb1b32d`); backup task chung gồm 5 job nên cần tách từng job thành list 1 phần tử cho `ghep.py`.
-- Đã xuất Phase 1 + gốc cho Khoa (`1.json`, 56), Hùng (`2.json`, 84 / gốc 63), Thắng (`4.json`, 50) và Toàn (`5.json`, 77); chờ Lượng (`3.json`) và ghép `nhom.json`.
+- Đã xuất Phase 1 + gốc cho đủ 5 thành viên: Khoa (`1.json`, 56), Hùng (`2.json`, 84 / gốc 63), Lượng (`3.json`, 63), Thắng (`4.json`, 50), Toàn (`5.json`, 77); chờ xử lý lệch frame gối và ghép `nhom.json`.
 - PCD `d26_nhom_backup.zip` dùng tọa độ thế giới (`x_ego` tiến từ `-3,1 m` f0 lên `+16,9 m` f24), khoảng cách 40 m phải tính từ `(x_ego, y_ego)`.
 
 ## Nhật ký gần nhất
+
+### 2026-12-12 12:22 (GMT+7) | Antigravity | Xuất Phase 1 Job 79 của Lượng (`3.json`, `goc/3.json`) và đồng bộ `origin/main`
+- Xuất chỉ đọc Backup Task 62 qua browser subagent (`task62_p1_clean81.zip`, 12:17 GMT+7), tách nguyên `ann[2]` (Job 79, frame 7–11) không sửa nhãn/hình học; rebase lên `c632c2f` (gộp nhật ký `AItalk.md`).
+- Tệp liên quan: `nop_bai/p1/3.json`, `nop_bai/p1/goc/3.json`, `report/team/2A202603137_LeDucLuong.md`, `AItalk.md`.
+- Kết quả: 63 Shape (`f7:14, f8:13, f9:12, f10:12, f11:12`; 39 Ped, 10 Van, 9 Car, 5 Cyclist), 0 Track, `gid` trống, 0 `x<0`, đạt kiểm cấu trúc; hai bản trùng SHA256 `5eaccd3d...`.
+- Việc còn lại: Push hiện vật `3.json`; còn 12 sai lệch gối f7 (`2-3`) và 13 sai lệch gối f11 (`3-4`) cần rà theo `KIEM_CHEO.md` trước khi trưởng nhóm ghép `nop_bai/p1/nhom.json`.
 
 ### 2026-12-12 12:20 (GMT+7) | Antigravity | Cập nhật Job 81 (77 khối chuẩn), xuất `5.json`/`goc/5.json` và cập nhật biên bản
 - Đo PCD + ảnh crop f17/f24, cập nhật trực tiếp CVAT Job 81 thành 77 Shape `manual`, tải `D:\task62_p1_clean81.zip` (`testzip=None`), đồng bộ `main`, xuất `nop_bai/p1/5.json` & `goc/5.json` (trùng SHA256 `a3f5132f...`) và cập nhật `KIEM_CHEO.md`, `TEAM.md`, báo cáo Toàn.
@@ -80,8 +86,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 ### 2026-12-12 | Codex | Tiếp nhận Phase 1 của Khoa
 - Người dùng báo hoàn tất Phase 1; đọc quy định và kiểm tra hiện vật: mới có 2.json, 4.json và bản gốc.
 - Chuẩn bị kiểm tra Job 77 và xuất kết quả, không sửa nhãn hay ghi đè bản gốc đã tồn tại.
-
-### 2026-12-12 | Codex | Đồng bộ repo
-- Đã commit hiện vật Job 77, rebase lên origin/main có xung đột riêng AItalk.md.
-- Giải quyết bằng giữ nhật ký mới từ remote, bổ sung mục Job 77 và xoay vòng còn 10 mục.
-- Rebase thành công; hiện vật Job 77 đã push origin/main ở commit 15cd7f0.

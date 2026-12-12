@@ -24,7 +24,7 @@
 ## 3. Công việc thực tế
 
 - Hiệu chỉnh frame 0 và 12, đóng góp vào quyết định chung: [Chưa điền]
-- Phase 1: [Chưa điền]
+- Phase 1: người dùng xác nhận hoàn tất gán thủ công Job 79 (frame 7–11) trên Task 62; bản xuất Backup Task ngày 12/12/2026 (`12:17 GMT+7`) có 63 Cuboid Shape (`frame 7: 14`, `frame 8: 13`, `frame 9: 12`, `frame 10: 12`, `frame 11: 12`; gồm 39 `Pedestrian`, 10 `Van`, 9 `Car`, 5 `Cyclist`), 0 Track, `gid` trống, không có khối `x < 0`, đạt kiểm tra giá trị hữu hạn và kích thước dương. Đã tách đúng Job 79 ra `nop_bai/p1/3.json` và lưu bản gốc nguyên vẹn `nop_bai/p1/goc/3.json` (trùng SHA256 `5eaccd3d...`); chưa chốt hoàn tất Phase 1 toàn nhóm và còn đối chiếu/sửa các sai lệch frame gối 7 và 11 theo `KIEM_CHEO.md`.
 - Kiểm chéo, lỗi phát hiện và sửa: [Chưa điền]
 - Phase 2, bàn giao `gid` và xử lý ca khó: [Chưa điền]
 - Vai trò bổ sung / đóng góp khác: [Chưa điền]
@@ -33,8 +33,8 @@
 
 Điền thời điểm, commit, dòng sổ hoặc kết quả liên quan sau khi có dữ liệu.
 
-- Bản gốc: `nop_bai/p1/goc/3.json`, `nop_bai/p2/goc/3.json`.
-- Bản sau kiểm chéo: `nop_bai/p1/3.json`, `nop_bai/p2/3.json`.
+- Bản gốc: `nop_bai/p1/goc/3.json` (63 Shape, SHA256 `5eaccd3d9bcac60969b2c1d6209e1ddbd88ce8e0e7f0d90f2e50a5d372f8b4ab`, xuất từ Backup Task 62 lúc 12:17 GMT+7 ngày 12/12/2026); `nop_bai/p2/goc/3.json` [Chưa có].
+- Bản sau kiểm chéo: `nop_bai/p1/3.json` (hiện khớp bản gốc trước đợt sửa kiểm chéo tiếp theo); `nop_bai/p2/3.json` [Chưa có].
 - Mục liên quan trong `QUYET_DINH.md`, `SO_ID.csv`, `KIEM_CHEO.md`: [Chưa điền].
 - Minh chứng khác: [Chưa điền].
 
