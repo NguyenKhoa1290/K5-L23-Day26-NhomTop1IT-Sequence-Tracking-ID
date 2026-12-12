@@ -26,12 +26,12 @@
 - Hiệu chỉnh frame 0 và 12, đóng góp vào quyết định chung: [Chưa điền]
 - Phase 1: người dùng xác nhận hoàn tất Job 77; API ghi nhận 56 Cuboid Shape, mỗi frame 0–3 có 14 khối. Đã xuất `nop_bai/p1/1.json` và lưu bản gốc tại `nop_bai/p1/goc/1.json` trước đợt kiểm chéo tiếp theo. Kiểm tra cấu trúc đạt; chưa kết luận chất lượng hình học hoặc hoàn tất Phase 1 toàn nhóm.
 - Kiểm chéo: đã nhận xét phần Phase 1 của Phạm Văn Hùng (Job 78, frame 3–7) là tốt; ghi nhận tại `KIEM_CHEO.md`. Nhận xét này không thay thế việc xử lý các bất đồng frame gối đang ghi trong biên bản.
-- Phase 2, bàn giao `gid` và xử lý ca khó: [Chưa điền]
+- Phase 2: theo yêu cầu Khoa, AI hỗ trợ nối 56 Shape thành 14 Track f0–3, gid 1–14; xuất `nop_bai/p2/1.json` và lưu bản gốc cùng nội dung. Ghép đủ 5 phần thành 20 Track trên 25 frame, 0 dòng bất đồng; `kiem_tra.py --phase 2 --so-nguoi 5` đạt 0 lỗi, 0 cảnh báo. Toàn chưa kiểm chéo độc lập phần mới này.
 - Vai trò bổ sung / đóng góp khác: [Chưa điền]
 
 ## 4. Minh chứng
 
-Xuất lại Job 77 theo yêu cầu cập nhật lớp: bản làm việc `nop_bai/p1/1.json` có 56 Shape (8 Van, 8 Car, 36 Pedestrian, 4 Cyclist); bản gốc `goc/1.json` giữ nguyên. Chờ Lượng và Toàn nộp `3.json`, `5.json` cùng bản gốc trước khi ghép nhóm.
+Xuất lại Job 77 theo yêu cầu cập nhật lớp: bản làm việc `nop_bai/p1/1.json` có 56 Shape (8 Van, 8 Car, 36 Pedestrian, 4 Cyclist); bản gốc `goc/1.json` giữ nguyên. Phase 1 sau đó đã ghép tại commit `00aeab5`.
 
 Điền thời điểm, commit, dòng sổ hoặc kết quả liên quan sau khi có dữ liệu.
 
@@ -68,3 +68,11 @@ Cấp gid 1–14 theo 14 Shape của Khoa ở frame 3; đối chiếu đúng l�
 | 14 | 197 | Pedestrian | 35.126/-4.693/-0.831 |
 
 Hùng điền gid tương ứng cho các Track trên; Track ID nội bộ CVAT không phải gid. Vật mới sau bàn giao cấp từ 15, ghi sổ để người tiếp theo nhận. frame_dau/frame_cuoi hiện ghi phạm vi keyframe nhìn thấy đã xác minh trên Track của Hùng (bắt đầu frame 3); chưa xác nhận liên kết frame 0–2 của Khoa hoặc sau frame 7. Chưa thay đổi nhãn/Track trên CVAT.
+
+## Chi tiết hoàn thiện Phase 2 bằng AI theo yêu cầu Khoa
+
+- Neo gid theo 14 vật đã bàn giao ở f3; ghép lùi từng cặp frame cùng lớp bằng tối ưu tổng khoảng cách tâm XY, mỗi frame 14 vật, mỗi vật được dùng đúng một lần.
+- Chuẩn kích thước theo f3 và nội suy hướng theo cung ngắn từ f0 đến f3, tránh góc 360° gây quay vòng. Giữ tâm gán sẵn, riêng gid3/14 ở f2 có 0/3 điểm LiDAR trong khối gốc được nội suy tâm từ f1/f3 và đặt Occluded; đặt Outside tại f4 để bản cá nhân không kéo dài ngoài khúc.
+- Bản gốc `p2/goc/1.json` là bản đầu tiên AI tạo theo ủy quyền, trước kiểm chéo độc lập, không phải bản xuất thủ công từ CVAT. Tệp `p2/1.json` trùng SHA256 `9f589a01cd18dacddf23c6204d565f2922b9c387fde473962b9b7e652122c74e`.
+- Sổ `SO_ID.csv` cập nhật frame_dau=0 cho gid1–14; giữ nguyên người cấp và frame cuối từ các khúc sau. Đối soát 20/20 gid đúng lớp/phạm vi, không trùng gid trong cùng frame.
+- Hai backup ngoài repo: `C:/Users/Khoa/Downloads/D26-P2-Khoa.zip` và `C:/Users/Khoa/Downloads/D26-P2-Nhom.zip`. Chưa nhập lên CVAT vì localhost:8080 từ chối kết nối. Kết quả kiểm tra tự động không thay thế kiểm chéo hình học/ID độc lập.

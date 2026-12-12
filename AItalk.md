@@ -29,6 +29,24 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 | Codex | Kiểm định P2 và chuẩn bị bàn giao
+- kiem_tra đạt 0 lỗi/0 cảnh báo; 20/20 gid đúng lớp/phạm vi SO_ID, không trùng gid/frame, đủ f0–24.
+- Kiểm byte ban đầu lệch CRLF/LF; đối chiếu JSON xác nhận P1 và P2 thành viên 2–5 nguyên vẹn, goc/1 trùng 1.json.
+- CVAT từ chối kết nối WinError10061, chưa tạo task; ZIP Khoa/nhóm đã chép Downloads ngoài repo.
+- Đã cập nhật TEAM, báo cáo Khoa/nhóm bằng số liệu kiểm định và nguồn AI hỗ trợ; chưa thay thế kiểm chéo độc lập của Toàn.
+- git diff --check đạt, không có thay đổi P1; chuẩn bị push hiện vật và báo cáo Phase 2.
+
+### 2026-12-12 | Codex | Hoàn thiện Track Khoa và ghép nhóm
+- Theo ủy quyền tạo 14 Track f0–3, gid1–14; ghép tối ưu từng frame theo lớp/tọa độ, không thay đổi P1.
+- Chuẩn KT theo f3, nội suy góc ngắn từ f0 tới f3; gid3/14 f2 có 0/3 điểm: nội suy tâm và đặt occluded; outside f4.
+- Xuất p2/1.json và goc trùng hash, SO_ID frame_dau 0; ghép 5 phần được 20 Track, CSV 0 bất đồng; ZIP ngoài repo.
+- Chưa gọi là kiểm chéo độc lập của Toàn; chuẩn bị kiểm định và đồng bộ CVAT/Git.
+
+### 2026-12-12 | Codex | Nhận làm Track Khoa
+- Người dùng xác nhận chưa làm và yêu cầu ghép thay; đọc quy định, fetch origin, giữ nguyên Phase 1.
+- Chuẩn bị liên kết 56 Shape f0–3 với gid1–14 của Hùng, kiểm ánh xạ từng bước trước khi xuất.
+- Đã đối chiếu theo lớp và ghép tối ưu từng cặp frame lùi từ f3, đủ 14/14 ở mỗi frame; kiểm PCD f2 để nhận diện che khuất.
+
 ### 2026-12-12 | Codex | Xác minh bốn phần Phase 2 và điểm chặn
 - Đối chiếu P1 Khoa f3 với P2 Hùng: 14 vật khớp, nhưng chưa có Track Khoa f0–3 trên local hoặc tệp p2/1.json.
 - Ghép kiểm thử 2/3/4/5.json theo khúc f3–24: 20 Track, 0 dòng bất đồng; không ghi đè hiện vật.
@@ -67,21 +85,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Tệp liên quan: `nop_bai/p2/5.json`, `nop_bai/p2/goc/5.json`, `SO_ID.csv`, `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `report/team/group_report.md`, `AItalk.md`, `D:\P2-Toan_final.zip` (ngoài repo).
 - Kết quả: Xuất `5.json`/`goc/5.json` (SHA256 `2e4ebc75...`, `12` Track + `2` Shape 1-frame f16, `14` `gid` gồm `11` kế thừa + cấp mới `18–20`, `occluded` f19/22, `outside` f19/20/23/24); kiểm `ghep.so_sanh --track` gối f16 `4.json–5.json` đạt **`0` lỗi**, ghép `f11–24` tạo `18` Track (`0` lỗi); `SO_ID.csv` đủ `20` dòng khớp `2/4/5.json`; `kiem_tra.py --phase 2` giảm còn `5` lỗi (`1/3/nhom.json`).
 - Việc còn lại: Commit/push hiện vật Phase 2 của Toàn; chờ Thắng kiểm chéo P2 phần Toàn, chờ Khoa (`1.json`) & Lượng (`3.json`) để Toàn kiểm chéo P2 phần Khoa, rà `khac_biet_p2.csv`, ghép `nhom.json` và Toàn tự nộp LMS.
-
-### 2026-12-12 18:32 (GMT+7) | Antigravity | Hoàn tất Phase 2 khúc Thắng (`nop_bai/p2/4.json`, `goc/4.json`) và cập nhật `SO_ID.csv`
-- CVAT devtunnel đóng; đối chiếu `nop_bai/p1/nhom.json`, `nop_bai/p2/2.json`, `SO_ID.csv` (`gid 1–17`) và truy vết PCD liên tục `f7→f17` để dựng trọn bộ Track/Shape khúc `11–16` đúng schema CVAT.
-- Tệp liên quan: `nop_bai/p2/4.json`, `nop_bai/p2/goc/4.json`, `SO_ID.csv`, `TEAM.md`, `report/team/2A202603150_BuiVanThang.md`, `report/team/group_report.md`, `AItalk.md`, `D:\Downloads\P2-Thang_backup.zip` (ngoài repo).
-- Kết quả: Xuất `4.json`/`goc/4.json` (SHA256 `3cb25248...`, `11` Track + `4` Shape 1-frame, `15` `gid` kế thừa trong `1–17`, `0` ID mới; chứng minh `f16 (16,32;-7,83)=gid 6` lệch `0,08 m`, `f14 (16,43;-6,11)=gid 13`, `f14 Car=gid 15`; xóa 1 trùng f11 & 1 rác `x<0` f13); kiểm `ghep.khoi()` đạt `0` lỗi và `kiem_tra.py --phase 2` giảm còn `7` lỗi.
-- Việc còn lại: Commit/push; mở khóa cho Toàn cấp `gid 18–20` & xuất `p2/5.json`; chờ Khoa (`1.json`), Lượng (`3.json`), Toàn (`5.json`) để kiểm chéo P2, ghép `p2/nhom.json` và nộp LMS.
-
-### 2026-12-12 15:59 (GMT+7) | Antigravity | Kiểm ổn định Track `p2/2.json`, hoàn thiện phần không bị chặn của Toàn & tạo script chốt P2
-- Chạy `scratch/audit_p2_hung.py` kiểm `nop_bai/p2/2.json` (`17` Track `f3–7`), đọc `QUYET_DINH.md`, `KIEM_CHEO.md`, báo cáo Hùng; viết & kiểm `--dry-run` `scratch/finalize_p2_toan.py`.
-- Tệp liên quan: `KIEM_CHEO.md`, `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `report/team/group_report.md`, `AItalk.md` (không sửa `nop_bai/p1/` hay tệp của thành viên khác).
-- Kết quả: Ghi dòng kiểm Phase 2 vào `KIEM_CHEO.md` (phát hiện `gid=11` f4 `occluded` bị quay ngược `185°` do nội suy `2π` từ `370°→0°` và bước nhảy `f3→f4` ở `gid=3/7/9/12/14`); điền đủ 3 thông tin nhóm trong `TEAM.md`, hoàn thiện mục 3/5 báo cáo Toàn và dòng Toàn trong `group_report.md`; `finalize_p2_toan.py --dry-run` đạt kiểm `14/14` `gid`.
-- Việc còn lại: Commit/push cập nhật; chờ Lượng/Thắng chốt `SO_ID.csv` để chạy `finalize_p2_toan.py --apply` xuất `nop_bai/p2/5.json` + `goc/5.json`, kiểm chéo `p2/1.json` của Khoa và Toàn tự nộp LMS.
-
-### 2026-12-12 15:46 (GMT+7) | Antigravity | Cập nhật gói `P2-Toan` khớp `10/14` `gid` (Khoa `1–14` + Hùng `15–17`) và kiểm trạng thái CVAT
-- Kéo `origin/main` lên `4f5e007` (Hùng nộp `nop_bai/p2/2.json`, `goc/2.json` & cấp `gid 15–17` vào `SO_ID.csv`), đối chiếu schema `p2/2.json` & toàn bộ f8–16, build lại `D:\P2-Toan_tracks_cho_gid.zip`, kiểm chỉ đọc CVAT devtunnel.
-- Tệp liên quan: `TEAM.md`, `report/team/2A202603121_TrinhXuanToan.md`, `SO_ID.csv`, `nop_bai/p2/2.json`, `AItalk.md`, `D:\P2-Toan_tracks_cho_gid.zip` (ngoài repo).
-- Kết quả: Đã điền sẵn `10/14` `gid` (`3/5/9/10/11/12/14/15/16/17`) vào `D:\P2-Toan_tracks_cho_gid.zip` (khớp 100% schema `p2/2.json`, `testzip=None`); xác nhận f8–11 của Lượng không có vật mới ngoài `1–17`; CVAT devtunnel `nm98rh94-8080.asse.devtunnels.ms` hiện timeout/không kết nối được.
-- Việc còn lại: Push `TEAM.md`, báo cáo Toàn & `AItalk.md`; chờ CVAT mở lại để import `P2-Toan` và chờ Lượng/Thắng chốt `SO_ID.csv` (xác nhận `Ped f16 (16,32;-7,83)` & số ID kế tiếp) để Toàn cấp `3` `gid` mới và xuất `nop_bai/p2/5.json`, `goc/5.json`.

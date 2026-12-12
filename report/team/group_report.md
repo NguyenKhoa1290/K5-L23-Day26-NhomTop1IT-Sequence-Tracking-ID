@@ -22,7 +22,7 @@
 | Phase | Số dòng ban đầu | Số dòng sau xử lý | Loại lỗi phổ biến | Minh chứng |
 |---|---|---|---|---|
 | Phase 1: `khac_biet_p1.csv` | 51 | 51 (chưa xử lý sau lần ghép này) | kích thước lệch quá 15% | [Báo cáo ghép](../../khac_biet_p1.csv) |
-| Phase 2: `khac_biet_p2.csv` | [Chưa điền] | [Chưa điền] | [Chưa điền] | [Chưa điền] |
+| Phase 2: `khac_biet_p2.csv` | 0 (lần ghép đủ 5 phần) | 0 | Không có bất đồng theo công cụ ghép | [Báo cáo ghép](../../khac_biet_p2.csv) |
 
 - Kết quả gán cuboid, tracking và kiểm tra 25 frame: [Chưa điền]
 - Commit `Phase 1`: `00aeab5`, đã push lên `origin/main`; thời điểm chính xác đối chiếu lịch sử GitHub.
@@ -40,7 +40,7 @@ Ghi frame, vật / `gid`, các ý kiến khác nhau, quyết định, lý do và
 
 | Thành viên | Việc đã làm và minh chứng | Báo cáo cá nhân |
 |---|---|---|
-| Nguyễn Đăng Khoa | [Chưa điền] | [Xem báo cáo](2A202603168_NguyenDangKhoa.md) |
+| Nguyễn Đăng Khoa | Cấp gid1–14, xuất lại P1 và ghép Phase 1; yêu cầu AI hỗ trợ tạo 14 Track f0–3 trong p2/1.json cùng bản gốc, cập nhật SO_ID, ghép đủ 5 phần thành 20 Track/25 frame. Kiểm tự động 0 lỗi/0 cảnh báo và 0 bất đồng frame gối; chờ Toàn kiểm chéo độc lập phần Khoa. | [Xem báo cáo](2A202603168_NguyenDangKhoa.md) |
 | Phạm Văn Hùng | [Chưa điền] | [Xem báo cáo](2A202603161_PhamVanHung.md) |
 | Lê Đức Lượng | Phase 1: gán thủ công & xuất Job 79 (`f7–11`, `63` Shape `manual`, `nop_bai/p1/3.json` & `goc/3.json`, `0de2dd5`), kiểm chéo `4.json` (Thắng) đối chiếu PCD + 6 ảnh `frame_11..16.jpg` (`5` dòng trong `KIEM_CHEO.md`, `963770a`). Phase 2: dựng & nộp `nop_bai/p2/3.json` & `goc/3.json` (`14` Track + `3` Shape 1-frame `f7–11`, kế thừa đủ `17` `gid 1–17`, đặt `occluded` f8–9 cho `gid=11`, xóa trùng f11, đạt `0` lỗi ghép `--track` trên chuỗi `2/3/4/5.json` `f3–24`); kiểm chéo P2 `p2/4.json` (`KIEM_CHEO.md`) và đối soát toàn bộ `20` dòng `SO_ID.csv` (sửa `gid=4` `frame_cuoi=8`). | [Xem báo cáo](2A202603137_LeDucLuong.md) |
 | Bùi Văn Thắng | Phase 1: gán & xuất Job 80 (`f11–16`, `50` Shape, `c0ef91c`); vai QC kiểm chéo Job 81 (`12:03`) và hậu kiểm xác nhận `5.json` đạt `5/5` mục (`7ebfa96`, `e755a37`), tổng hợp `51` dòng bất đồng `khac_biet_p1.csv`. Phase 2: gộp `11` Track + `4` Shape 1-frame (`f11–16`, `nop_bai/p2/4.json` & `goc/4.json`, `4c285c5`, đạt kiểm chéo Lượng `0` lỗi), truy vết PCD xác nhận `f16 (16,32;-7,83) = gid 6`, cập nhật `SO_ID.csv` và kiểm chéo Phase 2 `nop_bai/p2/5.json` của Toàn đạt `0` lỗi (`KIEM_CHEO.md`). | [Xem báo cáo](2A202603150_BuiVanThang.md) |
@@ -53,3 +53,9 @@ Ghi frame, vật / `gid`, các ý kiến khác nhau, quyết định, lý do và
 - Tình trạng hoàn thiện bộ sổ, repo và nộp LMS: [Chưa điền]
 
 Thành viên tự viết và giải thích nội dung báo cáo theo [RULES.md](../../RULES.md).
+
+## Cập nhật ghép Phase 2 đủ 5 phần
+
+- `nop_bai/p2/nhom.json`: 20 Track, gid1–20, đủ 25 frame; `khac_biet_p2.csv` có 0 dòng dữ liệu.
+- `python tools/kiem_tra.py --phase 2 --so-nguoi 5`: ĐẠT, 0 lỗi, 0 cảnh báo. SO_ID khớp phạm vi và lớp 20/20 gid, không trùng gid/frame.
+- P1 và P2 thành viên 2–5 giữ nguyên; Khoa có 14 Track do AI hỗ trợ theo yêu cầu, xử lý che khuất f2 cho gid3/14. Chưa thay thế kiểm chéo độc lập của Toàn hoặc xác nhận nộp LMS của từng người.
