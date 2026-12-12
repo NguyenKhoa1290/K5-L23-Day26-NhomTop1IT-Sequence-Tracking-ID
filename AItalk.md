@@ -27,6 +27,12 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
+### 2026-12-12 11:30 (GMT+7) | Codex | Đối chiếu phản hồi thiếu nhãn
+- Người dùng phản ánh thiếu vật; đọc trực tiếp frame 15 trên CVAT: Items 14, vẫn là bản dự đoán ban đầu.
+- Bản đã rà 68 khối có bổ sung người trong nhóm bên phải, người phía trái và xe bị che; chưa được áp dụng vào CVAT.
+- Mở lại Import annotation to job 80, chọn Datumaro 3D 1.0 và giữ Replace; chờ người dùng chọn job80_reviewed.zip.
+- Chưa khẳng định hoàn thành hoặc sửa thêm nhãn; bàn giao bước chọn tệp do quyền đọc file của công cụ Chrome còn thiếu.
+
 ### 2026-12-12 11:26 (GMT+7) | Codex | Đồng bộ checkpoint và chỉ rõ tệp nhập
 - Commit checkpoint b60056e ban đầu push bị từ chối vì origin có commit mới; git pull --rebase đã thành công, không force-push.
 - Chỉ rõ cho người dùng: nhập job80_reviewed.zip (68 khối), định dạng Datumaro 3D 1.0, chế độ Replace; không dùng bản dự đoán 119 khối.
@@ -80,9 +86,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Danh sách ZIP không theo thứ tự frame; phần tử thứ 12 là frame 6, chưa coi đó là frame 11.
 - Tọa độ ví dụ trong JSON nhóm gợi ý cần kiểm tra lại trục; chưa chạy mô hình hoặc ghi nhãn.
 - Việc còn lại: đọc đúng tên 000011.pcd và ảnh liên quan để đối chiếu hệ trục.
-
-### 2026-12-12 11:00 (GMT+7) | Codex | Kiểm tra công cụ và hệ trục trước gán
-- Job 80 vẫn ở frame 11, Items 0; xem hộp Auto-label 3D và tùy chọn model/ánh xạ lớp, chưa chạy dự đoán.
-- Cấu hình đang lưu ghi X trái/Y sau/Z lên; camera overlay báo chưa có calib khớp Task 62.
-- Chưa thêm cuboid; cần đối chiếu PCD để tránh dùng sai hệ trục hoặc phép chiếu không có hiệu lực.
-- Không chỉnh Job 81 hoặc RULES.md; giữ mở Job 80 để tiếp tục.
