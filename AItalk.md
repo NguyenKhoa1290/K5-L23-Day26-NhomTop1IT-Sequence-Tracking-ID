@@ -33,7 +33,7 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - API xác nhận Task 63 P2-Hung Job 82 có 17 Track; 14 vật f3 khớp chính xác lớp/tọa độ với Khoa.
 - Ghi SO_ID.csv và bảng gid ↔ Track ID vào báo cáo Khoa; 14 ID duy nhất, người cấp 1, vật mới từ 15.
 - Phạm vi CSV là keyframe Track Hùng đã xác minh, chưa liên kết f0–2; không sửa CVAT hoặc Phase 1.
-- Chuẩn bị kiểm tra và push bảng bàn giao.
+- Đã kiểm tra 14 gid duy nhất, đối chiếu 1–1; diff --check đạt; push thành công commit 2cb431e.
 
 ### 2026-12-12 | Codex | Chuẩn bị cấp gid Khoa
 - Đọc quy định và sổ SO_ID.csv (đang trống), fetch origin; người dùng yêu cầu cấp ID cho 14 vật frame 3.
