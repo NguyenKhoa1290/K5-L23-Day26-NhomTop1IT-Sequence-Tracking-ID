@@ -27,46 +27,6 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 
 ## Nhật ký gần nhất
 
-### 2026-12-12 | Claude | Chép ba sổ ra gốc
-- Theo yêu cầu Hùng: chép nguyên mẫu QUYET_DINH.md, SO_ID.csv, KIEM_CHEO.md từ mau/ ra gốc (chưa điền nội dung).
-- Commit và push cùng AItalk.md; không đụng nop_bai hay dữ liệu CVAT.
-
-### 2026-12-12 | Claude | Xác nhận push P1 của Hùng
-- Hùng tự push commit 3778a4e (2.json, goc/2.json, AItalk.md) sau khi đổi email noreply; main đồng bộ origin.
-- Repo vẫn thiếu QUYET_DINH.md, SO_ID.csv, KIEM_CHEO.md ở gốc và 1/3/4/5.json; tư vấn bước kiểm chéo.
-
-### 2026-12-12 | Claude | Gộp xung đột AItalk khi rebase
-- Rebase commit P1 của Hùng lên origin/main bị xung đột AItalk.md; gộp hai phía, giữ 10 mục mới nhất.
-- Mục cũ (Codex: tự push, kiểm tra frame, xác minh API, cấu hình job, restore, chẩn đoán pull) gộp vào tóm lược.
-- Không sửa nop_bai; Hùng tự chạy git add / rebase --continue / push.
-
-### 2026-12-12 | Claude | Cung cấp lệnh git
-- Đưa lệnh add/commit/push cho nop_bai/p1/2.json, goc/2.json và AItalk.md; Hùng tự chạy, AI không commit.
-
-### 2026-12-12 | Claude | Đặt bài P1 của Hùng
-- Backup D:/p1_hung là danh sách 5 job; ghep.py/kiem_tra.py chỉ đọc phần tử đầu (job 77).
-- Trích nguyên phần job 78 (63 khối, frame 3–7) vào nop_bai/p1/2.json và goc/2.json, hai bản giống hệt.
-- kiem_tra phase 1: không lỗi với 2.json; còn thiếu QUYET_DINH.md, 1/3/4/5.json, nhom.json. Chưa commit.
-- Cần báo nhóm: mỗi người phải trích đúng job của mình; ped ở (20.5,-9.2) thiếu frame 4 và 7.
-
-### 2026-12-12 | Claude | Lỗi tải backup qua devtunnel
-- Hùng đã export backup task 62 (Finished) nhưng không tải được qua devtunnel; chưa rõ thông báo lỗi.
-- Đề xuất: kiểm tra link tải, nhờ máy chạy CVAT tải qua localhost; lỗi import job 45 là việc cũ, không liên quan.
-
-### 2026-12-12 | Claude | Hướng dẫn xuất bài P1
-- Hùng báo đã gán xong job 78; đọc tools/ghep.py: lọc khối theo khúc frame nên backup task chung dùng được.
-- Hướng dẫn: backup task 62, lấy annotations.json vào nop_bai/p1/2.json + goc/2.json, rồi kiểm chéo job 79.
-- Chưa xác minh trên CVAT; chưa có tệp JSON trong repo.
-
-### 2026-12-12 | Claude | Giải thích guideline gán nhãn
-- Đọc GUIDELINE.md, PHOI_HOP.md; tóm tắt quy tắc gán nhãn cho Hùng (job 78, frame 3–7).
-- Ghi nhận CVAT nhóm truy cập qua devtunnel, tài khoản nguyenkhoa; không sửa tệp nào khác.
-
-### 2026-12-12 | Claude | Tư vấn bước tiếp theo
-- Đọc AItalk, RULES, HUONG_DAN, CHECKPOINTS, TEAM, báo cáo cá nhân Hùng; không sửa tệp khác.
-- Hiện trạng: task 62 / job 78 (frame 3–7) còn trống; chưa chép 3 sổ từ mau/ ra gốc; nop_bai trống.
-- Việc còn lại: hiệu chỉnh frame 0/12, gán cuboid job 78, xuất 2.json + goc/2.json.
-
 ### 2026-12-12 10:08 (GMT+7) | Codex | Tra cứu hướng trục cuboid
 - Đọc AItalk.md, AGENTS.md, GUIDELINE.md, data/NOTICE.md và kiểm tra trạng thái Git sạch.
 - Tra cứu tài liệu chính thức CVAT: X đỏ/dài, Y xanh lá/rộng, Z xanh dương/cao; có tùy chọn hiển thị hướng cuboid.
