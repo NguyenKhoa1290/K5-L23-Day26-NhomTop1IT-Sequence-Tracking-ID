@@ -34,7 +34,7 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Kiểm byte ban đầu lệch CRLF/LF; đối chiếu JSON xác nhận P1 và P2 thành viên 2–5 nguyên vẹn, goc/1 trùng 1.json.
 - CVAT từ chối kết nối WinError10061, chưa tạo task; ZIP Khoa/nhóm đã chép Downloads ngoài repo.
 - Đã cập nhật TEAM, báo cáo Khoa/nhóm bằng số liệu kiểm định và nguồn AI hỗ trợ; chưa thay thế kiểm chéo độc lập của Toàn.
-- git diff --check đạt, không có thay đổi P1; chuẩn bị push hiện vật và báo cáo Phase 2.
+- diff --check đạt, P1 nguyên vẹn; đã push Phase 2 (6bf8654) lên origin/main thành công.
 
 ### 2026-12-12 | Codex | Hoàn thiện Track Khoa và ghép nhóm
 - Theo ủy quyền tạo 14 Track f0–3, gid1–14; ghép tối ưu từng frame theo lớp/tọa độ, không thay đổi P1.
