@@ -1,5 +1,23 @@
 # Phân công nhóm — Day 26
 
+## CVAT local — Phase 1
+
+- Task: [D26-NhomTop1IT-P1 — ID 62](http://localhost:8080/tasks/62).
+- Cùng tài khoản `nguyenkhoa`; thành viên làm theo Job ID dưới đây.
+- Các khoảng frame gồm cả hai đầu, giữ frame gối để kiểm chéo.
+
+| Thành viên | Job ID | Frame | Mở job |
+|---|---|---|---|
+| Nguyễn Đăng Khoa | 77 | 0–3 | [Job 77](http://localhost:8080/tasks/62/jobs/77) |
+| Phạm Văn Hùng | 78 | 3–7 | [Job 78](http://localhost:8080/tasks/62/jobs/78) |
+| Lê Đức Lượng | 79 | 7–11 | [Job 79](http://localhost:8080/tasks/62/jobs/79) |
+| Bùi Văn Thắng | 80 | 11–16 | [Job 80](http://localhost:8080/tasks/62/jobs/80) |
+| Trịnh Xuân Toàn | 81 | 16–24 | [Job 81](http://localhost:8080/tasks/62/jobs/81) |
+
+Đã kiểm tra qua API: task có 25 frame 3D, 5 lớp; cả 5 job còn trống, dữ liệu chunk tải được. Đây là task Phase 1; Phase 2 được tạo từ kết quả Phase 1 theo hướng dẫn đề.
+
+`localhost` trỏ đến máy đang chạy CVAT. Muốn thành viên truy cập từ máy khác cần cấu hình địa chỉ mạng của máy chủ.
+
 - Tên nhóm: [Nhóm tự điền]
 - Lớp / Level: [Nhóm tự điền]
 - Repo công khai: [Nhóm tự điền URL]

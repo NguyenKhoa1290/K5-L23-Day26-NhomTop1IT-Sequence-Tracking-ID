@@ -4,6 +4,7 @@
 
 ## 1. Thông tin
 
+- CVAT Phase 1: [Task 62](http://localhost:8080/tasks/62), job 77–81; ánh xạ tại [TEAM.md](../../TEAM.md).
 - Tên nhóm, lớp, ngày thực hiện: [Chưa điền]
 - Link repo công khai: [Chưa điền]
 - Số thành viên: 5; danh sách, frame và phân công: [TEAM.md](../../TEAM.md).

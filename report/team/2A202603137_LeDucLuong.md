@@ -4,6 +4,7 @@
 
 ## 1. Thông tin
 
+- CVAT Phase 1: [Task 62 / Job 79](http://localhost:8080/tasks/62/jobs/79); tài khoản dùng chung theo phân công.
 - Họ tên: Lê Đức Lượng
 - MSSV: 2A202603137
 - Email: [Tự điền nếu cần]

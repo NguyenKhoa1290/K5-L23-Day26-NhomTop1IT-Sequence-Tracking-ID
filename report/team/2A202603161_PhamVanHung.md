@@ -4,6 +4,7 @@
 
 ## 1. Thông tin
 
+- CVAT Phase 1: [Task 62 / Job 78](http://localhost:8080/tasks/62/jobs/78); tài khoản dùng chung theo phân công.
 - Họ tên: Phạm Văn Hùng
 - MSSV: 2A202603161
 - Email: [Tự điền nếu cần]

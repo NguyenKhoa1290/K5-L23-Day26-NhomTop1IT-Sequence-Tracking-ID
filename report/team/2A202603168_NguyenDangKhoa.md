@@ -4,6 +4,7 @@
 
 ## 1. Thông tin
 
+- CVAT Phase 1: [Task 62 / Job 77](http://localhost:8080/tasks/62/jobs/77); tài khoản dùng chung theo phân công.
 - Họ tên: Nguyễn Đăng Khoa
 - MSSV: 2A202603168
 - Email: [Tự điền nếu cần]

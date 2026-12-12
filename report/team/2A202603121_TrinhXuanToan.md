@@ -4,6 +4,7 @@
 
 ## 1. Thông tin
 
+- CVAT Phase 1: [Task 62 / Job 81](http://localhost:8080/tasks/62/jobs/81); tài khoản dùng chung theo phân công.
 - Họ tên: Trịnh Xuân Toàn
 - MSSV: 2A202603121
 - Email: [Tự điền nếu cần]
