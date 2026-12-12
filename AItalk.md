@@ -24,8 +24,33 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Phase 1 dùng Cuboid Shape, gid để trống; Phase 2 gộp Track, vật một frame giữ Shape và điền gid.
 - Đã đọc đề, guideline, quy trình và công cụ; Bùi Văn Thắng phụ trách frame 11–16, QC phần Toàn; backup gốc gồm 25 PCD binary (trục X trước/Y trái/Z lên).
 - Job 78 của Hùng đã xuất `nop_bai/p1/goc/2.json` (63 Shape, `3778a4e`) và `nop_bai/p1/2.json` (69 Shape, `bb1b32d`); backup task chung gồm 5 job nên cần tách từng job thành list 1 phần tử cho `ghep.py`.
+- Job 80 hiện đã xuất 50 Shape vào 4.json/goc/4.json (trùng hash); người dùng báo hoàn tất Shape; chưa kiểm chéo hoặc chốt Phase 1 nhóm.
 
 ## Nhật ký gần nhất
+
+### 2026-12-12 11:55 (GMT+7) | Codex | Xuất và bảo quản Shape đã hoàn tất
+- Người dùng báo đã hoàn tất Shape; xuất Job 80 qua Datumaro 3D, Save images tắt, tải đúng miền tunnel.
+- Bản xuất thực tế có 50 cuboid: frame 11–16 là 9/10/10/9/7/5; lớp 8 Car, 11 Van, 28 Pedestrian, 3 Cyclist.
+- Chuyển nguyên hình học/thuộc tính sang định dạng annotations.json của lab, source=file; kiểm finite/kích thước dương/gid trống và lưu 4.json cùng goc/4.json trùng SHA256.
+- Chưa đánh giá đạt chất lượng hoặc kiểm chéo; chưa có bản ghép Phase 1 để chuyển tracking. Không sửa nhãn CVAT hoặc Job 81.
+
+### 2026-12-12 11:54 (GMT+7) | Codex | Chuẩn bị chốt Shape người dùng đã hoàn tất
+- Người dùng báo đã tự hoàn tất Shape và yêu cầu làm bước tiếp theo; đọc lại quy định, checkpoints, TEAM.md và trạng thái Git.
+- Repo mới có P1 của Hùng; chưa có 4.json/goc/4.json hoặc bản ghép. Main có 2 commit cục bộ và thiếu 2 commit origin theo thông tin đã fetch.
+- Không sửa thêm nhãn Shape; cần xuất bản hiện tại, giữ gốc trước kiểm chéo, rồi mới chuẩn bị Phase 2.
+- Việc còn lại: xác minh CVAT, xuất hiện vật và đồng bộ Git an toàn.
+
+### 2026-12-12 11:46 (GMT+7) | Codex | Lọc và lưu cuboid trực tiếp trên CVAT
+- Theo yêu cầu chỉ gán vật thấy trong camera: đã loại 72 khối khỏi bản 119, lưu từng frame 11–16; giữ 9/10/9/8/7/4 khối (tổng 47).
+- Sửa 11 xe sang Van theo hình ảnh/quy ước xe buýt; sửa 2 xe bị gán Cyclist sang Car; không sửa Job 81.
+- Bản 68 khối còn bổ sung 21 khối; thử upload và hộp chọn Windows vẫn không nhập được vì quyền đọc tệp của công cụ Chrome, chưa mở rộng quyền.
+- Giữ hộp nhập Datumaro 3D/Replace để người dùng chọn job80_reviewed.zip; chưa có 4.json/goc, chưa đánh dấu hoàn tất.
+
+### 2026-12-12 11:32 (GMT+7) | Codex | Tiếp tục kiểm tra Job 80
+- Đọc lại AGENTS.md, AItalk.md, RULES.md, GUIDELINE.md; Git sạch và hai hiện vật reviewed còn ở D:/Downloads.
+- Người dùng yêu cầu tiếp tục sau bước bàn giao chọn tệp; chưa suy đoán bản 68 khối đã import thành công.
+- Giữ phạm vi Phase 1, frame 11–16, không sửa Job 81 hoặc bản goc/ đã có.
+- Việc còn lại: đọc trạng thái CVAT trực tiếp, rà ba hình chiếu và bổ sung vật đủ điều kiện còn thiếu.
 
 ### 2026-12-12 11:32 (GMT+7) | Antigravity | Ghi biên bản kiểm chéo phần Khoa, rà hướng/KT frame gối và cập nhật tiến độ
 - Đồng bộ `main` lên `5c982c8`; ghi 7 dòng kiểm chéo phần Khoa (Job 77), rà hướng/kích thước 4 frame gối (`3, 7, 11, 16`) và tự rà Job 81 vào `KIEM_CHEO.md`, cập nhật `TEAM.md` và `report/team/2A202603121_TrinhXuanToan.md`.
@@ -62,27 +87,3 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Đọc hướng dẫn upload/troubleshooting, thử hộp chọn Windows nhưng chưa nhập được; không thay quyền bảo mật trình duyệt.
 - Giữ hộp nhập mở; CVAT vẫn chứa bản mô hình 119 khối, bản đã rà 68 khối chưa được import hoặc xác minh ba hình chiếu trong CVAT.
 - Việc còn lại: lưu hiện vật kiểm tra được, cập nhật tiến độ và nhờ người dùng chọn tệp trong hộp nhập.
-
-### 2026-12-12 11:21 (GMT+7) | Codex | Rà và chuẩn bị bản cuboid đã chỉnh
-- Xem ảnh camera/BEV cả 6 frame, kiểm các cụm điểm; loại dự đoán phía sau/ngoài ảnh và xe đạp không người, sửa lớp/hướng và bổ sung khối thiếu.
-- Người dùng xác nhận nhóm xếp xe buýt lớn vào Van; áp dụng quy ước này, để uncertain cho kích thước suy từ phần bị che.
-- Bản chuẩn bị có 68 Shape theo frame 11–16: 13/13/12/10/10/10; từng khối có ít nhất 28 điểm PCD trong phép đếm hình học.
-- Chưa import bản chỉnh vào CVAT hoặc ghi goc/; bản 119 khối ban đầu vẫn giữ ở file người dùng tải.
-
-### 2026-12-12 11:14 (GMT+7) | Codex | Đọc bản xuất và đếm điểm trong khối
-- Đọc job80_draft.zip người dùng đã tải: 6 item frame 11–16, tổng 119 cuboid, thuộc tính gid trống.
-- Dùng PCD gốc đếm điểm trong từng cuboid xoay và tạo ảnh rà ngoài repo; có nhãn phía sau camera và xe đạp cần loại/đổi lớp.
-- Phát hiện Vehicle ánh xạ Car gồm khối cao/rộng dạng van và khối xe buýt; cần đối chiếu guideline, chưa chốt nhãn.
-- Chưa thay dữ liệu CVAT sau lượt dự thảo; tiếp theo xem từng ảnh nguồn và bản đồ khối.
-
-### 2026-12-12 11:12 (GMT+7) | Codex | Tải được nhãn dự thảo để kiểm tra
-- Xác định nút Download mở localhost:8080 nên thất bại; giữ nguyên đường dẫn xuất, dùng miền tunnel người dùng đã cấp trong phiên cùng origin.
-- Browser download trả đường dẫn D:/Downloads/job80_draft.zip; Save images tắt, không tải ảnh/PCD trong lượt xuất này.
-- Giải thích cho người dùng mục đích tải nhãn; bản CVAT vẫn là dự thảo, chưa chốt guideline hoặc xuất 4.json.
-- Việc còn lại: đọc hiện vật đã tải, rà từng frame và cập nhật nhãn có căn cứ.
-
-### 2026-12-12 11:07 (GMT+7) | Codex | Tạo cuboid dự thảo Job 80
-- Dùng PV-RCNN++ ONCE, confidence 0.35, giới hạn 40 m, X trước/Y trái/Z lên; Vehicle ánh xạ Car, cần rà lại Van/Truck.
-- Giao diện xác nhận đã thêm 23 cuboid ở frame 11 và 96 ở frame 12–16; đây là nhãn dự thảo, chưa kiểm đủ guideline.
-- Xuất Datumaro 3D tên job80_draft đã Finished; lấy đường dẫn download bị timeout, trình duyệt chặn trang nội bộ downloads.
-- Đã đọc hướng dẫn khôi phục, giữ Job 80; tiếp theo chỉ kiểm tra hiện vật task cụ thể trên đĩa, không truy cập nội bộ trình duyệt.

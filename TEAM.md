@@ -42,7 +42,7 @@ Bảng này phản ánh tệp đã có trong repo, chưa xác nhận chất lư�
 | Nguyễn Đăng Khoa | Chưa có 1.json | Chưa có | Chưa có |
 | Phạm Văn Hùng | [2.json](nop_bai/p1/2.json): 69 Shape sau rà soát (commit bb1b32d), frame 3–7 | [goc/2.json](nop_bai/p1/goc/2.json): 63 Shape (commit 3778a4e) | Chưa có |
 | Lê Đức Lượng | Chưa có 3.json | Chưa có | Chưa có |
-| Bùi Văn Thắng | Chưa có 4.json | Chưa có | Chưa có |
+| Bùi Văn Thắng | [4.json](nop_bai/p1/4.json): 50 Shape, frame 11–16 | [goc/4.json](nop_bai/p1/goc/4.json), trùng SHA256 | Chưa có |
 | Trịnh Xuân Toàn | Chưa có 5.json (đã rà backup 11:08, chờ xử lý lỗi Job 81 trước khi xuất) | Chưa có | Chưa có |
 
 - Minh chứng phần Hùng: commit 3778a4e; số Shape theo frame 3/4/5/6/7 lần lượt là 13/12/13/13/12; không có Track trong tệp này.
@@ -58,6 +58,11 @@ Bảng này phản ánh tệp đã có trong repo, chưa xác nhận chất lư�
 - Cập nhật 2026-12-12 11:32 (GMT+7), Trịnh Xuân Toàn đã rà tệp backup Task 62 lúc `11:08` (lưu ngoài repo): Job 81 hiện có `236` Shape (`54/33/34/21/19/21/17/18/19` theo frame `16–24`; `152 manual`, `74 auto`, `10 semi-auto`) nhưng còn chồng lặp nặng ở frame `16–18`, `53` khối `x < 0`, `15` khối `> 40 m`, `4` khối `< 10` điểm và lỗi hướng Cyclist/Car nên chưa xuất `nop_bai/p1/5.json` và `goc/5.json`.
 - Đã hoàn thành vòng 1 kiểm chéo phần Nguyễn Đăng Khoa (Job 77, frame `0–3`) và rà hướng/kích thước 4 frame gối (`3, 7, 11, 16`) dựa trên backup `11:08` và `nop_bai/p1/2.json`, ghi đầy đủ vào `KIEM_CHEO.md`.
 
+Cập nhật trực tiếp trên CVAT lúc 2026-12-12 11:46 (GMT+7):
+
+- Job 80 đã lưu 47 Shape sau khi bỏ 72 khối không phù hợp từ bản dự đoán 119. Số khối theo frame 11/12/13/14/15/16: 9/10/9/8/7/4.
+- Đã sửa 11 nhãn xe sang Van và 2 nhãn Cyclist sai sang Car. Tổng theo lớp sau sửa: 25 Pedestrian, 11 Van, 8 Car, 3 Cyclist.
+- Chưa hoàn tất: bản đã rà 68 khối có thêm 21 khối nhưng chưa nhập được; công cụ upload Chrome vẫn thiếu quyền đọc tệp. Chưa xác minh đầy đủ ba hình chiếu hoặc tạo bản gốc cá nhân; giữ nguyên Job 81.
 ## Việc chung
 
 1. Cả nhóm gán độc lập frame 0 và 12, so sánh và ghi quyết định vào `QUYET_DINH.md`.
@@ -87,3 +92,5 @@ python tools/kiem_tra.py --phase 2 --so-nguoi 5
 ```
 
 Chi tiết tại [CHECKPOINTS.md](CHECKPOINTS.md), [SUBMISSION.md](SUBMISSION.md), [RULES.md](RULES.md).
+
+Cập nhật 2026-12-12 11:55 (GMT+7): Thắng báo hoàn tất Shape; đã xuất bản hiện tại của Job 80 và lưu 4.json/goc/4.json (50 cuboid, 0 Track, gid trống). Đây là bản trước kiểm chéo; chưa xác nhận chất lượng, chưa ghép hoặc chốt mốc Phase 1 toàn nhóm.
