@@ -33,7 +33,7 @@ Mẫu mục: ngày giờ (GMT+7), AI; thao tác và mục tiêu; tệp liên qua
 - Đọc quy định, biên bản và báo cáo Khoa; fetch origin, nhánh main đã đồng bộ.
 - Ghi đúng nhận xét của Khoa “Hùng tốt” vào KIEM_CHEO.md và báo cáo Khoa.
 - Giữ nguyên các lỗi frame gối; không sửa nhãn, hiện vật hoặc bản gốc.
-- Chuẩn bị kiểm tra diff và commit/push theo ủy quyền.
+- git diff --check đạt; commit d9f7a1c đã push thành công lên origin/main.
 
 ### 2026-12-12 12:03 (GMT+7) | Antigravity | Kiểm tra Job 81 mới chỉnh (`11:47`), đối chiếu ảnh camera và `1/2/4.json`
 - Dùng browser subagent kiểm chỉ đọc Task 62 và tải `D:\task62_backup_check.zip` (`11:47`); đồng bộ `main` lên `a21079b`; chạy script tính quỹ đạo `x_ego` trên 25 PCD, xem đủ 9 ảnh camera `16–24` và đối chiếu `1.json`, `2.json`, `4.json`, Job 79/81.
